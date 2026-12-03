@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -87,6 +87,100 @@ def body(tool, u):
 <div class="tc-bar"><span class="meta" style="margin:0" id="tc-count"></span></div></div>
 <div class="row"><button type="button" class="btn ghost" data-copy="tc-output">{{COPY}}</button><button type="button" class="btn ghost" id="tc-swap">{u["swap"]}</button></div></div>'''
 
+    if tool == "id-photo":
+        return f'''<div class="panel"><div class="drop" id="ip-drop" role="button" tabindex="0">{u["drop"]}</div><input type="file" id="ip-file" accept="image/*" hidden>
+<p class="msg" id="ip-msg" role="alert"></p>
+<p class="sub" style="margin-top:4px">{u["size"]}</p><div class="chips" id="ip-presets" role="group" aria-label="{u["size"]}"></div>
+<div class="row" id="ip-custom" hidden><div class="f" style="flex:0 1 140px"><label for="ip-cw">{u["cw"]}</label><input type="number" id="ip-cw" min="10" max="200" step="0.5" value="35" inputmode="decimal"></div>
+<div class="f" style="flex:0 1 140px"><label for="ip-ch">{u["ch"]}</label><input type="number" id="ip-ch" min="10" max="200" step="0.5" value="45" inputmode="decimal"></div></div>
+<p class="meta" id="ip-size" aria-live="polite"></p>
+<div id="ip-edit" hidden><p class="meta" id="ip-name"></p>
+<div class="ip-stage"><canvas id="ip-cv" tabindex="0" role="img" aria-label="{u["canvas"]}"></canvas></div>
+<p class="hint">{u["drag"]}</p>
+<div class="ip-ctl"><div><label for="ip-zoom">{u["zoom"]} <span id="ip-zv">100%</span></label><input type="range" id="ip-zoom" min="100" max="500" value="100"></div>
+<div><label for="ip-rot">{u["rotate"]} <span id="ip-rv">0.0°</span></label><input type="range" id="ip-rot" min="-15" max="15" step="0.5" value="0"></div>
+<div><label for="ip-b">{u["bright"]} <span id="ip-bv">100%</span></label><input type="range" id="ip-b" min="60" max="140" value="100"></div>
+<div><label for="ip-c">{u["contrast"]} <span id="ip-cv2">100%</span></label><input type="range" id="ip-c" min="60" max="140" value="100"></div></div>
+<div class="row" style="align-items:center"><button type="button" class="btn ghost" id="ip-fit">{u["fit"]}</button><label class="check"><input type="checkbox" id="ip-guide" checked> {u["guide"]}</label></div>
+<p class="hint">{u["guide_note"]}</p>
+<h2 class="ip-h">{u["out_single"]}</h2>
+<div class="row" style="align-items:center;margin-top:6px"><label class="check"><input type="checkbox" id="ip-max-on"> {u["max"]}</label><label class="check" for="ip-max"><input type="number" id="ip-max" min="10" value="200" inputmode="numeric" aria-label="{u["max"]}" style="width:100px"> KB</label></div>
+<div class="row"><button type="button" class="btn" id="ip-single">{u["make_single"]}</button></div>
+<h2 class="ip-h">{u["out_sheet"]}</h2>
+<fieldset class="segf"><legend>{u["paper"]}</legend><div class="seg"><label><input type="radio" name="ip-paper" value="4x6" checked><span>{u["p46"]}</span></label><label><input type="radio" name="ip-paper" value="a4"><span>A4</span></label></div></fieldset>
+<p class="meta" id="ip-copies" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" id="ip-sheet">{u["make_sheet"]}</button></div>
+<div id="ip-out" hidden><img id="ip-img" class="preview" alt="{u["result"]}"><p class="meta" id="ip-info" aria-live="polite"></p><p class="hint" id="ip-note"></p>
+<div class="row"><a class="btn" id="ip-dl" href="#">{u["dl"]}</a></div></div></div></div>'''
+    if tool == "mosaic":
+        return f'''<div class="panel"><div class="drop" id="mz-drop" role="button" tabindex="0">{u["drop"]}</div><input type="file" id="mz-file" accept="image/*" hidden>
+<p class="msg" id="mz-msg" role="alert"></p>
+<div id="mz-edit" hidden>
+<div class="mz-tools"><fieldset class="segf"><legend>{u["effect"]}</legend><div class="seg"><label><input type="radio" name="mz-fx" value="pixelate" checked><span>{u["pixelate"]}</span></label><label><input type="radio" name="mz-fx" value="blur"><span>{u["blur"]}</span></label><label><input type="radio" name="mz-fx" value="cover"><span>{u["cover"]}</span></label></div></fieldset>
+<fieldset class="segf"><legend>{u["shape"]}</legend><div class="seg"><label><input type="radio" name="mz-shape" value="rect" checked><span>{u["rect"]}</span></label><label><input type="radio" name="mz-shape" value="ellipse"><span>{u["ellipse"]}</span></label><label><input type="radio" name="mz-shape" value="brush"><span>{u["brush"]}</span></label></div></fieldset></div>
+<div class="ip-ctl"><div id="mz-str-w"><label for="mz-str">{u["strength"]} <span id="mz-sv">5</span></label><input type="range" id="mz-str" min="1" max="10" value="5"></div>
+<div id="mz-size-w"><label for="mz-size">{u["size"]} <span id="mz-zv">5</span></label><input type="range" id="mz-size" min="1" max="10" value="5"></div>
+<div id="mz-color-w"><label for="mz-color">{u["color"]}</label><input type="color" id="mz-color" value="#000000"></div></div>
+<p class="hint">{u["draw"]}</p>
+<div class="mz-stage"><canvas id="mz-cv" tabindex="0" role="img" aria-label="{u["canvas"]}"></canvas></div>
+<div class="row" style="align-items:center"><button type="button" class="btn ghost" id="mz-undo">{u["undo"]}</button><button type="button" class="btn ghost" id="mz-redo">{u["redo"]}</button><button type="button" class="btn ghost" id="mz-reset">{u["reset"]}</button><button type="button" class="btn ghost" id="mz-cmp" aria-pressed="false">{u["compare"]}</button><span class="meta" style="margin:0" id="mz-count" aria-live="polite"></span></div>
+<div class="row" style="align-items:center"><fieldset class="segf"><legend class="sr">{u["type"]}</legend><div class="seg"><label><input type="radio" name="mz-type" value="jpg" checked><span>JPG</span></label><label><input type="radio" name="mz-type" value="png"><span>PNG</span></label></div></fieldset><button type="button" class="btn" id="mz-save">{u["save"]}</button><a class="btn ghost" id="mz-dl" href="#" hidden>{u["dl"]}</a></div>
+<p class="meta" id="mz-info" aria-live="polite"></p></div></div>'''
+    if tool == "gif-maker":
+        return f'''<div class="panel" id="gf" data-worker="/assets/gif-worker.js"><fieldset class="segf"><legend>{u["source"]}</legend><div class="seg"><label><input type="radio" name="gf-src" value="images" checked><span>{u["images"]}</span></label><label><input type="radio" name="gf-src" value="video"><span>{u["video"]}</span></label></div></fieldset>
+<div id="gf-imgs"><div class="drop" id="gf-drop" role="button" tabindex="0" style="margin-top:14px">{u["drop_imgs"]}</div><input type="file" id="gf-file" accept="image/*" multiple hidden>
+<div id="gf-strip-w" hidden><div class="tc-bar"><span class="sub" id="gf-fcount" style="margin:14px 0 6px"></span><button type="button" class="chip" id="gf-clear">{u["clear"]}</button></div><p class="hint" style="margin:0 0 6px">{u["order"]}</p><ol class="gf-strip" id="gf-strip"></ol></div>
+<div class="row" style="align-items:center"><div id="gf-delay-w" style="flex:1 1 200px"><label for="gf-delay">{u["delay"]} <span id="gf-dv"></span></label><input type="range" id="gf-delay" min="1" max="30" value="5" style="width:100%"></div>
+<fieldset class="segf"><legend>{u["fit"]}</legend><div class="seg"><label><input type="radio" name="gf-fit" value="contain" checked><span>{u["contain"]}</span></label><label><input type="radio" name="gf-fit" value="cover"><span>{u["cover"]}</span></label></div></fieldset>
+<div id="gf-bg-w"><label for="gf-bg">{u["bg"]}</label><input type="color" id="gf-bg" value="#ffffff"></div></div></div>
+<div id="gf-vids" hidden><div class="drop" id="gf-vdrop" role="button" tabindex="0" style="margin-top:14px">{u["drop_video"]}</div><input type="file" id="gf-vfile" accept="video/*" hidden>
+<div id="gf-vbox" hidden><video id="gf-video" class="gf-video" controls playsinline muted preload="auto"></video><p class="meta" id="gf-vinfo"></p>
+<div class="ip-ctl"><div><label for="gf-start">{u["start"]} <span id="gf-sv"></span></label><input type="range" id="gf-start" min="0" max="1" step="0.1" value="0"></div>
+<div><label for="gf-end">{u["end"]} <span id="gf-ev"></span></label><input type="range" id="gf-end" min="0" max="1" step="0.1" value="1"></div></div>
+<div class="row" style="margin-top:8px;align-items:center"><button type="button" class="btn ghost" id="gf-setstart">{u["set_start"]}</button><button type="button" class="btn ghost" id="gf-setend">{u["set_end"]}</button><span class="meta" style="margin:0" id="gf-len"></span></div>
+<p class="sub">{u["fps"]}</p><div class="chips" id="gf-fps" role="group" aria-label="{u["fps"]}"></div></div></div>
+<p class="sub">{u["width"]}</p><div class="chips" id="gf-widths" role="group" aria-label="{u["width"]}"></div><p class="hint">{u["width_note"]}</p>
+<div class="row" style="align-items:center"><label class="check"><input type="checkbox" id="gf-dither"> {u["dither"]}</label></div><p class="hint">{u["dither_note"]}</p>
+<p class="meta gf-est" id="gf-est" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn" id="gf-go" disabled>{u["go"]}</button><button type="button" class="btn ghost" id="gf-cancel" hidden>{u["cancel"]}</button></div>
+<p class="msg" id="gf-msg" role="alert"></p>
+<div id="gf-pw" hidden><progress id="gf-prog" value="0" max="1"></progress><p class="meta" id="gf-ptext" aria-live="polite"></p></div>
+<div id="gf-out" hidden><img id="gf-img" class="preview gf-img" alt="{u["result"]}"><p class="meta" id="gf-info"></p><p class="hint" id="gf-hint" hidden>{u["smaller"]}</p>
+<div class="row"><a class="btn" id="gf-dl" href="#">{u["dl"]}</a></div></div></div>'''
+
+    if tool == "typing-test":
+        dur = "".join(f'<label><input type="radio" name="ty-dur" value="{d}"{" checked" if d == 60 else ""}><span>{u["sec"].replace("{s}", str(d))}</span></label>' for d in (30, 60, 120))
+        kindf = (f'''<fieldset class="segf" id="ty-kind-f"><legend>{u["kind"]}</legend><div class="seg"><label><input type="radio" name="ty-kind" value="sent" checked><span>{u["k_sent"]}</span></label><label><input type="radio" name="ty-kind" value="words"><span>{u["k_words"]}</span></label></div></fieldset>''' if "k_words" in u else '<span id="ty-kind-f" hidden></span>')
+        return f'''<div class="panel ty" id="ty"><div class="ty-opts"><fieldset class="segf"><legend>{u["time"]}</legend><div class="seg">{dur}</div></fieldset>
+{kindf}
+<button type="button" class="btn ghost icon ty-snd" id="ty-snd" aria-pressed="false">{SOUND_SVG} {u["tick"]}</button></div>
+<div class="ty-live"><div><b id="ty-left">60</b><span>{u["left"]}</span></div><div><b id="ty-speed">0</b><span>{u["unit"]}</span></div><div><b id="ty-acc">-</b><span>{u["acc"]}</span></div><div><b id="ty-best">-</b><span>{u["best"]}</span></div></div>
+<div class="gbar ty-bar" aria-hidden="true"><i id="ty-prog"></i></div>
+<div class="ty-box" id="ty-box"><div class="ty-view"><div class="ty-text" id="ty-text"></div><textarea id="ty-in" class="ty-in" rows="1" aria-label="{u["input"]}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></textarea></div><p class="ty-hint" id="ty-hint">{u["start"]}</p></div>
+<p class="ty-echo" id="ty-echo" aria-hidden="true"></p>
+<div class="row" style="margin-top:8px;align-items:center"><button type="button" class="btn ghost" id="ty-restart">{u["restart"]}</button><span class="hint" style="margin:0">{u["keys"]}</span></div>
+<section class="ty-res" id="ty-res" hidden aria-live="polite"><h2 class="ip-h">{u["result"]}</h2>
+<div class="ty-head"><b id="ty-r-speed">0</b><span id="ty-r-unit"></span><em class="ty-rec" id="ty-r-rec" hidden></em></div><p class="meta" id="ty-r-sub" style="margin:0"></p>
+<div class="stats"><div class="stat"><b id="ty-r-acc">-</b><span>{u["acc"]}</span></div><div class="stat"><b id="ty-r-chars">0</b><span>{u["chars"]}</span></div><div class="stat"><b id="ty-r-miss">0</b><span>{u["miss"]}</span></div></div>
+<p class="meta" id="ty-r-mode"></p><canvas id="ty-chart" class="ty-chart" role="img" aria-label="{u["chart"]}"></canvas><p class="hint">{u["chart"]}</p>
+<textarea id="ty-share" hidden></textarea><div class="row"><button type="button" class="btn" id="ty-again">{u["again"]}</button><button type="button" class="btn ghost" data-copy="ty-share">{u["copy"]}</button></div></section>
+<div id="ty-hist-w" hidden><p class="sub">{u["history"]}</p><div class="ty-hist" id="ty-hist" role="img"></div></div></div>'''
+    if tool == "screen-recorder":
+        return f'''<div class="panel" id="sr"><p class="msg" id="sr-env" role="alert" style="margin:0;min-height:0"></p>
+<div id="sr-setup"><fieldset class="segf"><legend>{u["source"]}</legend><div class="seg"><label><input type="radio" name="sr-src" value="screen" checked><span>{u["screen"]}</span></label><label><input type="radio" name="sr-src" value="camera"><span>{u["camera"]}</span></label></div></fieldset>
+<p class="hint" id="sr-src-note"></p>
+<div class="ld-opts"><label class="check" id="sr-mic-l"><input type="checkbox" id="sr-mic"> {u["mic"]}</label><label class="check"><input type="checkbox" id="sr-cd-on" checked> {u["countdown"]}</label></div>
+<p class="hint" id="sr-audio-note">{u["audio_note"]}</p>
+<p class="sub">{u["quality"]}</p><div class="chips" id="sr-q" role="group" aria-label="{u["quality"]}"></div><p class="meta" id="sr-est"></p>
+<div class="row"><button type="button" class="btn" id="sr-start">{u["start"]}</button></div></div>
+<div id="sr-live" hidden><div class="sr-stage"><video id="sr-video" muted playsinline autoplay aria-label="{u["live"]}"></video><div class="sr-cd" id="sr-cd" hidden aria-live="assertive"></div></div>
+<div class="sr-bar" aria-live="polite"><span class="sr-dot" aria-hidden="true"></span><b id="sr-time">00:00</b><span id="sr-state"></span><span class="meta" style="margin:0" id="sr-size"></span></div>
+<div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="sr-pause" aria-pressed="false" hidden></button><button type="button" class="btn" id="sr-stop">{u["stop"]}</button></div>
+<p class="hint" id="sr-mem" hidden>{u["mem"]}</p><p class="gf-est warn" id="sr-long" hidden>{u["long"]}</p></div>
+<p class="msg" id="sr-msg" role="alert"></p>
+<div id="sr-done" hidden><video id="sr-out" class="gf-video" controls playsinline aria-label="{u["preview"]}"></video><p class="meta" id="sr-info"></p>
+<div class="row"><a class="btn" id="sr-dl" href="#" download>{u["dl"]}</a><button type="button" class="btn ghost" id="sr-again">{u["again"]}</button></div><p class="hint">{u["kept"]}</p></div></div>'''
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -163,7 +257,8 @@ def main():
         urls.append(f"{lang}/privacy/")
         for tool in TOOLS:
             c = C[tool][lang]
-            key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc"}[tool]
+            key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

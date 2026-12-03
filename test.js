@@ -43,4 +43,186 @@ const TS=window.__teams;a.equal(TS.count(10,'size',3),4);a.equal(TS.count(9,'siz
 const TT={team:'Team {n}',colors:['Red','Blue'],animals:['Owls']};a.equal(TS.name('color',1,TT),'Blue');a.equal(TS.name('color',2,TT),'Team 3');a.equal(TS.name('animal',0,TT),'Owls');a.equal(TS.name('num',4,TT),'Team 5');
 for(let n=1;n<=30;n++)for(let k=1;k<=Math.min(n,8);k++){const t=window.__split(Array.from({length:n},(_,i)=>'p'+i),k);const s=t.map(x=>x.length);a.equal(t.length,k);a.ok(Math.max(...s)-Math.min(...s)<=1);a.equal(t.flat().length,n)}
 const teams=window.__split(['a','b','c','d','e','f','g'],3);a.deepEqual(teams.map(t=>t.length),[3,2,2]);a.equal(teams.flat().sort().join(''),'abcdefg');
+
+// id-photo
+const IP=require('./src/assets/id-photo.js');
+a.equal(IP.mm2px(35),413);a.equal(IP.mm2px(45),531);a.equal(IP.mm2px(51),602);a.equal(IP.mm2px(25.4),300);a.equal(IP.mm2px(210),2480);a.equal(IP.mm2px(297),3508);
+a.ok(Math.abs(IP.minCover(1000,1000,413,531,0)-0.531)<1e-9);
+{const s=IP.minCover(3000,4000,413,531,10*Math.PI/180),c=Math.cos(10*Math.PI/180),n=Math.sin(10*Math.PI/180);
+ a.ok(Math.abs(s-Math.max((413*c+531*n)/3000,(413*n+531*c)/4000))<1e-12);
+ // 틀의 네 모서리가 회전·확대된 사진 안에 들어가는지 확인
+ const inside=(cx,cy,sc,ang)=>[[-1,-1],[1,-1],[1,1],[-1,1]].every(([kx,ky])=>{const x=kx*413/2-cx,y=ky*531/2-cy,co=Math.cos(-ang),si=Math.sin(-ang);
+  const u=(co*x-si*y)/sc,v=(si*x+co*y)/sc;return Math.abs(u)<=1500+1e-6&&Math.abs(v)<=2000+1e-6});
+ for(const deg of [-15,-7,0,3,15]){const ang=deg*Math.PI/180,m=IP.minCover(3000,4000,413,531,ang);a.ok(inside(0,0,m,ang),'min cover covers');a.ok(!inside(0,0,m*0.98,ang),'min cover is minimal');
+  for(const z of [1,1.5,3]){const [cx,cy]=IP.clampPan(5000,-9000,m*z,ang,3000,4000,413,531);a.ok(inside(cx,cy,m*z,ang),'clamped pan keeps frame covered');
+   const [qx,qy]=IP.clampPan(1,2,m*z,ang,3000,4000,413,531);if(z>1){a.ok(Math.abs(qx-1)<1e-9&&Math.abs(qy-2)<1e-9,'small pan untouched')}}}
+ const [zx,zy]=IP.clampPan(100,100,IP.minCover(3000,4000,413,531,0),0,3000,4000,413,531);a.ok(Math.abs(zx)<1e-9,'no room to pan across at min zoom');a.ok(Math.abs(zy-(413/3000*4000-531)/2)<1e-9,'vertical room only');}
+{const L=IP.layout(1200,1800,413,531,24,35);a.equal(L.count,8);a.equal(L.w,1800);a.equal(L.h,1200);a.equal(L.cols,4);a.equal(L.rows,2);a.equal(L.pos.length,8);
+ for(const [x,y] of L.pos){a.ok(x>=35&&y>=35&&x+413<=1800-35&&y+531<=1200-35)}
+ a.equal(L.pos[1][0]-L.pos[0][0],413+24);a.equal(L.pos[4][1]-L.pos[0][1],531+24);
+ const left=L.pos[0][0],right=1800-(L.pos[3][0]+413);a.ok(Math.abs(left-right)<=1,'centred');
+ const U=IP.layout(1200,1800,602,602,24,35);a.equal(U.count,2);a.equal(IP.layout(1200,1800,2362,2362,24,35).count,0);
+ const A=IP.layout(2480,3508,413,531,24,35);a.equal(A.count,A.cols*A.rows);a.ok(A.count>=25);}
+{const d=new Uint8ClampedArray([100,200,50,255]);IP.adjust(d,1,1);a.deepEqual([...d],[100,200,50,255]);IP.adjust(d,1.2,1);a.deepEqual([...d],[120,240,60,255]);
+ const e=new Uint8ClampedArray([0,128,255,255]);IP.adjust(e,1,2);a.deepEqual([...e],[0,128,255,255]);a.equal(IP.mmName(35),'35');a.equal(IP.mmName(35.55),'35.6');}
+// mosaic
+const MZ=require('./src/assets/mosaic.js');
+{const w=4,h=4,d=new Uint8ClampedArray(w*h*4);for(let i=0;i<w*h;i++){d[i*4]=i*10;d[i*4+1]=0;d[i*4+2]=255;d[i*4+3]=255}
+ MZ.pixelate(d,w,h,2,0,0);const px=(x,y)=>d[(y*w+x)*4];a.equal(px(0,0),Math.round((0+10+40+50)/4));a.equal(px(1,1),px(0,0));a.equal(px(2,0),Math.round((20+30+60+70)/4));a.equal(px(3,3),Math.round((100+110+140+150)/4));a.equal(d[2],255);
+ const e=new Uint8ClampedArray(3*1*4);[10,20,30].forEach((v,i)=>e[i*4]=v);MZ.pixelate(e,3,1,2,1,0);a.deepEqual([e[0],e[4],e[8]],[10,25,25],'grid offset alignment');}
+{const w=20,h=12,d=new Uint8ClampedArray(w*h*4).fill(77);MZ.boxBlur(d,w,h,3,3);a.ok(d.every(v=>v===77),'uniform image unchanged');
+ const s=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;s[i]=s[i+1]=s[i+2]=x<10?0:200;s[i+3]=255}
+ const sum0=s.reduce((a,b)=>a+b,0);MZ.boxBlur(s,w,h,2,3);const row=[...Array(w)].map((_,x)=>s[(5*w+x)*4]);
+ a.equal(row[0],0);a.equal(row[19],200);a.ok(row[9]>0&&row[9]<200&&row[10]>0&&row[10]<200,'edge softened');for(let x=1;x<w;x++)a.ok(row[x]>=row[x-1],'monotone');
+ a.ok(Math.abs(s.reduce((a,b)=>a+b,0)-sum0)/sum0<0.02,'energy roughly preserved');}
+{const op={fx:'blur',shape:'rect',s:5,x:100,y:50,w:-40,h:30};const v=MZ.scaleOp(op,0.25);a.deepEqual([v.x,v.y,v.w,v.h,v.s],[25,12.5,-10,7.5,5]);a.equal(op.x,100,'original not changed');
+ a.deepEqual(MZ.bbox(op),[60,50,100,80]);const b={shape:'brush',pts:[[10,10],[30,5]],r:4};a.deepEqual(MZ.bbox(b),[6,1,34,14]);a.deepEqual(MZ.scaleOp(b,2).pts,[[20,20],[60,10]]);a.equal(MZ.scaleOp(b,2).r,8);
+ a.deepEqual(MZ.toImage(150,120,{left:100,top:100,width:200,height:100},4000,2000),[1000,400]);
+ const r=MZ.scaleOp(MZ.scaleOp(op,0.37),1/0.37);a.ok(Math.abs(r.x-100)<1e-9&&Math.abs(r.h-30)<1e-9,'view<->image round trip');
+ a.equal(MZ.blockSize(5,3000),50);a.equal(MZ.blockSize(5,300),5);a.equal(MZ.blurRadius(6,3000),30);}
+{const H=MZ.history(40);a.ok(!H.canUndo&&!H.canRedo);for(let i=0;i<35;i++)H.add({i});a.equal(H.ops.length,35);
+ for(let i=0;i<30;i++)a.ok(H.undo());a.equal(H.ops.length,5);a.ok(H.canRedo);H.redo();H.redo();a.equal(H.ops.length,7);
+ H.add({i:'x'});a.ok(!H.canRedo,'new op clears redo');a.equal(H.ops.length,8);H.push([]);a.equal(H.ops.length,0);H.undo();a.equal(H.ops.length,8,'reset is undoable');
+ const S=MZ.history(3);for(let i=0;i<10;i++)S.add({i});let n=0;while(S.undo())n++;a.equal(n,3,'limit');}
+// gif-maker helpers
+const GM=require('./src/assets/gif-maker.js');
+a.equal(GM.frameCount(0,3,10),30);a.equal(GM.frameCount(1.2,1.25,5),1);a.equal(GM.frameCount(0,15,15),225);
+{const d=GM.delays(30,15);a.equal(d.reduce((x,y)=>x+y),200);a.ok(d.every(v=>v===6||v===7));a.deepEqual(GM.delays(3,10),[10,10,10]);}
+a.deepEqual(GM.outSize(1920,1080,320),[320,180]);a.deepEqual(GM.outSize(200,100,320),[200,100],'no upscale');
+a.deepEqual(GM.fitRect(100,50,80,80,'contain'),[0,20,80,40]);a.deepEqual(GM.fitRect(100,50,80,80,'cover'),[-40,0,160,80]);
+a.deepEqual(GM.move([1,2,3,4],0,2),[2,3,1,4]);a.deepEqual(GM.move([1,2,3],2,3),[1,2,3]);
+// gif encoder + a minimal decoder written here
+const G=require('./src/assets/gif-worker.js');
+function lzwDecode(data,minSize,count){const clear=1<<minSize,eoi=clear+1;let size=minSize+1,next=eoi+1,pos=0,bit=0,prev=-1,out=[],dict=[],sawEoi=false,maxSize=size;
+ for(let i=0;i<clear;i++)dict[i]=[i];
+ const read=()=>{let v=0;for(let i=0;i<size;i++){if(pos>=data.length)return -1;v|=((data[pos]>>bit)&1)<<i;if(++bit===8){bit=0;pos++}}return v};
+ for(;;){const c=read();if(c<0)break;if(c===clear){size=minSize+1;next=eoi+1;prev=-1;dict.length=clear;continue}if(c===eoi){sawEoi=true;break}
+  let ent;if(c<next&&dict[c])ent=dict[c];else if(c===next&&prev>=0)ent=dict[prev].concat([dict[prev][0]]);else throw new Error('bad code '+c+' next '+next);
+  out.push(...ent);if(prev>=0&&next<4096){dict[next++]=dict[prev].concat([ent[0]]);if(next===(1<<size)&&size<12)size++;maxSize=Math.max(maxSize,size)}prev=c}
+ return {out,sawEoi,maxSize}}
+function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<8;p+=2;return v};
+ const g={sig:String.fromCharCode(...b.slice(0,6)),frames:[],loop:null};p=6;g.w=u16();g.h=u16();const pk=u8();p+=2;
+ g.palette=[];if(pk&0x80){const n=1<<((pk&7)+1);for(let i=0;i<n;i++){g.palette.push([b[p],b[p+1],b[p+2]]);p+=3}}
+ let gce=null;
+ for(;;){const t=u8();
+  if(t===0x3B)break;
+  if(t===0x21){const lab=u8();const blocks=[];for(let n=u8();n;n=u8()){blocks.push(b.slice(p,p+n));p+=n}
+   if(lab===0xF9)gce={delay:blocks[0][1]|blocks[0][2]<<8,disposal:(blocks[0][0]>>2)&7};
+   if(lab===0xFF&&String.fromCharCode(...blocks[0])==='NETSCAPE2.0')g.loop=blocks[1][1]|blocks[1][2]<<8;continue}
+  if(t===0x2C){const x=u16(),y=u16(),w=u16(),h=u16(),ipk=u8();a.equal(ipk&0x80,0,'no local table');const ms=u8(),parts=[];
+   for(let n=u8();n;n=u8()){a.ok(n<=255);parts.push(b.slice(p,p+n));p+=n}
+   const data=Uint8Array.from(parts.flatMap(x=>[...x])),r=lzwDecode(data,ms,w*h);
+   g.frames.push({x,y,w,h,delay:gce&&gce.delay,idx:r.out,eoi:r.sawEoi,maxSize:r.maxSize});gce=null;continue}
+  throw new Error('unknown block '+t)}
+ return g}
+{const W=7,H=5,cols=[[255,0,0],[0,128,0],[0,0,255],[255,255,0],[17,34,51]];
+ const frames=[0,1,2].map(f=>{const d=new Uint8ClampedArray(W*H*4);for(let i=0;i<W*H;i++){const c=cols[(i+f*2+(i>>3))%cols.length];d.set([...c,255],i*4)}return d});
+ const copy=frames.map(f=>f.slice());
+ const out=G.encode({w:W,h:H,frames,delays:[10,25,300],dither:false});const g=decodeGif(out);
+ a.equal(g.sig,'GIF89a');a.equal(g.w,W);a.equal(g.h,H);a.equal(g.loop,0);a.equal(g.frames.length,3);a.deepEqual(g.frames.map(f=>f.delay),[10,25,300]);
+ a.equal(out[out.length-1],0x3B);a.equal(g.palette.length,8,'palette padded to power of two');
+ g.frames.forEach((f,k)=>{a.ok(f.eoi);a.equal(f.w,W);a.equal(f.idx.length,W*H);for(let i=0;i<W*H;i++)a.deepEqual(g.palette[f.idx[i]],[...copy[k].slice(i*4,i*4+3)],'pixel colour exact')});
+ // 디더링을 켜도 256색 이하면 정확해야 한다
+ const g2=decodeGif(G.encode({w:W,h:H,frames:copy.map(f=>f.slice()),delays:[5,5,5],dither:true}));
+ g2.frames.forEach((f,k)=>{for(let i=0;i<W*H;i++)a.deepEqual(g2.palette[f.idx[i]],[...copy[k].slice(i*4,i*4+3)])});
+ // 2색 이미지 (최소 코드 크기 2)
+ const tiny=new Uint8ClampedArray([0,0,0,255,255,255,255,255]);const g3=decodeGif(G.encode({w:2,h:1,frames:[tiny],delays:[10]}));a.equal(g3.frames.length,1);a.deepEqual(g3.frames[0].idx.map(i=>g3.palette[i][0]),[0,255]);}
+{let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)>>>0)/4294967296;
+ // 많은 색 → 중앙값 분할은 256색 이하
+ const px=new Uint8Array(30000*3);for(let i=0;i<px.length;i++)px[i]=rnd()*256|0;const pal=G.medianCut(px,256);a.ok(pal.length<=256&&pal.length>200);
+ a.ok(pal.every(c=>c.length===3&&c.every(v=>v>=0&&v<=255)));a.equal(G.medianCut(new Uint8Array([5,5,5,5,5,5]),256).length,1);
+ a.equal(G.medianCut(Uint8Array.from([0,0,0,255,0,0,0,255,0,0,0,255]),2).length,2);
+ const big=new Uint8ClampedArray(64*48*4);for(let i=0;i<big.length;i++)big[i]=(i%4===3)?255:rnd()*256|0;
+ const gb=decodeGif(G.encode({w:64,h:48,frames:[big.slice(),big.slice()],delays:[10,10],dither:true}));a.equal(gb.frames.length,2);a.equal(gb.palette.length,256);a.ok(gb.frames.every(f=>f.eoi&&f.idx.length===64*48));
+ // LZW 왕복: 무작위 데이터 (표 초기화 포함), 반복 데이터(코드 길이 12까지)
+ for(const [n,bits,mode] of [[1,2,'r'],[2,2,'r'],[5000,8,'r'],[60000,8,'r'],[40000,2,'r'],[200000,4,'run'],[3000,3,'r'],[70000,1,'r']]){
+  const k=Math.max(2,bits),ind=new Uint8Array(n);for(let i=0;i<n;i++)ind[i]=mode==='run'?((i>>((i>>10)&7))&((1<<bits)-1)):(rnd()*(1<<bits))|0;
+  const o=new G.Bytes();G.lzw(ind,k,o);const bytes=o.out();a.equal(bytes[0],k);let p=1;const data=[];for(let m=bytes[p++];m;m=bytes[p++]){data.push(...bytes.slice(p,p+m));p+=m}
+  a.equal(p,bytes.length,'ends with block terminator');const r=lzwDecode(Uint8Array.from(data),k,n);a.ok(r.sawEoi,'eoi '+n);a.equal(r.out.length,n);a.ok(r.out.every((v,i)=>v===ind[i]),'lzw round trip '+n+'/'+bits);
+  if(n>=40000)a.equal(r.maxSize,12,'code size grows to 12');}
+ // 코드 길이가 바뀌는 바로 그 지점에서 끝나는 경우들
+ for(let n=1;n<=600;n++){const ind=new Uint8Array(n);for(let i=0;i<n;i++)ind[i]=(rnd()*4)|0;const o=new G.Bytes();G.lzw(ind,2,o);const by=o.out();let p=1;const data=[];for(let m=by[p++];m;m=by[p++]){data.push(...by.slice(p,p+m));p+=m}
+  const r=lzwDecode(Uint8Array.from(data),2,n);a.ok(r.sawEoi&&r.out.length===n&&r.out.every((v,i)=>v===ind[i]),'boundary '+n)}}
+
+// typing-test
+{const TY=require('./src/assets/typing-test.js');
+ a.deepEqual(TY.syl('닭'),{cho:'ㄷ',jung:'ㅏ',jong:'ㄺ'});a.equal(TY.syl('a'),null);a.equal(TY.syl('ㄱ'),null);
+ a.deepEqual(TY.units('닭'),['ㄷ','ㅏ','ㄹ','ㄱ']);a.deepEqual(TY.units('와'),['ㅇ','ㅗ','ㅏ']);a.deepEqual(TY.units('값'),['ㄱ','ㅏ','ㅂ','ㅅ']);
+ a.deepEqual(TY.units('ㅘ'),['ㅗ','ㅏ']);a.deepEqual(TY.units('ㄱ'),['ㄱ']);a.deepEqual(TY.units('A'),['A']);a.deepEqual(TY.units('꽃'),['ㄲ','ㅗ','ㅊ']);
+ // 타수: 기본 1, 쌍자음 2, ㅒㅖ 2, 겹모음 2, 겹받침 2, 띄어쓰기·부호 1
+ a.equal(TY.keys('가'),2);a.equal(TY.keys('까'),3);a.equal(TY.keys('얘'),3);a.equal(TY.keys('계'),3);a.equal(TY.keys('와'),3);a.equal(TY.keys('닭'),4);
+ a.equal(TY.keys('값'),4);a.equal(TY.keys('있'),4);a.equal(TY.keys('뷁'),5);a.equal(TY.keys('가 나.'),2+1+2+1);a.equal(TY.keys('안녕하세요'),3+3+2+2+2);a.equal(TY.keys(''),0);
+ a.equal(TY.keys('Hi!'),3);
+ const P=TY.koProgress;
+ // 앞부분 (조합 중)
+ for(const [t,g] of [['ㄱ','가'],['ㄱ','각'],['가','각'],['ㅇ','와'],['오','와'],['ㄷ','닭'],['다','닭'],['달','닭'],['ㄲ','꽃'],['꼬','꽃'],['꼬','꽈'],['ㅇ','왜'],['오','왜'],['우','웨'],['으','의']])a.ok(P(t,g,undefined),'prefix '+t+'→'+g);
+ // 도깨비불: 받침이 다음 글자의 첫소리
+ a.ok(P('간','가','나'));a.ok(P('값','갑','시'));a.ok(P('닭','달','고'));a.ok(P('앉','안','자'));a.ok(P('갔','가','써'));a.ok(P('갂','가','까'));a.ok(P('읽','일','고'));
+ a.ok(!P('간','가',undefined),'end of text: no next syllable');a.ok(!P('간','가','다'),'jong is not next cho');a.ok(!P('갇','가','나'),'wrong consonant');
+ a.ok(!P('값','갑','지'),'compound part is not next cho');a.ok(!P('나','가','나'),'wrong initial');a.ok(!P('과','고','아'),'vowel merge is wrong');
+ a.ok(!P('가','가','나'),'equal is not in progress (it is correct)');a.ok(!P('각','가',undefined),'extra jong at end of text');
+ a.ok(!P('ㅏ','아',undefined),'lone vowel');a.ok(!P('a','가','나'));a.ok(!P('ㄱ','.',undefined),'target not hangul');a.ok(!P('갃','가','나'));
+ a.ok(!P('닭','다','고'),'two extra units');a.ok(!P('ㄳ','갓',undefined));
+ // 채점
+ let r=TY.score('가나다','가나',{lang:'ko'});a.deepEqual(r.st,[1,1,0]);a.equal(r.correct,2);a.equal(r.keys,4);a.equal(r.caret,2);
+ for(const step of ['ㄱ','가','간','가나','가낟','가나다']){r=TY.score('가나다',step,{lang:'ko'});a.ok(!r.st.includes(2),'no wrong at '+step);}
+ r=TY.score('가나다','가나다',{lang:'ko'});a.deepEqual(r.st,[1,1,1]);a.equal(r.keys,6);
+ r=TY.score('가나다','간',{lang:'ko'});a.deepEqual(r.st,[3,0,0]);a.equal(r.prog,0);a.equal(r.caret,0);
+ r=TY.score('갑시다','값',{lang:'ko'});a.deepEqual(r.st,[3,0,0]);r=TY.score('갑시다','갑시',{lang:'ko'});a.deepEqual(r.st,[1,1,0]);
+ r=TY.score('갑시다','값 ',{lang:'ko'});a.deepEqual(r.st,[2,2,0]);a.equal(r.wrong,2);
+ r=TY.score('가나다','나',{lang:'ko'});a.deepEqual(r.st,[2,0,0]);r=TY.score('달고','닭',{lang:'ko'});a.deepEqual(r.st,[3,0]);
+ r=TY.score('과일','고',{lang:'ko'});a.deepEqual(r.st,[3,0]);r=TY.score('과일','과이',{lang:'ko'});a.deepEqual(r.st,[1,3]);
+ r=TY.score('가 나','가 ',{lang:'ko'});a.deepEqual(r.st,[1,1,0]);a.equal(r.keys,3);
+ r=TY.score('ab','',{lang:'en'});a.deepEqual(r.st,[0,0]);a.equal(r.caret,0);
+ r=TY.score('the cat','thx c',{lang:'en'});a.deepEqual(r.st,[1,1,2,1,1,0,0]);a.equal(r.correct,4);a.equal(r.wrong,1);
+ r=TY.score('the','th',{lang:'en'});a.equal(r.prog,-1,'english has no in-progress');
+ r=TY.score('ab','ac',{lang:'en'});a.deepEqual(r.st,[1,2],'en last char wrong immediately');
+ // 일본어: 변환 중(comp 이후)은 비교하지 않는다
+ r=TY.score('漢字です','かんじ',{lang:'ja',comp:0});a.deepEqual(r.st,[3,0,0,0]);a.equal(r.wrong,0);a.equal(r.caret,0);
+ r=TY.score('漢字です','漢字でs',{lang:'ja',comp:2});a.deepEqual(r.st,[1,1,3,0]);
+ r=TY.score('漢字です','感じ',{lang:'ja',comp:-1});a.deepEqual(r.st,[2,2,0,0]);
+ // 실수 세기: 확정된 틀린 글자 한 번만
+ {const rec={},T='갑시다';let m=0;
+  for(const v of ['ㄱ','가','갑','값','값 ','값','값 ']){m+=TY.mistakes(rec,TY.score(T,v,{lang:'ko'}).st,v)}a.equal(m,3,'값 stays one mistake while it goes wrong→in progress→wrong; the space typed twice counts twice');
+  for(const v of ['','갑','갑시','갑시다'])m+=TY.mistakes(rec,TY.score(T,v,{lang:'ko'}).st,v);a.equal(m,3,'fixes keep count');a.deepEqual(rec,{});
+  const r2={};let n=0;for(const v of ['t','te','t','te','th'])n+=TY.mistakes(r2,TY.score('the',v,{lang:'en'}).st,v);a.equal(n,2,'a wrong char deleted and typed again is a new mistake');
+  const r3={};n=0;for(const v of ['tx','t','ty','th'])n+=TY.mistakes(r3,TY.score('the',v,{lang:'en'}).st,v);a.equal(n,2,'different wrong char counts again');
+  {const r5={},T='가나다';let k=0;for(const v of ['가','가ㅎ','가하','가하ㄷ'])k+=TY.mistakes(r5,TY.score(T,v,{lang:'ko'}).st,v,true);a.equal(k,1,'composing wrong syllable counted once, when committed');
+   k=0;const r6={};for(const v of ['가ㅎ','가하'])k+=TY.mistakes(r6,TY.score(T,v,{lang:'ko'}).st,v,true);a.equal(k,0,'not yet committed');k+=TY.mistakes(r6,TY.score(T,'가하',{lang:'ko'}).st,'가하',false);a.equal(k,1,'counted at the end');}
+  const r4={};n=0;for(const v of ['tx','tx','tx'])n+=TY.mistakes(r4,TY.score('the',v,{lang:'en'}).st,v);a.equal(n,1,'repeated events do not recount');}
+ // 속도 계산
+ a.equal(TY.perMin(100,30000),200);a.equal(TY.wpm(250,60000),50);a.equal(TY.wpm(0,0),0);a.equal(TY.accuracy(97,3),97);a.equal(TY.accuracy(0,0),null);a.equal(TY.accuracy(199,1),99,'floor: 100% only when perfect');a.equal(TY.accuracy(5,0),100);
+ a.deepEqual(TY.speed('ko',{keys:206,correct:80,wrong:0},30000),{main:412,sub:160});a.deepEqual(TY.speed('en',{correct:300,wrong:10},60000),{main:60,sub:62});a.deepEqual(TY.speed('ja',{correct:105,wrong:3},30000),{main:210,sub:null});
+ a.deepEqual(TY.windows([20,45,45,40],'ko'),[240,300,0,0]);a.deepEqual(TY.windows([25,50],'en'),[60,60]);
+ // 뽑기: 한 바퀴 안에 겹치지 않고, 바퀴가 바뀌어도 바로 반복되지 않음
+ for(const n of [1,2,3,7,40]){let seed=n*7;const rnd=()=>((seed=(seed*1103515245+12345)%2147483648)/2147483648);const d=TY.deck(n,rnd);let last=-1;
+  for(let cyc=0;cyc<30;cyc++){const got=new Set();for(let i=0;i<n;i++){const x=d();a.ok(n===1||x!==last,'no immediate repeat');last=x;got.add(x)}a.equal(got.size,n,'permutation per cycle')}}
+ a.equal(TY.norm('it’s “ok”\n','en'),'it\'s "ok" ');a.equal(TY.norm('なに?!','ja'),'なに？！');a.equal(TY.norm('가','ko'),'가');
+ a.equal(TY.fill('{s}타 {a}%',{s:412,a:97}),'412타 97%');
+ // 콘텐츠: 문장 수와 중복
+ const TC=require('./content/typing-test.json');for(const l of ['ko','en','ja']){const s=TC[l].js.sentences;a.ok(s.length>=40,l+' sentences');a.equal(new Set(s).size,s.length,l+' dup');
+  s.forEach(x=>{a.ok(x===x.trim()&&x.length>3,'sentence ok');a.ok(!/[‘’“”]/.test(x),'no curly quotes');a.ok(x===x.normalize('NFC'))})}
+ a.ok(TC.en.js.words.length>=190&&new Set(TC.en.js.words).size===TC.en.js.words.length);a.ok(TC.en.js.words.every(w=>/^[a-z]+$/.test(w)));a.ok(!TC.ja.js.sentences.some(x=>/ /.test(x)));}
+// screen-recorder
+{const SR=require('./src/assets/screen-recorder.js');
+ a.equal(SR.pickMime(SR.MIMES,m=>m.startsWith('video/webm')),'video/webm;codecs=vp9,opus');a.equal(SR.pickMime(SR.MIMES,m=>/mp4/.test(m)),SR.MIMES[0]);
+ a.equal(SR.pickMime(SR.MIMES,m=>m==='video/mp4'),'video/mp4');a.equal(SR.pickMime(SR.MIMES,()=>false),'');a.equal(SR.pickMime(SR.MIMES,m=>{if(m.includes('mp4'))throw 0;return m==='video/webm'}),'video/webm');
+ a.equal(SR.pickMime(SR.MIMES,m=>m==='video/webm;codecs=vp8,opus'||m==='video/webm'),'video/webm;codecs=vp8,opus');
+ a.equal(SR.fmt(0),'00:00');a.equal(SR.fmt(9.9),'00:09');a.equal(SR.fmt(75),'01:15');a.equal(SR.fmt(3599),'59:59');a.equal(SR.fmt(3600),'1:00:00');a.equal(SR.fmt(-3),'00:00');
+ a.equal(SR.fileName(new Date(2026,0,5,9,7),'video/webm;codecs=vp9'),'screen-recording-20260105-0907.webm');a.equal(SR.fileName(new Date(2026,11,31,23,59),'video/mp4;codecs=avc1'),'screen-recording-20261231-2359.mp4');
+ a.deepEqual(SR.PRESETS.map(p=>p.bps),[2500000,5000000,8000000]);
+ a.equal(SR.estimate(8000000,60,false),60000000);a.equal(SR.estimate(5000000,60,true),(5000000+128000)*60/8);a.equal(SR.estimate(2500000,0,true),0);
+ a.equal(SR.size(500*1024),'500 KB');a.equal(SR.size(5*1048576),'5.0 MB');
+ for(const [n,k] of [['NotAllowedError','denied'],['NotFoundError','nodev'],['NotReadableError','busy'],['NotSupportedError','unsupported'],['Weird','fail']])a.equal(SR.errKey({name:n}),k);a.equal(SR.errKey(null),'fail');
+ // WebM Duration 채우기: EBML 헤더 + Segment(크기 모름) + Info(TimecodeScale, MuxingApp) + Cluster
+ const ebml=[0x1A,0x45,0xDF,0xA3,0x84,0x42,0x86,0x81,0x01],seg=[0x18,0x53,0x80,0x67,0x01,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF];
+ const infoBody=[0x2A,0xD7,0xB1,0x83,0x0F,0x42,0x40, 0x4D,0x80,0x82,0x51,0x57],info=[0x15,0x49,0xA9,0x66,0x80|infoBody.length,...infoBody],cl=[0x1F,0x43,0xB6,0x75,0x01,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xE7,0x81,0x00];
+ const src=Uint8Array.from([...ebml,...seg,...info,...cl]),out=SR.fixWebmDuration(src,12345.5);a.ok(out,'patched');
+ const find=(b)=>{let p=ebml.length+seg.length;const id=SR.vint(b,p,1);a.equal(id.v,0x1549A966);const sz=SR.vint(b,p+id.len);let q=p+id.len+sz.len,end=q+sz.v,dur=null,scale=null;
+  while(q<end){const c=SR.vint(b,q,1),s=SR.vint(b,q+c.len),d=q+c.len+s.len;if(c.v===0x4489)dur=new DataView(b.buffer,b.byteOffset+d,8).getFloat64(0);if(c.v===0x2AD7B1)scale=b[d]*65536+b[d+1]*256+b[d+2];q=d+s.v}return {dur,scale,end}};
+ const f=find(out);a.equal(f.dur,12345.5);a.equal(f.scale,1000000);a.deepEqual(Array.from(out.slice(f.end)),cl,'cluster bytes untouched');a.equal(out.length,src.length+7+11);
+ a.equal(find(SR.fixWebmDuration(out,500)).dur,500,'existing duration overwritten');
+ a.equal(SR.fixWebmDuration(Uint8Array.from([1,2,3]),1),null);a.equal(SR.fixWebmDuration(Uint8Array.from([...ebml,...seg,0x11,0x4D,0x9B,0x74,0x80]),1),null,'SeekHead: leave alone');
+ // 크기를 아는 Segment도 크기를 고친다
+ const known=Uint8Array.from([...ebml,0x18,0x53,0x80,0x67,0x40,info.length+cl.length,...info,...cl]);const ko=SR.fixWebmDuration(known,99);a.ok(ko);a.equal(SR.vint(ko,ebml.length+4).v,info.length+cl.length+7+11);}
 console.log('all tests passed');
