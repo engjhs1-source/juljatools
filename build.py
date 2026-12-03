@@ -262,7 +262,7 @@ def main():
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))
-                 + f'<section class="faq"><h2>{e(s["faq"])}</h2>{faq}</section><section><h2>{e(s["more"])}</h2>{tool_list(lang, tool)}</section>')
+                 + f'<section class="faq"><h2>{e(s["faq"])}</h2>{faq}</section><section class="more"><h2>{e(s["more"])}</h2>{tool_list(lang, tool)}</section>')
             sc = f'<script src="/assets/common.js"></script><script src="/assets/{tool}.js"></script>'
             write(f"{lang}/{tool}/index.html", page(lang, f"{tool}/", f'{c["title"]} | {BRAND}', c["desc"], m, sc, t))
             urls.append(f"{lang}/{tool}/")
