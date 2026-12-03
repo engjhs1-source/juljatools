@@ -297,4 +297,62 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  for(const [s,w] of S)eq(N.ordShort(s),w);
  eq(N.caps('one hundred','sentence'),'One hundred');eq(N.caps('one','upper'),'ONE');eq(N.enWords('１２'),'twelve');eq(N.enWords(''),'');eq(N.enWords('abc'),'');
 }
+{const G=require('./src/assets/age-calc.js');const D=(y,m,d)=>({y,m,d}),P=s=>{const[y,m,d]=s.split('-').map(Number);return {y,m,d}};
+ // valid / daysInMonth
+ a.ok(G.valid(2024,2,29)&&!G.valid(2023,2,29)&&!G.valid(1900,2,29)&&G.valid(2000,2,29)&&!G.valid(2024,4,31)&&!G.valid(2024,13,1)&&!G.valid(2024,0,1));
+ a.ok(G.valid(1873,1,1)&&!G.valid(1872,12,31)&&G.valid(2100,12,31)&&!G.valid(2101,1,1)&&!G.valid(2024.5,1,1)&&!G.valid('2024',1,1));
+ a.equal(G.daysInMonth(2024,2),29);a.equal(G.daysInMonth(2023,2),28);a.equal(G.daysInMonth(1900,2),28);a.equal(G.daysInMonth(2000,2),29);a.equal(G.daysInMonth(2024,12),31);a.equal(G.daysInMonth(2024,11),30);
+ // parseDate
+ for(const s of ['1990-05-17','1990.5.17','1990/5/17','19900517','1990년 5월 17일','1990年5月17日','１９９０－０５－１７','１９９０年５月１７日',' 1990. 5. 17. ','1990-5-17','1990년5월17일'])a.deepEqual(G.parseDate(s),D(1990,5,17),s);
+ for(const s of ['1990-02-30','19901317','abc','','1990-05','1872-12-31','2101-01-01','199005170',null,'90-05-17'])a.equal(G.parseDate(s),null,String(s));
+ // cmp / daysBetween / addDays / weekday
+ a.ok(G.cmp(D(2024,1,2),D(2024,1,1))>0&&G.cmp(D(2023,12,31),D(2024,1,1))<0&&G.cmp(D(2024,3,3),D(2024,3,3))===0);
+ a.equal(G.daysBetween(D(2024,1,1),D(2025,1,1)),366);a.equal(G.daysBetween(D(2025,1,1),D(2024,1,1)),-366);a.equal(G.daysBetween(D(2024,3,9),D(2024,3,11)),2);
+ a.equal(G.daysBetween(D(1990,5,17),D(2024,12,3)),12619);a.equal(G.daysBetween(D(1873,1,1),D(2100,12,31)),83274);
+ a.deepEqual(G.addDays(D(2024,2,28),1),D(2024,2,29));a.deepEqual(G.addDays(D(2023,2,28),1),D(2023,3,1));a.deepEqual(G.addDays(D(2024,1,1),-1),D(2023,12,31));a.deepEqual(G.addDays(D(1990,5,17),10000),D(2017,10,2));
+ a.equal(G.weekday(D(2024,12,3)),2);a.equal(G.weekday(D(1990,5,17)),4);a.equal(G.weekday(D(2000,1,1)),6);a.equal(G.weekday(D(1873,1,1)),3);
+ // fullAge
+ const b=D(1990,5,17);a.equal(G.fullAge(b,D(2024,5,16)),33);a.equal(G.fullAge(b,D(2024,5,17)),34);a.equal(G.fullAge(b,D(2024,12,3)),34);a.equal(G.fullAge(b,D(2025,1,1)),34);a.equal(G.fullAge(b,b),0);a.equal(G.fullAge(b,D(1990,5,16)),null);
+ const L=D(2000,2,29);a.equal(G.fullAge(L,D(2023,2,28)),22);a.equal(G.fullAge(L,D(2023,3,1)),23);a.equal(G.fullAge(L,D(2024,2,28)),23);a.equal(G.fullAge(L,D(2024,2,29)),24);
+ // ymd
+ a.deepEqual(G.ymd(D(1990,1,31),D(1990,3,1)),{y:0,m:1,d:1});a.deepEqual(G.ymd(L,D(2001,2,28)),{y:1,m:0,d:0});a.deepEqual(G.ymd(b,D(2024,12,3)),{y:34,m:6,d:16});
+ a.deepEqual(G.ymd(b,b),{y:0,m:0,d:0});a.deepEqual(G.ymd(D(1990,1,31),D(1990,2,28)),{y:0,m:1,d:0});a.deepEqual(G.ymd(D(1990,1,31),D(1990,4,30)),{y:0,m:3,d:0});a.deepEqual(G.ymd(D(1990,1,31),D(1990,4,29)),{y:0,m:2,d:29});
+ a.deepEqual(G.ymd(D(2024,1,31),D(2024,2,29)),{y:0,m:1,d:0});a.deepEqual(G.ymd(D(1990,12,31),D(1991,1,30)),{y:0,m:0,d:30});a.equal(G.ymd(b,D(1990,1,1)),null);
+ // 다른 방식(하루씩 세기)과 맞춰 보기: y년 m달을 처음 b에서 더해 t를 넘지 않고, 하나 더 더하면 넘는다
+ const addM=(x,k)=>{const n=x.y*12+x.m-1+k,y=Math.floor(n/12),m=n%12+1;return {y,m,d:Math.min(x.d,G.daysInMonth(y,m))}};
+ for(let i=0;i<3000;i++){const s=G.addDays(D(1950,1,1),(i*7919)%30000),t=G.addDays(s,(i*104729)%9000),r=G.ymd(s,t),k=r.y*12+r.m;
+  a.ok(r.m>=0&&r.m<12&&r.d>=0);a.ok(G.cmp(addM(s,k),t)<=0);a.ok(G.cmp(addM(s,k+1),t)>0);a.deepEqual(G.addDays(addM(s,k),r.d),t)}
+ // korean / year age
+ a.equal(G.koreanAge(b,D(2024,12,3)),35);a.equal(G.yearAge(b,D(2024,12,3)),34);a.equal(G.koreanAge(D(2024,12,31),D(2025,1,1)),2);
+ // nextBirthday
+ a.deepEqual(G.nextBirthday(b,D(2024,12,3)),{date:D(2025,5,17),days:165,turns:35});a.deepEqual(G.nextBirthday(b,D(2024,5,17)),{date:D(2024,5,17),days:0,turns:34});
+ a.deepEqual(G.nextBirthday(b,D(2024,5,16)),{date:D(2024,5,17),days:1,turns:34});
+ a.deepEqual(G.nextBirthday(L,D(2023,2,28)),{date:D(2023,3,1),days:1,turns:23});a.deepEqual(G.nextBirthday(L,D(2023,3,1)),{date:D(2023,3,1),days:0,turns:23});
+ a.deepEqual(G.nextBirthday(L,D(2023,3,2)),{date:D(2024,2,29),days:364,turns:24});a.deepEqual(G.nextBirthday(L,D(2024,2,29)),{date:D(2024,2,29),days:0,turns:24});
+ a.deepEqual(G.nextBirthday(L,D(2024,3,1)),{date:D(2025,3,1),days:365,turns:25});a.deepEqual(G.nextBirthday(D(1990,12,31),D(2024,12,31)).days,0);
+ for(let i=0;i<500;i++){const s=G.addDays(D(1950,1,1),i*37),t=G.addDays(s,i*53),n=G.nextBirthday(s,t);a.equal(n.turns,n.days===0?G.fullAge(s,t):G.fullAge(s,t)+1);a.equal(G.fullAge(s,n.date),n.turns);a.ok(n.days<=366)}
+ // animal / kanshi
+ a.equal(G.animal(1990),6);a.equal(G.animal(2024),4);a.equal(G.animal(2020),0);a.equal(G.animal(1984),0);a.equal(G.animal(1873),9);
+ a.deepEqual(G.kanshi(1984),{stem:0,branch:0});a.deepEqual(G.kanshi(1990),{stem:6,branch:6});a.deepEqual(G.kanshi(2024),{stem:0,branch:4});a.deepEqual(G.kanshi(1926),{stem:2,branch:2});
+ // starSign boundaries
+ const SS=[[3,20,11],[3,21,0],[4,19,0],[4,20,1],[5,20,1],[5,21,2],[6,21,2],[6,22,3],[7,22,3],[7,23,4],[8,22,4],[8,23,5],[9,22,5],[9,23,6],[10,23,6],[10,24,7],[11,22,7],[11,23,8],[12,21,8],[12,22,9],[12,31,9],[1,1,9],[1,19,9],[1,20,10],[2,18,10],[2,19,11],[2,29,11]];
+ for(const [m,d,v] of SS)a.equal(G.starSign(m,d),v,m+'/'+d);
+ // 和暦
+ const W=[['1989-01-07','S',64],['1989-01-08','H',1],['2019-04-30','H',31],['2019-05-01','R',1],['1926-12-24','T',15],['1926-12-25','S',1],['1912-07-29','M',45],['1912-07-30','T',1],['1990-05-17','H',2],['1873-01-01','M',6],['2024-12-03','R',6]];
+ for(const [s,k,y] of W){a.deepEqual(G.toWareki(P(s)),{key:k,year:y},s);a.deepEqual(G.fromWareki(k,y,...s.split('-').slice(1).map(Number)),P(s),'from '+s)}
+ a.equal(G.toWareki(D(1872,12,31)),null);
+ a.equal(G.fromWareki('H',31,5,1),null);a.equal(G.fromWareki('S',65,1,1),null);a.equal(G.fromWareki('R',1,4,30),null);a.equal(G.fromWareki('T',1,7,29),null);a.equal(G.fromWareki('S',64,1,8),null);
+ a.equal(G.fromWareki('H',2,2,30),null);a.equal(G.fromWareki('H',0,5,1),null);a.equal(G.fromWareki('X',2,5,1),null);a.equal(G.fromWareki('M',5,1,1),null);
+ a.deepEqual(G.fromWareki('H',31),{y:2019});a.equal(G.fromWareki('H',32),null);a.deepEqual(G.fromWareki('S',64),{y:1989});a.equal(G.fromWareki('S',65),null);a.deepEqual(G.fromWareki('R',1),{y:2019});
+ a.deepEqual(G.fromWareki('M',1),{y:1868});a.deepEqual(G.fromWareki('M',45),{y:1912});a.equal(G.fromWareki('M',46),null);a.deepEqual(G.fromWareki('T',15),{y:1926});a.equal(G.fromWareki('T',16),null);a.equal(G.fromWareki('H',0),null);
+ for(let i=0;i<2850;i++){const x=G.addDays(D(1873,1,1),i*29),w=G.toWareki(x);a.deepEqual(G.fromWareki(w.key,w.year,x.m,x.d),x)}
+ // jaSchool
+ const sc=G.jaSchool(D(1990,4,1));a.deepEqual(sc.map(x=>x.key),['es_in','es_out','jh_in','jh_out','hs_in','hs_out','un_in','un_out']);
+ a.deepEqual(sc,[{key:'es_in',y:1996,m:4},{key:'es_out',y:2002,m:3},{key:'jh_in',y:2002,m:4},{key:'jh_out',y:2005,m:3},{key:'hs_in',y:2005,m:4},{key:'hs_out',y:2008,m:3},{key:'un_in',y:2008,m:4},{key:'un_out',y:2012,m:3}]);
+ a.equal(G.jaSchool(D(1990,4,2))[0].y,1997);a.equal(G.jaSchool(D(1990,1,1))[0].y,1996);a.equal(G.jaSchool(D(1990,12,31))[0].y,1997);a.equal(G.jaSchool(D(1990,5,17))[7].y,2013);
+ // milestones
+ const ms=G.milestones(b,D(2024,12,3));a.deepEqual(ms.map(x=>x.n),[1000,5000,10000,15000,20000,25000,30000]);
+ a.deepEqual(ms[0],{n:1000,date:D(1993,2,10),days:-11619});a.deepEqual(ms[2],{n:10000,date:D(2017,10,2),days:-2619});a.deepEqual(ms[3],{n:15000,date:D(2031,6,11),days:2381});
+ a.equal(G.milestones(b,D(2017,10,2))[2].days,0);
+}
 console.log('all tests passed');

@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -23,7 +23,7 @@ C = {t: _load(t) for t in TOOLS}  # 도구별 문구: content/<도구>.json
 
 
 def body(tool, u):
-    u = {k: e(v) for k, v in u.items()}
+    u = {k: e(v) if isinstance(v, str) else [e(x) for x in v] for k, v in u.items()}
     if tool == "char-counter":
         return f'''<div class="panel"><label for="cc-input">{u["label"]}</label><textarea id="cc-input" placeholder="{u["ph"]}"></textarea>
 <div class="row"><button type="button" class="btn ghost" data-copy="cc-input">{{COPY}}</button><button type="button" class="btn ghost" id="cc-tidy">{u["tidy"]}</button><button type="button" class="btn ghost" id="cc-clear">{u["clear"]}</button><button type="button" class="btn ghost" id="cc-undo" hidden>{u["undo"]}</button></div>
@@ -227,6 +227,46 @@ def body(tool, u):
                f'<div id="nw-routs" hidden>{box("rc", u["rc"])}{box("rw", u["rw"])}</div>')
         return head + f'<div id="nw-outs" hidden>{outs}</div>{rev}</div>'
 
+    if tool == "age-calc":
+        P = u["page"]
+        def stat(i, lab, extra=""):
+            return f'<div class="stat"><b id="{i}" data-l="{lab}"></b>{extra}<span>{lab}</span></div>'
+        stats = stat("ag-days", u["l_days"]) + stat("ag-born", u["l_born"]) + stat("ag-wd", u["l_wd"])
+        if P == "ja":
+            stats += stat("ag-kazoe", u["l_kazoe"]) + stat("ag-wareki", u["l_wareki"])
+        if P == "ko":
+            stats += stat("ag-kor", u["l_kor"]) + stat("ag-yr", u["l_yr"])
+        kan = f'<i class="ag-k" id="ag-kanshi" data-l="{u["l_kanshi"]}"></i>' if P != "en" else ""
+        stats += stat("ag-animal", u["l_animal"], kan) + stat("ag-star", u["l_star"])
+        notes = f'<p class="hint">{u["animal_note"]}</p>'
+        if P == "ko":
+            notes = '<ul class="ag-notes">' + "".join(f"<li>{x}</li>" for x in u["ages"]) + "</ul>" + notes
+        school = ""
+        if P == "ja":
+            school = (f'<h2 class="ip-h">{u["school"]}</h2><div class="ag-tw"><table class="ag-tbl" id="ag-school"><thead><tr><th scope="col">{u["school_y"]}</th><th scope="col">{u["school_e"]}</th></tr></thead><tbody></tbody></table></div>'
+                      f'<p class="hint">{u["school_note"]}</p><textarea id="ag-school-text" hidden></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-copy="ag-school-text">{u["school_copy"]}</button></div>')
+        conv = ""
+        if P == "ja":
+            eras = "".join(f'<option value="{k}"{" selected" if k == "H" else ""}>{n}</option>' for k, n in [("M", "明治"), ("T", "大正"), ("S", "昭和"), ("H", "平成"), ("R", "令和")])
+            conv = (f'<h2 class="ip-h">{u["conv"]}</h2><div class="row ag-conv" style="margin-top:6px"><div><label for="ag-era">{u["era"]}</label><select id="ag-era">{eras}</select></div>'
+                    f'<div><label for="ag-eyear">{u["eyear"]}</label><input type="text" id="ag-eyear" inputmode="numeric" autocomplete="off" placeholder="{u["eyear_ph"]}"></div>'
+                    f'<div class="ag-co"><span class="sub" style="margin:0" id="ag-e2w-l">{u["e2w"]}</span><output id="ag-e2w" aria-labelledby="ag-e2w-l" aria-live="polite"></output></div></div>'
+                    f'<div class="row ag-conv"><div><label for="ag-wyear">{u["wyear"]}</label><input type="text" id="ag-wyear" inputmode="numeric" autocomplete="off" placeholder="{u["wyear_ph"]}"></div>'
+                    f'<div class="ag-co"><span class="sub" style="margin:0" id="ag-w2e-l">{u["w2e"]}</span><output id="ag-w2e" aria-labelledby="ag-w2e-l" aria-live="polite"></output></div></div><p class="hint">{u["conv_note"]}</p>')
+        return f'''<div class="panel" id="ag"><fieldset class="segf"><legend>{u["birth"]}</legend><div class="ag-date">
+<div class="ag-yf"><label for="ag-y">{u["y"]}</label><input type="text" id="ag-y" inputmode="numeric" autocomplete="bday-year" placeholder="{u["y_ph"]}" spellcheck="false"></div>
+<div><label for="ag-m">{u["m"]}</label><select id="ag-m" autocomplete="bday-month"></select></div>
+<div><label for="ag-d">{u["d"]}</label><select id="ag-d" autocomplete="bday-day"></select></div></div></fieldset>
+<p class="hint">{u["paste"]}</p><div class="chips" id="ag-ex" style="margin-top:10px" role="group" aria-label="{u["examples"]}"></div>
+<div class="row"><div class="ag-reff"><label for="ag-ref">{u["ref"]}</label><input type="date" id="ag-ref" min="1873-01-01" max="2100-12-31"></div><button type="button" class="btn ghost" id="ag-today">{u["today"]}</button></div>
+<p class="msg" id="ag-msg" aria-live="polite"></p><p class="ag-empty" id="ag-empty">{u["empty"]}</p>
+<div id="ag-out" hidden><div class="ag-main"><span class="sub" style="margin:0">{u["l_full"]}</span><div class="ag-big" id="ag-full" data-l="{u["l_full"]}"></div>
+<p class="ag-ymd"><span class="sr">{u["l_ymd"]}: </span><span id="ag-ymd" data-l="{u["l_ymd"]}"></span></p></div>
+<p class="ag-nextw"><span class="sub">{u["l_next"]}</span><span id="ag-next" data-l="{u["l_next"]}"></span></p>
+<div class="stats ag-stats">{stats}</div>{notes}{school}
+<h2 class="ip-h">{u["miles"]}</h2><ul class="ag-miles" id="ag-miles"></ul>
+<textarea id="ag-sum" hidden></textarea><div class="row"><button type="button" class="btn" data-copy="ag-sum">{u["copy_all"]}</button></div></div>{conv}</div>'''
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -304,7 +344,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))
