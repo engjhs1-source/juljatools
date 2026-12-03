@@ -1,97 +1,271 @@
 {
  "ko": {
   "name": "팀 나누기",
-  "one": "이름을 넣으면 무작위로 팀 편성",
+  "one": "이름을 넣으면 무작위로 팀 편성, 리더 뽑기까지",
   "title": "팀 나누기 - 랜덤 조 편성",
-  "desc": "이름을 넣고 팀 수를 정하면 무작위로 조를 나눠 줍니다. 수업 조 편성, 체육대회, 게임 팀 짜기에 쓰세요.",
-  "intro": "수업 조 편성, 운동 경기, 게임 팀 짜기에 쓰세요. 누를 때마다 새로 섞습니다.",
+  "desc": "이름을 넣고 팀 수나 팀당 인원을 정하면 무작위로 조를 나눠 줍니다. 팀마다 리더를 뽑고, 색깔·동물 팀 이름도 붙일 수 있습니다. 수업 조 편성, 체육대회, 게임 팀 짜기에 쓰세요.",
+  "intro": "수업 조 편성, 운동 경기, 게임 팀 짜기에 쓰세요. 이름이 한 명씩 팀으로 배정되고, 누를 때마다 새로 섞습니다.",
   "ui": {
    "names": "이름 (줄바꿈 또는 쉼표로 구분)",
    "names_ph": "민수\n지영\n현우\n서연\n도윤\n하은",
+   "clear": "이름 지우기",
+   "mode": "나누는 방법",
+   "by_teams": "팀 수로",
+   "by_size": "팀당 인원으로",
    "count": "팀 수",
-   "go": "팀 나누기"
+   "style": "팀 이름",
+   "leader": "팀마다 리더 뽑기",
+   "go": "팀 나누기",
+   "again": "다시 섞기",
+   "save": "이미지로 저장"
   },
   "js": {
    "team": "{n}팀",
    "tooFew": "이름이 팀 수보다 적습니다. 이름을 더 넣거나 팀 수를 줄이세요.",
-   "minTeams": "팀 수는 2 이상이어야 합니다."
+   "minTeams": "팀 수는 2 이상이어야 합니다.",
+   "minSize": "팀당 인원은 1 이상이어야 합니다.",
+   "oneTeam": "이대로는 팀이 하나만 나옵니다. 이름을 더 넣거나 팀당 인원을 줄이세요.",
+   "countLabel": "팀 수",
+   "sizeLabel": "팀당 인원",
+   "styleLabels": [
+    [
+     "num",
+     "숫자"
+    ],
+    [
+     "color",
+     "색깔"
+    ],
+    [
+     "animal",
+     "동물"
+    ]
+   ],
+   "colors": [
+    "빨강팀",
+    "파랑팀",
+    "초록팀",
+    "노랑팀",
+    "보라팀",
+    "주황팀",
+    "분홍팀",
+    "하늘팀",
+    "회색팀",
+    "갈색팀"
+   ],
+   "animals": [
+    "호랑이팀",
+    "독수리팀",
+    "곰팀",
+    "여우팀",
+    "돌고래팀",
+    "늑대팀",
+    "사자팀",
+    "판다팀",
+    "고래팀",
+    "부엉이팀"
+   ],
+   "people": "{n}명",
+   "summary": "총 {n}명 · {k}팀",
+   "leader": "리더"
   },
   "faq": [
    [
     "인원이 딱 나누어떨어지지 않으면요?",
-    "앞 팀부터 한 명씩 더 들어갑니다. 예를 들어 7명을 3팀으로 나누면 3명, 2명, 2명이 됩니다."
+    "앞 팀부터 한 명씩 더 들어갑니다. 7명을 3팀으로 나누면 3명, 2명, 2명이 됩니다. 팀당 인원으로 나누면 그 인원을 넘지 않게 팀 수를 정한 뒤 고르게 나눕니다."
    ],
    [
-    "결과가 마음에 들지 않으면요?",
-    "버튼을 다시 누르면 새로 섞습니다."
+    "리더는 어떻게 뽑나요?",
+    "팀마다 한 명을 무작위로 골라 별 표시와 굵은 글씨로 보여 줍니다."
+   ],
+   [
+    "팀 이름이 모자라면요?",
+    "색깔과 동물 이름은 10개까지 있습니다. 팀이 더 많으면 나머지는 숫자 이름을 씁니다."
    ],
    [
     "입력한 이름은 저장되나요?",
-    "저장하지 않습니다. 이름은 브라우저 안에서만 쓰이고 페이지를 닫으면 사라집니다."
+    "다음에 다시 쓸 수 있도록 이 브라우저에만 보관하고 서버로는 보내지 않습니다. 이름 지우기 버튼을 누르면 함께 지워집니다."
    ]
   ]
  },
  "en": {
   "name": "Random team generator",
-  "one": "Split a list of names into random teams",
+  "one": "Split names into random teams, with leaders",
   "title": "Random Team Generator - split names into groups",
-  "desc": "Paste a list of names, choose how many teams you need and get random, evenly sized groups. Handy for classrooms, sports and game nights.",
-  "intro": "For classrooms, pickup games and game nights. Every press reshuffles.",
+  "desc": "Paste a list of names, choose the number of teams or people per team and get random, evenly sized groups. Pick a leader for each team and use color or animal team names. Handy for classrooms, sports and game nights.",
+  "intro": "For classrooms, pickup games and game nights. Names are dealt into teams one by one, and every press reshuffles.",
   "ui": {
    "names": "Names (one per line, or separated by commas)",
    "names_ph": "Alex\nSam\nJordan\nTaylor\nRiley\nCasey",
+   "clear": "Clear names",
+   "mode": "Split by",
+   "by_teams": "Number of teams",
+   "by_size": "People per team",
    "count": "Number of teams",
-   "go": "Make teams"
+   "style": "Team names",
+   "leader": "Pick a leader for each team",
+   "go": "Make teams",
+   "again": "Reshuffle",
+   "save": "Save as image"
   },
   "js": {
    "team": "Team {n}",
    "tooFew": "There are fewer names than teams. Add names or lower the number of teams.",
-   "minTeams": "You need at least 2 teams."
+   "minTeams": "You need at least 2 teams.",
+   "minSize": "People per team must be at least 1.",
+   "oneTeam": "That would make only one team. Add names or lower the number of people per team.",
+   "countLabel": "Number of teams",
+   "sizeLabel": "People per team",
+   "styleLabels": [
+    [
+     "num",
+     "Numbers"
+    ],
+    [
+     "color",
+     "Colors"
+    ],
+    [
+     "animal",
+     "Animals"
+    ]
+   ],
+   "colors": [
+    "Red team",
+    "Blue team",
+    "Green team",
+    "Yellow team",
+    "Purple team",
+    "Orange team",
+    "Pink team",
+    "Sky team",
+    "Gray team",
+    "Brown team"
+   ],
+   "animals": [
+    "Tigers",
+    "Eagles",
+    "Bears",
+    "Foxes",
+    "Dolphins",
+    "Wolves",
+    "Lions",
+    "Pandas",
+    "Whales",
+    "Owls"
+   ],
+   "people": [
+    "{n} person",
+    "{n} people"
+   ],
+   "summary": "{n} people · {k} teams",
+   "leader": "leader"
   },
   "faq": [
    [
     "What if the names do not divide evenly?",
-    "The first teams get one extra person. Seven names in three teams gives 3, 2 and 2."
+    "The first teams get one extra person. Seven names in three teams gives 3, 2 and 2. When you split by people per team, the tool makes as many teams as needed so none goes over that size, then spreads people evenly."
    ],
    [
-    "Can I reshuffle?",
-    "Yes. Press the button again and the names are shuffled from scratch."
+    "How are leaders picked?",
+    "One person in each team is chosen at random and shown in bold with a star."
+   ],
+   [
+    "What if there are more teams than names in a style?",
+    "Colors and animals have 10 names each. Any teams beyond that get numbers."
    ],
    [
     "Are the names saved?",
-    "No. They stay in your browser and are gone when you close the page."
+    "They are kept in this browser only, so they are there next time, and never sent to a server. \"Clear names\" removes them."
    ]
   ]
  },
  "ja": {
   "name": "チーム分け",
-  "one": "名前を入れるとランダムにチームを作る",
+  "one": "名前を入れるとランダムにチーム分け、リーダー決めも",
   "title": "チーム分けツール - ランダムにグループ分け",
-  "desc": "名前を入力してチーム数を決めると、ランダムにグループ分けします。授業の班分け、スポーツ、ゲームのチーム決めに。",
-  "intro": "授業の班分け、スポーツ、ゲームのチーム決めに。押すたびに混ぜ直します。",
+  "desc": "名前を入力してチーム数か1チームの人数を決めると、ランダムにグループ分けします。チームごとのリーダー決めや、色・動物のチーム名にも対応。授業の班分け、スポーツ、ゲームのチーム決めに。",
+  "intro": "授業の班分け、スポーツ、ゲームのチーム決めに。名前が一人ずつチームに配られ、押すたびに混ぜ直します。",
   "ui": {
    "names": "名前(改行またはカンマで区切る)",
    "names_ph": "さくら\nはると\nゆい\nそうた\nひな\nれん",
+   "clear": "名前を消去",
+   "mode": "分け方",
+   "by_teams": "チーム数で",
+   "by_size": "1チームの人数で",
    "count": "チーム数",
-   "go": "チームを分ける"
+   "style": "チーム名",
+   "leader": "チームごとにリーダーを決める",
+   "go": "チームを分ける",
+   "again": "混ぜ直す",
+   "save": "画像で保存"
   },
   "js": {
    "team": "チーム{n}",
    "tooFew": "名前の数がチーム数より少ないです。名前を増やすか、チーム数を減らしてください。",
-   "minTeams": "チーム数は2以上にしてください。"
+   "minTeams": "チーム数は2以上にしてください。",
+   "minSize": "1チームの人数は1以上にしてください。",
+   "oneTeam": "このままでは1チームしかできません。名前を増やすか、1チームの人数を減らしてください。",
+   "countLabel": "チーム数",
+   "sizeLabel": "1チームの人数",
+   "styleLabels": [
+    [
+     "num",
+     "番号"
+    ],
+    [
+     "color",
+     "色"
+    ],
+    [
+     "animal",
+     "動物"
+    ]
+   ],
+   "colors": [
+    "赤チーム",
+    "青チーム",
+    "緑チーム",
+    "黄チーム",
+    "紫チーム",
+    "オレンジチーム",
+    "ピンクチーム",
+    "水色チーム",
+    "灰色チーム",
+    "茶色チーム"
+   ],
+   "animals": [
+    "トラチーム",
+    "ワシチーム",
+    "クマチーム",
+    "キツネチーム",
+    "イルカチーム",
+    "オオカミチーム",
+    "ライオンチーム",
+    "パンダチーム",
+    "クジラチーム",
+    "フクロウチーム"
+   ],
+   "people": "{n}人",
+   "summary": "合計{n}人 · {k}チーム",
+   "leader": "リーダー"
   },
   "faq": [
    [
     "人数が割り切れないときは?",
-    "前のチームから一人ずつ多くなります。7人を3チームに分けると、3人、2人、2人になります。"
+    "前のチームから一人ずつ多くなります。7人を3チームに分けると、3人、2人、2人になります。1チームの人数で分けるときは、その人数を超えないようにチーム数を決めてから均等に分けます。"
    ],
    [
-    "結果を変えたいときは?",
-    "もう一度ボタンを押すと、最初から混ぜ直します。"
+    "リーダーはどう決まりますか?",
+    "各チームから一人をランダムに選び、星マークと太字で表示します。"
+   ],
+   [
+    "チーム名が足りないときは?",
+    "色と動物の名前は10個ずつあります。それより多いチームには番号の名前を使います。"
    ],
    [
     "入力した名前は保存されますか?",
-    "保存しません。名前はブラウザの中だけで使われ、ページを閉じると消えます。"
+    "次回も使えるよう、このブラウザにだけ保存し、サーバーには送信しません。「名前を消去」を押すと消えます。"
    ]
   ]
  }

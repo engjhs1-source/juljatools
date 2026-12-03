@@ -1,14 +1,21 @@
 {
  "ko": {
   "name": "글자수 세기",
-  "one": "공백 포함·제외, 바이트, 원고지 매수",
+  "one": "글자수·바이트·원고지 매수, 목표 글자수 진행 막대",
   "title": "글자수 세기 - 공백 포함·제외, 바이트 계산",
-  "desc": "자소서, 리포트, SNS 글의 글자수를 공백 포함·제외, 바이트, 원고지 매수로 바로 세어 줍니다. 입력한 글은 전송되지 않습니다.",
-  "intro": "글을 붙여 넣으면 바로 셉니다. 입력한 글은 어디에도 전송되지 않습니다.",
+  "desc": "자소서, 리포트, SNS 글의 글자수를 공백 포함·제외, 바이트, 원고지 매수로 바로 세어 줍니다. 목표 글자수를 정하면 남은 글자수를 막대로 보여 줍니다. 입력한 글은 전송되지 않습니다.",
+  "intro": "글을 붙여 넣으면 바로 셉니다. 목표 글자수를 정해 두면 얼마나 남았는지 줄자처럼 보여 줍니다. 입력한 글은 어디에도 전송되지 않습니다.",
   "ui": {
    "label": "세어 볼 글",
    "ph": "여기에 글을 입력하거나 붙여 넣으세요",
-   "clear": "지우기"
+   "clear": "지우기",
+   "tidy": "공백·줄바꿈 정리",
+   "undo": "되돌리기",
+   "goal": "목표 글자수",
+   "goal_ph": "예: 500",
+   "basis": "기준",
+   "presets": "자주 쓰는 목표",
+   "words": "자주 쓴 단어"
   },
   "js": {
    "stats": [
@@ -33,10 +40,58 @@
      "줄 수"
     ],
     [
+     "paras",
+     "문단 수"
+    ],
+    [
      "ms200",
      "원고지 200자 기준 매수"
     ]
-   ]
+   ],
+   "bases": [
+    [
+     "chars",
+     "공백 포함"
+    ],
+    [
+     "nospace",
+     "공백 제외"
+    ],
+    [
+     "bytes2",
+     "바이트 (한글 2바이트)"
+    ],
+    [
+     "bytes",
+     "바이트 (UTF-8)"
+    ]
+   ],
+   "presets": [
+    [
+     500,
+     "",
+     "500자"
+    ],
+    [
+     700,
+     "",
+     "700자"
+    ],
+    [
+     1000,
+     "",
+     "1,000자"
+    ],
+    [
+     1500,
+     "",
+     "1,500자"
+    ]
+   ],
+   "left": "{n} / {goal} · {r} 남음",
+   "over": "{n} / {goal} · {r} 초과",
+   "nothing": "정리할 공백이 없습니다.",
+   "tidied": "공백과 줄바꿈을 정리했습니다."
   },
   "faq": [
    [
@@ -44,8 +99,12 @@
     "공백 포함은 띄어쓰기와 줄바꿈까지 한 글자로 셉니다. 공백 제외는 띄어쓰기, 줄바꿈, 탭을 빼고 셉니다. 지원서마다 기준이 다르니 안내문을 확인하세요."
    ],
    [
-    "바이트가 왜 두 가지인가요?",
-    "한글 한 글자를 2바이트로 세는 곳과 3바이트(UTF-8)로 세는 곳이 있어서 둘 다 보여 줍니다."
+    "목표 글자수는 어떻게 쓰나요?",
+    "숫자를 넣거나 500자, 1,000자 같은 버튼을 누르고 기준을 고르세요. 남은 글자수가 막대로 표시되고, 넘으면 빨간색으로 몇 자 초과인지 알려 줍니다. 목표는 이 브라우저에 기억됩니다."
+   ],
+   [
+    "공백·줄바꿈 정리는 무엇을 바꾸나요?",
+    "두 칸 이상 이어진 띄어쓰기를 한 칸으로, 세 줄 이상 비어 있는 줄을 한 줄로 줄이고, 줄 끝의 공백을 지웁니다. 되돌리기 버튼으로 바로 전 상태로 돌아갈 수 있습니다."
    ],
    [
     "제출하는 사이트의 숫자와 다를 수 있나요?",
@@ -55,14 +114,21 @@
  },
  "en": {
   "name": "Character counter",
-  "one": "Characters, words, sentences and reading time",
+  "one": "Characters, words, a goal tracker and most used words",
   "title": "Character Counter - count characters and words",
-  "desc": "Count characters with and without spaces, words, sentences, lines and reading time as you type. Your text never leaves your browser.",
-  "intro": "Paste your text and the counts update as you type. Nothing is uploaded.",
+  "desc": "Count characters with and without spaces, words, sentences, paragraphs and reading time as you type. Set a goal and watch the progress bar. Your text never leaves your browser.",
+  "intro": "Paste your text and the counts update as you type. Set a goal to see how much is left. Nothing is uploaded.",
   "ui": {
    "label": "Text to count",
    "ph": "Type or paste your text here",
-   "clear": "Clear"
+   "clear": "Clear",
+   "tidy": "Remove extra spaces",
+   "undo": "Undo",
+   "goal": "Goal",
+   "goal_ph": "e.g. 280",
+   "basis": "Count by",
+   "presets": "Common goals",
+   "words": "Most used words"
   },
   "js": {
    "stats": [
@@ -83,6 +149,10 @@
      "Sentences"
     ],
     [
+     "paras",
+     "Paragraphs"
+    ],
+    [
      "lines",
      "Lines"
     ],
@@ -90,7 +160,46 @@
      "reading",
      "Minutes to read"
     ]
-   ]
+   ],
+   "bases": [
+    [
+     "chars",
+     "Characters"
+    ],
+    [
+     "nospace",
+     "Characters without spaces"
+    ],
+    [
+     "words",
+     "Words"
+    ],
+    [
+     "bytes",
+     "Bytes (UTF-8)"
+    ]
+   ],
+   "presets": [
+    [
+     160,
+     "chars",
+     "160 characters"
+    ],
+    [
+     280,
+     "chars",
+     "280 characters"
+    ],
+    [
+     500,
+     "words",
+     "500 words"
+    ]
+   ],
+   "left": "{n} / {goal} · {r} left",
+   "over": "{n} / {goal} · {r} over",
+   "nothing": "There are no extra spaces to remove.",
+   "tidied": "Extra spaces and blank lines removed."
   },
   "faq": [
    [
@@ -98,25 +207,36 @@
     "The first number counts everything, including spaces and line breaks. The second leaves out spaces, tabs and line breaks. Check which one your form or assignment asks for."
    ],
    [
-    "How is reading time worked out?",
-    "It assumes 200 words a minute, a common pace for silent reading. Treat it as a rough guide."
+    "How does the goal work?",
+    "Type a number or pick a preset, then choose whether to count characters, words or bytes. The bar shows how much is left and turns red with the overage once you go past it. The goal is remembered in this browser."
    ],
    [
-    "Why does another site show a different number?",
-    "Sites treat line breaks, emoji and special characters differently, so counts can be off by a few. Use the limit shown on the site you are submitting to as the final word."
+    "What does \"Remove extra spaces\" change?",
+    "It turns runs of spaces into one space, cuts three or more line breaks down to one blank line and removes spaces at the end of lines. Undo brings the previous text back."
+   ],
+   [
+    "How is reading time worked out?",
+    "It assumes 200 words a minute, a common pace for silent reading. Treat it as a rough guide."
    ]
   ]
  },
  "ja": {
   "name": "文字数カウント",
-  "one": "空白あり・なし、バイト数、原稿用紙の枚数",
+  "one": "空白あり・なし、バイト数、目標文字数の進み具合",
   "title": "文字数カウント - 空白あり・なし、バイト数",
-  "desc": "レポート、ES、SNS投稿の文字数を、空白あり・なし、バイト数、原稿用紙の枚数ですぐに数えます。入力した文章は送信されません。",
-  "intro": "文章を貼り付けると、すぐに数えます。入力した文章はどこにも送信されません。",
+  "desc": "レポート、ES、SNS投稿の文字数を、空白あり・なし、バイト数、原稿用紙の枚数ですぐに数えます。目標文字数を決めると、残りの文字数をバーで表示します。入力した文章は送信されません。",
+  "intro": "文章を貼り付けると、すぐに数えます。目標文字数を決めておくと、あと何文字かをメジャーのように表示します。入力した文章はどこにも送信されません。",
   "ui": {
    "label": "数える文章",
    "ph": "ここに文章を入力するか、貼り付けてください",
-   "clear": "消去"
+   "clear": "消去",
+   "tidy": "余分な空白・改行を整理",
+   "undo": "元に戻す",
+   "goal": "目標文字数",
+   "goal_ph": "例: 400",
+   "basis": "数え方",
+   "presets": "よく使う目標",
+   "words": "よく使われている言葉"
   },
   "js": {
    "stats": [
@@ -141,10 +261,53 @@
      "行数"
     ],
     [
+     "paras",
+     "段落数"
+    ],
+    [
      "ms400",
      "原稿用紙(400字)の枚数"
     ]
-   ]
+   ],
+   "bases": [
+    [
+     "chars",
+     "空白込み"
+    ],
+    [
+     "nospace",
+     "空白なし"
+    ],
+    [
+     "bytes2",
+     "バイト数 (全角2バイト)"
+    ],
+    [
+     "bytes",
+     "バイト数 (UTF-8)"
+    ]
+   ],
+   "presets": [
+    [
+     140,
+     "",
+     "140字"
+    ],
+    [
+     400,
+     "",
+     "400字"
+    ],
+    [
+     800,
+     "",
+     "800字"
+    ]
+   ],
+   "left": "{n} / {goal} · 残り {r}",
+   "over": "{n} / {goal} · {r} オーバー",
+   "nothing": "整理する空白はありません。",
+   "tidied": "余分な空白と改行を整理しました。"
   },
   "faq": [
    [
@@ -152,12 +315,16 @@
     "空白込みはスペースと改行も1文字として数えます。空白なしはスペース、改行、タブを除いて数えます。提出先の指定を確認してください。"
    ],
    [
-    "原稿用紙の枚数はどう計算していますか?",
-    "改行を除いた文字数を400で割って切り上げた目安です。実際の原稿用紙では改行や段落の字下げで枚数が増えることがあります。"
+    "目標文字数はどう使いますか?",
+    "数字を入れるか、400字などのボタンを押して数え方を選びます。残りの文字数がバーで表示され、超えると赤くなって何文字オーバーかを表示します。目標はこのブラウザに保存されます。"
    ],
    [
-    "提出先のサイトと数字が違うことはありますか?",
-    "あります。改行や記号の数え方はサイトによって異なるため、数文字ずれることがあります。目安としてお使いください。"
+    "「余分な空白・改行を整理」では何が変わりますか?",
+    "続いた半角スペースを1つにまとめ、3行以上の改行を空行1行に減らし、行末の空白を消します。「元に戻す」で直前の状態に戻せます。"
+   ],
+   [
+    "原稿用紙の枚数はどう計算していますか?",
+    "改行を除いた文字数を400で割って切り上げた目安です。実際の原稿用紙では改行や段落の字下げで枚数が増えることがあります。"
    ]
   ]
  }

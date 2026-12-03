@@ -1,26 +1,47 @@
 {
  "ko": {
   "name": "이미지 크기 변환",
-  "one": "사진 크기 줄이기, JPG·PNG·WebP 변환",
+  "one": "여러 장 한 번에 크기·용량 줄이기, JPG·PNG·WebP 변환",
   "title": "이미지 크기 변환 - 사진 용량 줄이기, JPG PNG WebP 변환",
-  "desc": "사진의 가로세로 크기를 바꾸고 JPG, PNG, WebP로 변환합니다. 사진은 서버에 올라가지 않고 브라우저 안에서 처리됩니다.",
-  "intro": "사진은 서버에 올라가지 않습니다. 변환은 모두 이 브라우저 안에서 이루어집니다.",
+  "desc": "사진 여러 장의 크기를 한 번에 줄이고 JPG, PNG, WebP로 변환합니다. 목표 용량을 정하면 그 이하로 맞추고, 회전도 할 수 있습니다. 사진은 서버에 올라가지 않고 브라우저 안에서 처리됩니다.",
+  "intro": "사진을 여러 장 넣고 비율, 가로 기준, 목표 용량으로 줄여 보세요. 사진은 서버에 올라가지 않고 이 브라우저 안에서 변환됩니다.",
   "ui": {
-   "drop": "여기를 눌러 사진을 고르거나, 사진을 끌어다 놓으세요",
+   "drop": "여기를 눌러 사진을 고르거나, 사진을 끌어다 놓으세요. 여러 장도 됩니다.",
+   "size": "크기",
+   "m_pct": "비율",
+   "m_width": "가로 기준",
+   "m_exact": "정확한 크기",
+   "exact_note": "정확한 크기는 사진이 한 장일 때 고를 수 있습니다.",
+   "width_note": "원본보다 크게 늘리지는 않습니다. 세로는 비율에 맞춥니다.",
    "w": "가로 (px)",
    "h": "세로 (px)",
    "lock": "비율 유지",
    "type": "형식",
+   "keep": "원본 형식 유지",
    "q": "화질",
+   "q_note": "PNG는 화질 설정이 적용되지 않습니다.",
+   "target": "목표 용량",
+   "target_unit": "KB 이하로",
+   "target_note": "JPG와 WebP는 화질을 낮춰 맞추고, 그래도 크면 크기를 10%씩 줄입니다. PNG는 크기만 줄입니다.",
+   "rotate": "회전",
+   "rot_l": "왼쪽으로 90°",
+   "rot_r": "오른쪽으로 90°",
    "go": "변환하기",
-   "dl": "내려받기"
+   "all": "모두 내려받기",
+   "reset": "목록 비우기"
   },
   "js": {
-   "original": "원본",
-   "result": "결과",
-   "notImage": "이미지 파일을 골라 주세요.",
-   "badSize": "가로와 세로는 1 이상 12000 이하의 숫자로 입력하세요.",
-   "failed": "변환하지 못했습니다. 다른 형식을 골라 보세요."
+   "dl": "내려받기",
+   "skipped": "이미지가 아니라서 건너뛴 파일: {names}",
+   "badSize": "가로와 세로는 1~12000 px 사이여야 합니다.",
+   "badTarget": "목표 용량을 1 이상의 숫자로 입력하세요.",
+   "failed": "변환하지 못했습니다. 다른 형식을 골라 보세요.",
+   "working": "변환 중 {i} / {n}",
+   "done": "변환을 마쳤습니다.",
+   "saved": "{p}% 줄었습니다",
+   "grew": "{p}% 늘었습니다",
+   "notReached": "목표 {t} KB까지 줄이지 못했습니다. 가장 작게 만든 결과는 {s}입니다.",
+   "scaled": "목표에 맞추려고 크기를 {p}%로 줄임"
   },
   "faq": [
    [
@@ -28,37 +49,62 @@
     "아니요. 사진은 기기 밖으로 나가지 않습니다. 인터넷 연결이 끊겨도 변환됩니다."
    ],
    [
-    "용량을 줄이려면 어떻게 하나요?",
-    "가로세로 크기를 줄이고, 형식을 JPG나 WebP로 고른 뒤 화질을 70~80으로 낮춰 보세요."
+    "목표 용량은 어떻게 맞추나요?",
+    "JPG와 WebP는 화질을 조금씩 바꿔 가며 목표 이하가 되는 가장 높은 화질을 찾습니다. 화질 30까지 낮춰도 크면 크기를 10%씩 줄여 다시 해 봅니다. 그래도 안 되면 결과 옆에 알려 줍니다."
+   ],
+   [
+    "여러 장을 한 번에 내려받을 수 있나요?",
+    "모두 내려받기를 누르면 파일을 하나씩 차례로 내려받습니다. 브라우저가 여러 파일 내려받기를 허용할지 물으면 허용해 주세요."
    ],
    [
     "화질 설정이 PNG에는 왜 안 먹히나요?",
-    "PNG는 화질을 낮추지 않고 저장하는 형식이라 화질 값이 적용되지 않습니다."
+    "PNG는 화질을 낮추지 않고 저장하는 형식이라 화질 값이 적용되지 않습니다. 용량을 줄이려면 크기를 줄이거나 JPG, WebP를 고르세요."
    ]
   ]
  },
  "en": {
   "name": "Image resizer",
-  "one": "Resize photos and convert to JPG, PNG or WebP",
+  "one": "Resize many photos at once, hit a file size, convert formats",
   "title": "Image Resizer - resize and convert to JPG, PNG, WebP",
-  "desc": "Change the pixel size of a photo and convert it to JPG, PNG or WebP. The image is processed in your browser and never uploaded.",
-  "intro": "Your photo is not uploaded. Everything happens in this browser.",
+  "desc": "Resize several photos at once and convert them to JPG, PNG or WebP. Set a target file size, rotate, and download one by one or all together. Images are processed in your browser and never uploaded.",
+  "intro": "Add one photo or many, then shrink them by percent, by width or to a target file size. Your photos are not uploaded; everything happens in this browser.",
   "ui": {
-   "drop": "Click to choose a photo, or drop one here",
+   "drop": "Click to choose photos, or drop them here. You can add several at once.",
+   "size": "Size",
+   "m_pct": "Percent",
+   "m_width": "Width",
+   "m_exact": "Exact size",
+   "exact_note": "Exact size is available when one photo is loaded.",
+   "width_note": "Photos are never enlarged. Height follows the original proportions.",
    "w": "Width (px)",
    "h": "Height (px)",
    "lock": "Keep proportions",
    "type": "Format",
+   "keep": "Keep original format",
    "q": "Quality",
+   "q_note": "Quality does not apply to PNG.",
+   "target": "Target file size",
+   "target_unit": "KB or less",
+   "target_note": "JPG and WebP lower the quality first, then shrink the size in 10% steps if needed. PNG only shrinks the size.",
+   "rotate": "Rotate",
+   "rot_l": "Rotate left",
+   "rot_r": "Rotate right",
    "go": "Convert",
-   "dl": "Download"
+   "all": "Download all",
+   "reset": "Clear list"
   },
   "js": {
-   "original": "Original",
-   "result": "Result",
-   "notImage": "Choose an image file.",
-   "badSize": "Width and height must be numbers between 1 and 12000.",
-   "failed": "The image could not be converted. Try another format."
+   "dl": "Download",
+   "skipped": "Skipped because they are not images: {names}",
+   "badSize": "Width and height must be between 1 and 12000 px.",
+   "badTarget": "Enter a target size of at least 1 KB.",
+   "failed": "The image could not be converted. Try another format.",
+   "working": "Converting {i} of {n}",
+   "done": "Done.",
+   "saved": "{p}% smaller",
+   "grew": "{p}% larger",
+   "notReached": "Could not get it down to {t} KB. The smallest result is {s}.",
+   "scaled": "size reduced to {p}% to fit"
   },
   "faq": [
    [
@@ -66,37 +112,62 @@
     "No. It never leaves your device, and the tool keeps working if you go offline."
    ],
    [
-    "How do I make the file smaller?",
-    "Reduce the width and height, choose JPG or WebP, and lower the quality to around 70 to 80."
+    "How does the target file size work?",
+    "For JPG and WebP it searches for the highest quality that fits. If even quality 30 is too big, it shrinks the image by 10% and tries again, up to six times. If the target still cannot be reached, it says so next to the file."
+   ],
+   [
+    "Can I download everything at once?",
+    "\"Download all\" saves the files one after another. If your browser asks whether to allow multiple downloads, allow it."
    ],
    [
     "Why does quality do nothing for PNG?",
-    "PNG saves every pixel without loss, so the quality setting does not apply to it."
+    "PNG saves every pixel without loss, so the quality setting does not apply. To make a PNG smaller, reduce its size or choose JPG or WebP."
    ]
   ]
  },
  "ja": {
   "name": "画像リサイズ",
-  "one": "写真のサイズ変更、JPG・PNG・WebP変換",
+  "one": "複数の写真をまとめて縮小、容量指定、形式変換",
   "title": "画像リサイズ - 写真のサイズ変更とJPG PNG WebP変換",
-  "desc": "写真の縦横サイズを変更し、JPG、PNG、WebPに変換します。画像はサーバーに送信されず、ブラウザの中で処理されます。",
-  "intro": "写真はサーバーに送信されません。変換はすべてこのブラウザの中で行われます。",
+  "desc": "複数の写真をまとめてリサイズし、JPG、PNG、WebPに変換します。目標のファイルサイズ指定や回転もできます。画像はサーバーに送信されず、ブラウザの中で処理されます。",
+  "intro": "写真を1枚でも複数でも入れて、割合、幅、目標のファイルサイズで小さくできます。写真はサーバーに送信されず、このブラウザの中で変換されます。",
   "ui": {
-   "drop": "ここを押して写真を選ぶか、写真をドロップしてください",
+   "drop": "ここを押して写真を選ぶか、写真をドロップしてください。複数でもかまいません。",
+   "size": "サイズ",
+   "m_pct": "割合",
+   "m_width": "幅で指定",
+   "m_exact": "サイズを指定",
+   "exact_note": "サイズ指定は写真が1枚のときに選べます。",
+   "width_note": "元の画像より大きくはしません。高さは縦横比に合わせます。",
    "w": "幅 (px)",
    "h": "高さ (px)",
    "lock": "縦横比を保つ",
    "type": "形式",
+   "keep": "元の形式のまま",
    "q": "画質",
+   "q_note": "PNGには画質の設定が反映されません。",
+   "target": "目標のファイルサイズ",
+   "target_unit": "KB以下",
+   "target_note": "JPGとWebPは画質を下げて合わせ、それでも大きければサイズを10%ずつ縮めます。PNGはサイズだけを縮めます。",
+   "rotate": "回転",
+   "rot_l": "左に90°",
+   "rot_r": "右に90°",
    "go": "変換する",
-   "dl": "ダウンロード"
+   "all": "すべてダウンロード",
+   "reset": "リストを空にする"
   },
   "js": {
-   "original": "元の画像",
-   "result": "結果",
-   "notImage": "画像ファイルを選んでください。",
-   "badSize": "幅と高さは1から12000までの数字で入力してください。",
-   "failed": "変換できませんでした。別の形式を選んでください。"
+   "dl": "ダウンロード",
+   "skipped": "画像ではないためスキップしたファイル: {names}",
+   "badSize": "幅と高さは1から12000 pxの間にしてください。",
+   "badTarget": "目標のファイルサイズを1以上の数字で入力してください。",
+   "failed": "変換できませんでした。別の形式を選んでください。",
+   "working": "変換中 {i} / {n}",
+   "done": "変換が終わりました。",
+   "saved": "{p}% 小さくなりました",
+   "grew": "{p}% 大きくなりました",
+   "notReached": "{t} KBまで小さくできませんでした。いちばん小さい結果は{s}です。",
+   "scaled": "目標に合わせてサイズを{p}%に縮小"
   },
   "faq": [
    [
@@ -104,12 +175,16 @@
     "いいえ。写真は端末の外に出ません。オフラインでも変換できます。"
    ],
    [
-    "ファイルサイズを小さくするには?",
-    "幅と高さを小さくし、形式をJPGかWebPにして、画質を70から80に下げてみてください。"
+    "目標のファイルサイズはどう合わせますか?",
+    "JPGとWebPでは、目標以下になるいちばん高い画質を探します。画質30でも大きい場合は、サイズを10%ずつ縮めて最大6回やり直します。それでも届かないときは、ファイルの横に表示します。"
+   ],
+   [
+    "まとめてダウンロードできますか?",
+    "「すべてダウンロード」を押すと、1つずつ順番に保存します。ブラウザが複数ファイルのダウンロードを許可するか聞いてきたら、許可してください。"
    ],
    [
     "PNGで画質が変わらないのはなぜ?",
-    "PNGは画質を落とさずに保存する形式のため、画質の設定は反映されません。"
+    "PNGは画質を落とさずに保存する形式のため、画質の設定は反映されません。小さくしたいときは、サイズを縮めるか、JPGかWebPを選んでください。"
    ]
   ]
  }
