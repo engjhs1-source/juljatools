@@ -1,0 +1,245 @@
+{
+ "ko": {
+  "name": "시간 감각 테스트",
+  "one": "시계를 보지 않고 정확히 10초에 멈추기. 매일 새 목표 시간에 5번 도전, 친구와 오차 비교, 자유 연습",
+  "title": "시간 감각 테스트 - 정확히 10초에 멈추기, 매일 새 목표 시간",
+  "desc": "시계가 2초 뒤에 사라집니다. 속으로 세다가 목표 시간이라고 느낄 때 멈추세요. 매일 자정에 새 목표 시간이 나오고 5번 도전해 가장 작은 오차를 겨룹니다. 3초부터 30초까지 고르는 자유 연습도 있습니다.",
+  "intro": "시작을 누르면 시계가 2초 동안만 보이고 사라집니다. 목표 시간이 됐다고 느낄 때 멈추세요. 오늘의 목표 시간은 모두에게 같아서 친구와 오차를 비교할 수 있습니다.",
+  "ui": {
+   "how": "시작을 누르고, 목표 시간이 지났다고 느낄 때 같은 버튼으로 멈추세요. 시계는 2초 뒤에 가려집니다.",
+   "how2": "키보드: 버튼에 초점을 두고 Space 또는 Enter",
+   "modes": "모드",
+   "tab_d": "오늘의 도전",
+   "tab_f": "자유 연습",
+   "practice": "다른 날의 목표 시간으로 연습하는 중입니다. 결과는 저장되지 않습니다.",
+   "target": "목표",
+   "clock": "시계",
+   "tries": "시도",
+   "f_target": "목표 시간",
+   "sec_n": "{s}초",
+   "blind": "2초 뒤에 시계 가리기",
+   "f_best": "이 목표의 최고 오차",
+   "f_note": "최고 오차는 시계를 가린 시도만 이 브라우저에 저장합니다. 시계를 보이게 하면 이번 방문 동안의 기록만 보여 줍니다.",
+   "hist": "최근 시도 (이번 방문, 최근 10번)",
+   "res_title": "오늘의 결과",
+   "best": "최고 오차",
+   "avg": "평균 오차",
+   "rank": "칭호",
+   "streak": "연속 기록",
+   "record": "역대 최고 오차",
+   "list": "오늘의 시도",
+   "share": "결과 공유",
+   "to_f": "자유 연습 하기",
+   "next_in": "다음 목표까지",
+   "lang": "ko"
+  },
+  "js": {
+   "sec": "{s}초",
+   "start": "시작",
+   "stop": "멈춤",
+   "again": "다음 시도",
+   "to_res": "결과 보기",
+   "late": "{d} 늦음",
+   "early": "{d} 빠름",
+   "exact": "정확!",
+   "prog": "{i} / {n}",
+   "marks_label": "5번 중 {n}번 시도",
+   "hidden": "가려짐",
+   "cancel_hide": "다른 화면으로 넘어가서 이번 시도는 세지 않았어요. 다시 시작하세요.",
+   "cancel_long": "60초가 지나서 이번 시도는 취소했어요. 다시 시작하세요.",
+   "streak": "{n}일 연속 · 최고 {b}일",
+   "ranks": [
+    "인간 스톱워치",
+    "거의 시계",
+    "감이 좋아요",
+    "조금만 더",
+    "오늘은 몸풀기"
+   ],
+   "new_rec": "새 최고 기록입니다!",
+   "first": "첫 기록입니다!",
+   "f_rec": "이 목표의 새 최고 기록!",
+   "visible": "시계 보임",
+   "of": "목표 {t}"
+  },
+  "faq": [
+   [
+    "시간은 어떻게 재나요?",
+    "시작 버튼을 누른 순간부터 멈춤 버튼을 누른 순간까지를 지금 쓰는 기기에서 잽니다. 결과는 0.01초 단위로 반올림해서 보여 주고, 보이는 숫자 그대로 채점합니다. 시계는 처음 2초 동안만 보이고 그 뒤에는 가려집니다. 도중에 다른 탭이나 앱으로 넘어가면 그 시도는 세지 않습니다."
+   ],
+   [
+    "어느 정도면 잘한 건가요?",
+    "오차가 0.05초 안이면 아주 드문 결과이고, 0.2초 안이면 매우 잘한 편입니다. 처음 해 보면 보통 0.5초에서 1초쯤 차이가 납니다. 재미로 하는 게임이며 의학적 검사나 인지 능력 검사가 아닙니다."
+   ],
+   [
+    "오늘의 목표 시간은 언제 바뀌나요?",
+    "매일 자정, 지금 쓰는 기기의 시간 기준으로 바뀝니다. 같은 날에는 누구에게나 같은 목표 시간이 나오므로 친구와 오차를 비교할 수 있습니다. 하루에 5번 도전할 수 있고, 연속 기록에는 하루 한 번만 들어갑니다."
+   ],
+   [
+    "무엇이 저장되나요?",
+    "연속 기록과 최고 연속 기록, 최근 60일의 시도 결과, 역대 최고 오차, 자유 연습의 목표 시간별 최고 오차만 이 브라우저의 로컬 저장소에 남깁니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Internal clock test",
+  "one": "Stop the clock at exactly 10 seconds without looking. A new target every day with 5 tries, compare your error with friends, free practice",
+  "title": "Internal clock test - stop at exactly 10 seconds without looking",
+  "desc": "The clock hides after 2 seconds. Count in your head and stop when you think the target time has passed. A new target every day at midnight with 5 tries to get closest, plus free practice from 3 to 30 seconds.",
+  "intro": "Press start and the clock is visible for 2 seconds, then it hides. Stop when you think the target time has passed. Everyone gets the same target each day, so you can compare your error with friends.",
+  "ui": {
+   "how": "Press start, then press the same button when you think the target time has passed. The clock hides after 2 seconds.",
+   "how2": "Keyboard: focus the button and press Space or Enter",
+   "modes": "Mode",
+   "tab_d": "Today's challenge",
+   "tab_f": "Free practice",
+   "practice": "This is a practice run with another day's target. Nothing is saved.",
+   "target": "Target",
+   "clock": "Clock",
+   "tries": "Try",
+   "f_target": "Target time",
+   "sec_n": "{s} s",
+   "blind": "Hide the clock after 2 seconds",
+   "f_best": "Best error for this target",
+   "f_note": "Only tries with the clock hidden count toward your saved best. With the clock visible, you see the best of this visit only.",
+   "hist": "Recent tries (this visit, last 10)",
+   "res_title": "Today's result",
+   "best": "Best error",
+   "avg": "Average error",
+   "rank": "Title",
+   "streak": "Streak (days)",
+   "record": "All-time best error",
+   "list": "Today's tries",
+   "share": "Share result",
+   "to_f": "Free practice",
+   "next_in": "Next target in",
+   "lang": "en"
+  },
+  "js": {
+   "sec": "{s} s",
+   "start": "Start",
+   "stop": "Stop",
+   "again": "Next try",
+   "to_res": "See result",
+   "late": "{d} late",
+   "early": "{d} early",
+   "exact": "Exact!",
+   "prog": "{i} / {n}",
+   "marks_label": "{n} of 5 tries done",
+   "hidden": "hidden",
+   "cancel_hide": "You left the page, so this try does not count. Start again.",
+   "cancel_long": "More than 60 seconds passed, so this try was cancelled. Start again.",
+   "streak": "{n} now · best {b}",
+   "ranks": [
+    "Human stopwatch",
+    "Almost a clock",
+    "Good sense of time",
+    "Getting there",
+    "Just warming up"
+   ],
+   "new_rec": "New all-time best!",
+   "first": "Your first record!",
+   "f_rec": "New best for this target!",
+   "visible": "clock visible",
+   "of": "target {t}"
+  },
+  "faq": [
+   [
+    "How is the time measured?",
+    "From the moment you press start to the moment you press stop, measured on this device. The result is rounded to 0.01 s and scored exactly as shown. The clock is visible for the first 2 seconds and then hides. If you switch to another tab or app during a try, that try does not count."
+   ],
+   [
+    "What counts as a good result?",
+    "Within 0.05 s is rare, and within 0.2 s is very good. Typical first tries are off by 0.5 to 1 second. This is a game for fun, not a medical or cognitive test."
+   ],
+   [
+    "When does the daily target change?",
+    "At midnight, by the time on your device. Everyone gets the same target on the same day, so you can compare your error with friends. You get 5 tries a day, and your streak counts each day once."
+   ],
+   [
+    "What is stored?",
+    "Only your streak and best streak, the tries of the last 60 days, your all-time best error and your best error for each free practice target. They stay in this browser's local storage, are never sent anywhere, and are removed when you clear the site data."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "体内時計テスト",
+  "one": "時計を見ずにぴったり10秒で止める。毎日新しい目標時間に5回挑戦、友だちと誤差を比べる、自由練習",
+  "title": "体内時計テスト - 時計を見ずにぴったり10秒で止めるゲーム",
+  "desc": "時計は2秒で見えなくなります。心の中で数えて、目標時間になったと思ったら止めてください。毎日0時に新しい目標時間が出て、5回の挑戦で一番小さい誤差を競います。3秒から30秒まで選べる自由練習もあります。",
+  "intro": "スタートを押すと時計は2秒だけ見えて、そのあと隠れます。目標時間になったと思ったら止めてください。今日の目標時間はみんな同じなので、友だちと誤差を比べられます。",
+  "ui": {
+   "how": "スタートを押し、目標時間が過ぎたと思ったら同じボタンで止めてください。時計は2秒で隠れます。",
+   "how2": "キーボード: ボタンにフォーカスしてSpaceまたはEnter",
+   "modes": "モード",
+   "tab_d": "今日の挑戦",
+   "tab_f": "自由練習",
+   "practice": "別の日の目標時間で練習中です。結果は保存されません。",
+   "target": "目標",
+   "clock": "時計",
+   "tries": "挑戦",
+   "f_target": "目標時間",
+   "sec_n": "{s}秒",
+   "blind": "2秒後に時計を隠す",
+   "f_best": "この目標のベスト誤差",
+   "f_note": "保存されるベスト誤差は、時計を隠した挑戦だけです。時計を表示したままの場合は、今回の訪問中のベストだけを表示します。",
+   "hist": "最近の挑戦（今回の訪問、最新10回）",
+   "res_title": "今日の結果",
+   "best": "ベスト誤差",
+   "avg": "平均誤差",
+   "rank": "称号",
+   "streak": "連続記録",
+   "record": "歴代ベスト誤差",
+   "list": "今日の挑戦",
+   "share": "結果をシェア",
+   "to_f": "自由練習へ",
+   "next_in": "次の目標まで",
+   "lang": "ja"
+  },
+  "js": {
+   "sec": "{s}秒",
+   "start": "スタート",
+   "stop": "ストップ",
+   "again": "次の挑戦",
+   "to_res": "結果を見る",
+   "late": "{d}遅い",
+   "early": "{d}早い",
+   "exact": "ぴったり！",
+   "prog": "{i} / {n}",
+   "marks_label": "5回中{n}回挑戦",
+   "hidden": "非表示",
+   "cancel_hide": "ほかの画面に移ったので、今回の挑戦は数えません。もう一度スタートしてください。",
+   "cancel_long": "60秒を過ぎたので、今回の挑戦は取り消しました。もう一度スタートしてください。",
+   "streak": "{n}日連続 · 最高{b}日",
+   "ranks": [
+    "人間ストップウォッチ",
+    "ほぼ時計",
+    "いい感覚です",
+    "あと少し",
+    "今日は準備運動"
+   ],
+   "new_rec": "歴代ベストを更新しました！",
+   "first": "はじめての記録です！",
+   "f_rec": "この目標のベスト更新！",
+   "visible": "時計表示",
+   "of": "目標{t}"
+  },
+  "faq": [
+   [
+    "時間はどうやって測っていますか？",
+    "スタートを押した瞬間からストップを押した瞬間までを、お使いの端末で測ります。結果は0.01秒単位に四捨五入して表示し、表示された数字のとおりに採点します。時計は最初の2秒だけ見えて、そのあと隠れます。途中でほかのタブやアプリに移ると、その挑戦は数えません。"
+   ],
+   [
+    "どのくらいなら良い結果ですか？",
+    "誤差0.05秒以内はめったに出ない結果で、0.2秒以内ならとても良い結果です。はじめての挑戦では0.5秒から1秒ほどずれるのが普通です。これは遊びのゲームで、医学的な検査や認知機能の検査ではありません。"
+   ],
+   [
+    "今日の目標時間はいつ変わりますか？",
+    "毎日0時に、お使いの端末の時刻で変わります。同じ日なら誰でも同じ目標時間なので、友だちと誤差を比べられます。1日に5回挑戦でき、連続記録には1日1回だけ数えます。"
+   ],
+   [
+    "何が保存されますか？",
+    "連続記録と最高連続記録、最近60日の挑戦結果、歴代ベスト誤差、自由練習の目標時間ごとのベスト誤差だけを、このブラウザのローカルストレージに保存します。どこにも送信せず、ブラウザのサイトデータを消去すると一緒に消えます。"
+   ]
+  ]
+ }
+}
