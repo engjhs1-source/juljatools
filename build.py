@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -315,6 +315,26 @@ def body(tool, u):
 <section class="wr-res" id="wr-sres" hidden><h2 class="ip-h">{u["s_over"]}</h2><div class="stats">{stat("wr-spts", u["s_pts"])}{stat("wr-best", u["s_best"])}</div>
 <p class="wr-rec" id="wr-rec" hidden></p><div class="row"><button type="button" class="btn" id="wr-again">{u["again"]}</button><button type="button" class="btn ghost" id="wr-share-s">{u["share_s"]}</button></div></section>
 <div class="wr-foot">{{SOUND}}</div></div>'''
+    if tool == "time-sense":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        chips = "".join(f'<button type="button" class="chip" id="ts-t{n}" aria-pressed="{"true" if n == 10 else "false"}">{u["sec_n"].replace("{s}", str(n))}</button>' for n in (3, 5, 10, 20, 30))
+        return f'''<div class="panel tsg" id="ts"><p class="ts-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="ts-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="ts-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="ts-tab-f" aria-pressed="false">{u["tab_f"]}</button></div>
+<p class="ts-prac" id="ts-prac" hidden>{u["practice"]}</p>
+<div class="ts-fopts" id="ts-fopts" hidden><div class="chips" role="group" aria-label="{u["f_target"]}">{chips}</div><label class="check"><input type="checkbox" id="ts-blind" checked> {u["blind"]}</label></div>
+<div id="ts-play"><div class="ts-bar"><span class="ts-meta" id="ts-dbar"><span>{u["tries"]} <b id="ts-prog">1 / 5</b></span><span class="ts-marks" id="ts-marks" role="img" aria-label=""></span></span>
+<span class="ts-meta" id="ts-fbar" hidden><span>{u["f_best"]} <b id="ts-fbest">-</b></span></span></div>
+<div class="ts-stage"><p class="ts-tgt"><span>{u["target"]}</span><b id="ts-target" data-ms="0"></b></p><div class="ts-clock" id="ts-clock" data-state="idle">0.00</div></div>
+<button type="button" class="btn ts-btn" id="ts-btn" data-state="idle"></button>
+<p class="ts-fb" id="ts-fb" aria-live="polite"></p></div>
+<section class="ts-res" id="ts-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="ts-rmarks" id="ts-rmarks" role="img"></div><div class="stats">{stat("ts-best", u["best"])}{stat("ts-avg", u["avg"])}{stat("ts-rank", u["rank"])}{stat("ts-streak", u["streak"])}{stat("ts-record", u["record"])}</div>
+<p class="ts-rec" id="ts-recnote" hidden></p>
+<div class="row"><button type="button" class="btn" id="ts-share">{u["share"]}</button><button type="button" class="btn ghost" id="ts-to-f">{u["to_f"]}</button></div>
+<p class="meta" id="ts-next-w">{u["next_in"]} <b class="ts-cd" id="ts-next" role="timer">--:--:--</b></p>
+<p class="sub">{u["list"]}</p><ol class="ts-list" id="ts-list"></ol></section>
+<div id="ts-fw" hidden><p class="hint">{u["f_note"]}</p><div id="ts-hist-w" hidden><p class="sub">{u["hist"]}</p><ol class="ts-list" id="ts-hist"></ol></div></div>
+<div class="ts-foot">{{SOUND}}</div></div>'''
 
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
@@ -393,7 +413,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

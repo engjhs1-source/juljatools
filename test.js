@@ -498,4 +498,46 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  // content: 칭호 네 개, FAQ 네 개
  const WC=require('./content/which-right.json');for(const l of ['ko','en','ja']){a.equal(WC[l].js.ranks.length,4);a.equal(WC[l].faq.length,4);a.ok(!/—/.test(JSON.stringify(WC[l])),l+' em dash')}
 }
+// time-sense: 시간 감각 테스트 / 体内時計テスト / internal clock test
+{const S=require('./src/assets/time-sense.js');
+ a.equal(S.dayNumber(new Date(2026,0,1)),0);a.equal(S.dayNumber(new Date(2026,11,4,8)),337);
+ const r1=S.rng(3),r2=S.rng(3);for(let i=0;i<20;i++)a.equal(r1(),r2());
+ a.deepEqual(S.TARGETS,[5000,6000,7000,8000,9000,10000,11000,12000,13000,15000]);
+ // dailyTarget
+ {let prev=S.dailyTarget(-1);a.ok(S.TARGETS.includes(prev));
+  for(let d=0;d<=800;d++){const x=S.dailyTarget(d);a.equal(x,S.dailyTarget(d),'deterministic '+d);a.ok(S.TARGETS.includes(x),'in TARGETS '+d);a.notEqual(x,prev,'same as previous day '+d);prev=x}
+  const cnt={};for(let d=0;d<100;d++){const x=S.dailyTarget(d);cnt[x]=(cnt[x]||0)+1}
+  for(const t of S.TARGETS)a.ok((cnt[t]||0)>=5,'coverage '+t+' '+cnt[t]);
+  a.notDeepEqual([...Array(10)].map((_,d)=>S.dailyTarget(d)),[...Array(10)].map((_,d)=>S.dailyTarget(d+10)))}
+ // round10 / fmt / err
+ [[44,40],[45,50],[7534,7530],[7535,7540],[0,0],[5,10],[4.99,0],[7534.9999,7530],[10000,10000]].forEach(([x,y])=>a.equal(S.round10(x),y,'round10 '+x));
+ a.ok(Number.isInteger(S.round10(1234.567)));
+ [[7530,'7.53'],[10000,'10.00'],[45,'0.05'],[44,'0.04'],[0,'0.00'],[7534,'7.53'],[7535,'7.54'],[59999,'60.00'],[1001,'1.00'],[90,'0.09']].forEach(([x,y])=>a.equal(S.fmt(x),y,'fmt '+x));
+ a.equal(S.err(7000,7534),530);a.equal(S.err(7000,6996),0);a.equal(S.err(7000,6994),-10);a.equal(S.err(7000,7005),10);a.equal(S.err(10000,9000.2),-1000);
+ // grade
+ [[0,0],[50,0],[60,1],[200,1],[210,2],[500,2],[510,3],[5000,3],[-50,0],[-60,1],[-200,1],[-210,2],[-500,2],[-510,3]].forEach(([e,g])=>a.equal(S.grade(e),g,'grade '+e));
+ a.deepEqual(S.EMO,['🎯','🟩','🟨','⬜']);
+ // best / avgAbs
+ a.equal(S.best([]),null);a.equal(S.best([300,-40,40,-500]),-40,'first on ties');a.equal(S.best([40,-40]),40);a.equal(S.best([0,10]),0);a.equal(S.best([-700]),-700);
+ a.equal(S.avgAbs([]),null);a.equal(S.avgAbs([100,-200,300]),200);a.equal(S.avgAbs([10,-20]),20,'15 rounds up to 20');a.equal(S.avgAbs([10,0,0]),0,'3.3 → 0');a.equal(S.avgAbs([530,-470,30,-10,1200]),450);
+ // rank
+ [[0,0],[30,0],[40,1],[100,1],[110,2],[300,2],[310,3],[700,3],[710,4],[5000,4]].forEach(([x,k])=>a.equal(S.rank(x),k,'rank '+x));
+ // shareText
+ a.equal(S.shareText('ko',337,7000,[430,30,-210,-60,1200],'https://juljatools.com/ko/time-sense/'),'시간 감각 테스트 12/4 · 목표 7.00초\n최고 오차 0.03초\n🟨🎯🟨🟩⬜\nhttps://juljatools.com/ko/time-sense/');
+ a.equal(S.shareText('en',0,10000,[-30,0,150,-450,900],'u'),'Internal clock test 1/1 · target 10.00 s\nBest error 0.00 s\n🎯🎯🟩🟨⬜\nu');
+ a.equal(S.shareText('ja',58,15000,[-260,240,600,-800,510],'u'),'体内時計テスト 2/28 · 目標 15.00秒\n最小誤差 0.24秒\n🟨🟨⬜⬜⬜\nu');
+ a.equal(S.shareText('en',1,5000,[],'').split('\n').length,3);
+ // updateStats
+ let st=S.updateStats(null,10,[530,30,-210,-60,1200]);a.deepEqual(st,{last:10,streak:1,best:1,bestErr:30,days:{10:[530,30,-210,-60,1200]}});
+ st=S.updateStats(st,11,[-80,100,200,-300,400]);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.bestErr,30,'bestErr keeps the smallest');
+ a.deepEqual(S.updateStats(st,11,[0,0,0,0,0]),st,'same day replay changes nothing');
+ st=S.updateStats(st,14,[-20,500,500,500,500]);a.equal(st.streak,1,'gap resets');a.equal(st.best,2);a.equal(st.bestErr,20,'new smallest (absolute)');a.deepEqual(st.days[14],[-20,500,500,500,500]);a.deepEqual(st.days[11],[-80,100,200,-300,400]);
+ st=S.updateStats(st,15,[900,900,900,900,900]);a.equal(st.streak,2);a.equal(st.bestErr,20);
+ const bf=JSON.stringify(st);S.updateStats(st,16,[0,0,0,0,0]);a.equal(JSON.stringify(st),bf,'input not mutated');
+ const ein=[10,20];const s5=S.updateStats({},3,ein);ein.push(99);a.deepEqual(s5.days[3],[10,20],'errs copied');
+ let s3=null;for(let d=0;d<100;d++)s3=S.updateStats(s3,d,[100,100,100,100,100]);a.equal(s3.streak,100);a.equal(s3.best,100);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ // content
+ const TC=require('./content/time-sense.json');for(const l of ['ko','en','ja']){const c=TC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k)}
+}
 console.log('all tests passed');
