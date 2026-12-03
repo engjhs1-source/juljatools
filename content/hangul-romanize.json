@@ -1,10 +1,10 @@
 {
  "ko": {
   "name": "한글 로마자·가타카나 변환",
-  "one": "영문 이름 변환, 로마자 표기법과 가타카나 읽기",
+  "one": "영문 이름 변환, 흔히 쓰는 표기와 로마자 표기법, 가타카나",
   "title": "한글 로마자 변환 - 영문 이름, 로마자 표기법, 가타카나",
-  "desc": "한글 이름과 낱말을 국어의 로마자 표기법(2000)에 따라 영문으로 바꾸고 가타카나 읽기도 함께 보여 줍니다. 김→Kim처럼 흔히 쓰는 성씨 표기를 고를 수 있습니다. 입력한 글은 전송되지 않습니다.",
-  "intro": "한글을 입력하면 로마자 표기와 가타카나 읽기가 바로 나옵니다. 이름은 성과 이름을 나눠 여권식 표기로 보여 줍니다.",
+  "desc": "한글 이름을 흔히 쓰는 영문 표기(Kim Minjun, Jang Hyunsoo 등)로 먼저 보여 주고, 국어의 로마자 표기법(2000)에 따른 표준 표기와 가타카나 읽기도 함께 보여 줍니다. 성과 이름 글자마다 표기를 고를 수 있습니다. 입력한 글은 전송되지 않습니다.",
+  "intro": "한글 이름을 입력하면 흔히 쓰는 영문 표기를 먼저 보여 주고, 그 아래에 표준 표기와 가타카나 읽기를 보여 줍니다. 일반 문장은 로마자 표기법대로 바꿉니다.",
   "ui": {
    "inp": "한글 입력",
    "ph": "홍길동",
@@ -18,11 +18,12 @@
    "o_gs": "이름 먼저",
    "hyphen": "이름 음절 사이에 붙임표(-)",
    "caps": "모두 대문자 (여권식)",
-   "sur": "성씨 표기 고르기",
-   "sur_note": "고른 표기는 '흔히 쓰는 표기' 줄에 반영됩니다. 표준 표기 줄은 그대로입니다.",
+   "sur": "표기 고르기",
+   "sur_note": "고른 표기는 맨 위 '흔히 쓰는 표기'에 반영됩니다. 표준 표기 줄은 그대로입니다.",
    "std": "로마자 표기",
    "com": "흔히 쓰는 표기",
-   "kana": "가타카나"
+   "kana": "가타카나",
+   "alt": "이렇게도 씁니다"
   },
   "js": {
    "std_text": "로마자 표기 (국어의 로마자 표기법)",
@@ -44,7 +45,9 @@
    ],
    "defaultMode": "name",
    "hint_word": "단어로 읽으면",
-   "hint_name": "이름으로 읽으면"
+   "hint_name": "이름으로 읽으면",
+   "syl_for": "{s} 표기",
+   "copy": "복사"
   },
   "faq": [
    [
@@ -52,8 +55,8 @@
     "문화체육관광부의 '국어의 로마자 표기법'(2000)을 따릅니다. 일반 문장에서는 종로→Jongno, 같이→gachi처럼 발음 변화를 반영하고, 된소리되기는 반영하지 않습니다. 이름은 표기법에 따라 음절 사이 발음 변화를 반영하지 않고 한 글자씩 옮깁니다(한복남→Han Boknam)."
    ],
    [
-    "표준 표기는 Gim인데 왜 Kim도 보여 주나요?",
-    "표기법대로 쓰면 김은 Gim, 이는 I, 박은 Bak이지만 실제로는 Kim, Lee, Park이 훨씬 많이 쓰입니다. 그래서 표준 표기와 흔히 쓰는 표기를 함께 보여 줍니다. 여권 영문 이름은 한 번 정하면 바꾸기 어려우니 가족의 기존 표기 등을 살펴 신중히 정하고 외교부 여권 안내를 확인하세요. 이 도구의 결과는 참고용입니다."
+    "흔히 쓰는 표기와 표준 표기는 무엇이 다른가요?",
+    "이름 모드에서는 Kim Minjun, Jang Hyunsoo처럼 실제로 많이 쓰는 표기를 맨 위에 보여 주고, 표기법대로 쓴 표준 표기(Gim Minjun, Jang Hyeonsu)는 그 아래에 보여 줍니다. 흔히 쓰는 표기는 공식 통계가 아니라 자주 보이는 사용 예를 바탕으로 정한 것입니다. 여권 영문 이름은 한 번 정하면 바꾸기 어려우니 가족의 기존 표기 등을 살펴 신중히 정하고 외교부 여권 안내를 확인하세요. 이 도구의 결과는 참고용입니다."
    ],
    [
     "결과가 공식 표기와 다를 수 있나요?",
@@ -67,10 +70,10 @@
  },
  "en": {
   "name": "Hangul romanizer",
-  "one": "Korean names and words in English letters and katakana",
+  "one": "Korean names in common English spellings, standard romanization and katakana",
   "title": "Hangul Romanizer - Korean names in English letters and katakana",
-  "desc": "Convert Korean (Hangul) names and words to English letters using the official Revised Romanization of Korean (2000), with a katakana reading. Choose common surname spellings such as Kim or Lee. Runs in your browser; nothing is uploaded.",
-  "intro": "Type Korean text to see its romanization and katakana reading as you type. Names are split into surname and given name.",
+  "desc": "Shows Korean (Hangul) names in their commonly used English spellings first, such as Kim Minjun or Jang Hyunsoo, followed by the official Revised Romanization (2000) and a katakana reading. You can pick the spelling for each part of the name. Runs in your browser; nothing is uploaded.",
+  "intro": "Type a Korean name to see its commonly used English spelling first, with the standard romanization and katakana reading below. In text mode, words follow the official rules.",
   "ui": {
    "inp": "Korean text",
    "ph": "김민준",
@@ -84,11 +87,12 @@
    "o_gs": "Given name first",
    "hyphen": "Hyphen between given-name syllables",
    "caps": "ALL CAPS (passport style)",
-   "sur": "Surname spelling",
-   "sur_note": "Your choice changes the 'Common spelling' line. The standard line stays as it is.",
+   "sur": "Choose spellings",
+   "sur_note": "Your choices change the 'Common spelling' line at the top. The standard line stays as it is.",
    "std": "Romanization",
    "com": "Common spelling",
-   "kana": "Katakana"
+   "kana": "Katakana",
+   "alt": "Also written as"
   },
   "js": {
    "std_text": "Romanization (Revised Romanization)",
@@ -110,7 +114,9 @@
    ],
    "defaultMode": "text",
    "hint_word": "Read as a word",
-   "hint_name": "Read as a name"
+   "hint_name": "Read as a name",
+   "syl_for": "Spelling for {s}",
+   "copy": "Copy"
   },
   "faq": [
    [
@@ -118,8 +124,8 @@
     "It follows the Revised Romanization of Korean (2000), the official system in South Korea. In text mode it reflects sound changes between syllables, such as Jongno for 종로, but not tensing. For names the standard does not apply sound changes between syllables, so each syllable is written on its own (한복남 becomes Han Boknam)."
    ],
    [
-    "Why does it show both Gim and Kim?",
-    "The official system writes 김 as Gim, 이 as I and 박 as Bak, but Kim, Lee and Park are far more common in practice. Both are shown so you can compare. A passport spelling is hard to change later, so decide carefully and check official guidance. The results here are for reference only."
+    "What is the difference between the common and the standard spelling?",
+    "In name mode the spelling people commonly use, such as Kim Minjun or Jang Hyunsoo, is shown first. The spelling under the official rules (Gim Minjun, Jang Hyeonsu) is shown below it. The common spellings are based on frequent usage examples, not on official statistics. A passport spelling is hard to change later, so decide carefully and check official guidance. The results here are for reference only."
    ],
    [
     "Can the result differ from official spellings?",
@@ -133,10 +139,10 @@
  },
  "ja": {
   "name": "ハングル ローマ字・カタカナ変換",
-  "one": "ハングルの読み方をカタカナとローマ字で表示",
+  "one": "ハングルの読み方をカタカナとローマ字で表示、名前の英語表記も",
   "title": "ハングル カタカナ・ローマ字変換 - 韓国語の読み方",
-  "desc": "ハングルの名前や単語を、カタカナの読みと韓国の公式ローマ字表記(2000年式)に変換します。名前は姓と名に分けて表示し、Kim や Lee などよく使われるつづりも選べます。入力した文字は送信されません。",
-  "intro": "ハングルを入力すると、カタカナの読みとローマ字表記がすぐに表示されます。カタカナは目安の読み方です。",
+  "desc": "ハングルの名前や単語をカタカナの読みに変換し、名前はよく使われる英語表記(Kim Minjun など)と韓国の公式ローマ字表記(2000年式)を表示します。名前の文字ごとにつづりを選べます。入力した文字は送信されません。",
+  "intro": "ハングルを入力すると、カタカナの読みとローマ字表記がすぐに表示されます。名前はよく使われる英語表記を先に、標準表記をその下に表示します。",
   "ui": {
    "inp": "ハングルを入力",
    "ph": "안녕하세요",
@@ -150,12 +156,13 @@
    "o_gs": "名が先",
    "hyphen": "名の音節の間にハイフン",
    "caps": "すべて大文字(パスポート式)",
-   "sur": "姓のつづり",
-   "sur_note": "選んだつづりは「よく使われる表記」の行に反映されます。標準表記の行は変わりません。",
+   "sur": "つづりを選ぶ",
+   "sur_note": "選んだつづりは一番上の「よく使われる表記」に反映されます。標準表記の行は変わりません。",
    "std": "ローマ字表記",
    "com": "よく使われる表記",
    "kana": "カタカナ",
-   "first": "kana"
+   "first": "kana",
+   "alt": "ほかの書き方"
   },
   "js": {
    "std_text": "ローマ字表記(韓国の公式表記法)",
@@ -177,7 +184,9 @@
    ],
    "defaultMode": "text",
    "hint_word": "単語として読むと",
-   "hint_name": "名前として読むと"
+   "hint_name": "名前として読むと",
+   "syl_for": "{s} のつづり",
+   "copy": "コピー"
   },
   "faq": [
    [
@@ -185,8 +194,8 @@
     "韓国の公式ローマ字表記法(2000年式)に従います。一般の文では 종로→Jongno のように音の変化を反映し、濃音化は反映しません。名前は表記法に従って音節の間の変化を反映せず、1文字ずつ表記します(한복남→Han Boknam)。カタカナも同じ発音をもとにした目安の読み方です。"
    ],
    [
-    "Gim と Kim の両方が出るのはなぜですか?",
-    "公式の表記法では 김 は Gim、이 は I、박 は Bak ですが、実際には Kim、Lee、Park が広く使われています。そのため両方を表示します。パスポートのつづりは後から変えにくいので、公式の案内を確認して慎重に決めてください。この結果は参考用です。"
+    "よく使われる表記と標準表記の違いは何ですか?",
+    "名前モードでは Kim Minjun、Jang Hyunsoo のように実際によく使われる表記を先に表示し、公式の表記法どおりの標準表記(Gim Minjun、Jang Hyeonsu)をその下に表示します。よく使われる表記は公式の統計ではなく、よく見られる使用例をもとにしています。パスポートのつづりは後から変えにくいので、公式の案内を確認して慎重に決めてください。この結果は参考用です。"
    ],
    [
     "公式の表記と違うことはありますか?",
