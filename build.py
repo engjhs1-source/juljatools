@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -336,6 +336,32 @@ def body(tool, u):
 <div id="ts-fw" hidden><p class="hint">{u["f_note"]}</p><div id="ts-hist-w" hidden><p class="sub">{u["hist"]}</p><ol class="ts-list" id="ts-hist"></ol></div></div>
 <div class="ts-foot">{{SOUND}}</div></div>'''
 
+    if tool == "rps-brain":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        emo = ["\u270c\ufe0f", "\u270a", "\U0001f590\ufe0f"]
+        keys = [("1", "ArrowLeft", "1 / ←"), ("2", "ArrowDown", "2 / ↓"), ("3", "ArrowRight", "3 / →")]
+        hands = "".join(f'<button type="button" class="btn ghost rp-h" id="rp-h{i}" data-h="{i}" aria-keyshortcuts="{k[0]} {k[1]}" disabled><span class="rp-he" aria-hidden="true">{emo[i]}</span><span class="rp-hn">{u["hn"][i]}</span><span class="rp-hk" aria-hidden="true">{k[2]}</span></button>' for i, k in enumerate(keys))
+        return f'''<div class="panel rpg" id="rp"><p class="rp-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="rp-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="rp-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="rp-tab-t" aria-pressed="false">{u["tab_t"]}</button></div>
+<p class="rp-prac" id="rp-prac" hidden>{u["practice"]}</p>
+<div id="rp-play" class="rp-play" tabindex="-1"><div class="rp-bar"><span class="rp-meta" id="rp-dbar"><span>{u["prog"]} <b id="rp-prog">1 / 20</b></span><span>{u["time"]} <b id="rp-clock" aria-hidden="true">0.0</b></span><span>{u["miss"]} <b id="rp-missn">0</b></span></span>
+<span class="rp-meta" id="rp-tbar" hidden><span>{u["left"]} <b id="rp-time">30</b>{u["sec"]}</span><span>{u["pts"]} <b id="rp-pts">0</b></span><span class="rp-combo off" id="rp-combo"></span></span></div>
+<div class="rp-stage" id="rp-stage"><p class="rp-cmd" id="rp-cmd" data-c=""><span class="sr">{u["cmd"]}: </span><span class="rp-ci" aria-hidden="true"></span><span class="rp-ct"></span></p>
+<p class="rp-opp-w"><span class="rp-lab">{u["opp"]}</span><span class="rp-opp" id="rp-opp" data-h=""><span class="rp-oe" aria-hidden="true"></span><span class="rp-on"></span></span></p>
+<div class="rp-over" id="rp-over"><button type="button" class="btn rp-go" id="rp-start"></button><span class="rp-cd" id="rp-cd" aria-live="assertive"></span></div></div>
+<p class="rp-lv" id="rp-lv" aria-live="polite" hidden></p>
+<div class="rp-hands" role="group" aria-label="{u["hands"]}">{hands}</div>
+<p class="rp-fb" id="rp-fb" aria-live="polite"></p><p class="sr" id="rp-say" aria-live="assertive"></p></div>
+<section class="rp-res" id="rp-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="rp-big"><span class="sub">{u["total"]}</span><b id="rp-total"></b></div>
+<div class="stats">{stat("rp-raw", u["raw"])}{stat("rp-miss", u["miss_r"])}{stat("rp-rank", u["rank"])}{stat("rp-streak", u["streak"])}{stat("rp-record", u["record"])}</div>
+<p class="rp-rec" id="rp-recnote" hidden></p><p class="rp-note" id="rp-resnote" hidden></p>
+<div class="row"><button type="button" class="btn" id="rp-share">{u["share"]}</button><button type="button" class="btn ghost" id="rp-retry">{u["retry"]}</button><button type="button" class="btn ghost" id="rp-to-t">{u["to_t"]}</button></div>
+<p class="meta" id="rp-next-w">{u["next_in"]} <b class="rp-nx" id="rp-next" role="timer">--:--:--</b></p></section>
+<section class="rp-res" id="rp-tres" hidden><h2 class="ip-h">{u["t_over"]}</h2><div class="stats">{stat("rp-tpts", u["t_pts"])}{stat("rp-best", u["t_best"])}</div>
+<p class="rp-rec" id="rp-trec" hidden></p><div class="row"><button type="button" class="btn" id="rp-again">{u["again"]}</button><button type="button" class="btn ghost" id="rp-share-t">{u["share_t"]}</button></div></section>
+<div class="rp-foot">{{SOUND}}</div></div>'''
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -413,7 +439,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

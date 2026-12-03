@@ -540,4 +540,62 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  const TC=require('./content/time-sense.json');for(const l of ['ko','en','ja']){const c=TC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
   for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k)}
 }
+// rps-brain: 뒤늦은 가위바위보 / 後出しジャンケン / reverse rock paper scissors
+{const P=require('./src/assets/rps-brain.js');
+ a.equal(P.dayNumber(new Date(2026,0,1)),0);a.equal(P.dayNumber(new Date(2026,11,4,8)),337);
+ const r1=P.rng(5),r2=P.rng(5);for(let i=0;i<20;i++)a.equal(r1(),r2());
+ // beats: 9 쌍
+ const B={'1,0':true,'0,2':true,'2,1':true};
+ for(let x=0;x<3;x++)for(let y=0;y<3;y++)a.equal(P.beats(x,y),!!B[x+','+y],'beats '+x+' '+y);
+ // answer: 9 조합
+ [[0,'w',1],[0,'l',2],[0,'d',0],[1,'w',2],[1,'l',0],[1,'d',1],[2,'w',0],[2,'l',1],[2,'d',2]].forEach(([o,c,h])=>a.equal(P.answer(o,c),h,'answer '+o+c));
+ for(let o=0;o<3;o++){a.ok(P.beats(P.answer(o,'w'),o));a.ok(P.beats(o,P.answer(o,'l')));a.ok(!P.beats(P.answer(o,'d'),o)&&!P.beats(o,P.answer(o,'d')))}
+ // dailySeq
+ {let prev=P.dailySeq(-1);
+  for(let d=0;d<=800;d++){const s=P.dailySeq(d);a.equal(s.length,20,'len '+d);a.deepEqual(s,P.dailySeq(d),'deterministic '+d);
+   const n={w:0,l:0,d:0};s.forEach(r=>{a.deepEqual(Object.keys(r).sort(),['cmd','opp']);a.ok([0,1,2].includes(r.opp),'opp '+d);n[r.cmd]++});
+   a.deepEqual(n,{w:8,l:8,d:4},'counts '+d);a.equal(s[0].cmd,'w','first w '+d);
+   for(let i=1;i<20;i++)a.ok(!(s[i].opp===s[i-1].opp&&s[i].cmd===s[i-1].cmd),'identical neighbours '+d+' '+i);
+   for(let i=2;i<20;i++)a.ok(!(s[i].cmd===s[i-1].cmd&&s[i].cmd===s[i-2].cmd),'3 same cmd '+d+' '+i);
+   a.notDeepEqual(s,prev,'same as previous day '+d);prev=s}}
+ // cmdPool
+ a.deepEqual(P.cmdPool(0),['w']);a.deepEqual(P.cmdPool(3),['w']);a.deepEqual(P.cmdPool(4),['w','l']);a.deepEqual(P.cmdPool(9),['w','l']);a.deepEqual(P.cmdPool(10),['w','l','d']);a.deepEqual(P.cmdPool(50),['w','l','d']);
+ // nextRound
+ {const r=P.rng(99);let prev=null;const hands=new Set(),cmds={};
+  for(let i=0;i<10000;i++){const k=i%15,x=P.nextRound(r,k,prev);a.ok(P.cmdPool(k).includes(x.cmd),'pool '+k+' '+x.cmd);a.ok([0,1,2].includes(x.opp));
+   if(prev)a.ok(!(x.opp===prev.opp&&x.cmd===prev.cmd),'same as prev '+i);hands.add(x.opp);cmds[x.cmd]=(cmds[x.cmd]||0)+1;prev=x}
+  a.equal(hands.size,3);a.ok(cmds.w>0&&cmds.l>0&&cmds.d>0);
+  a.ok(P.nextRound(()=>0,0,null).cmd==='w');const same=P.nextRound(()=>0,0,{opp:0,cmd:'w'});a.ok(!(same.opp===0&&same.cmd==='w'),'stuck rand')}
+ // total / fmt
+ a.equal(P.PENALTY,2000);a.equal(P.total(14325,0),14325);a.equal(P.total(12325.4,1),14325);a.equal(P.total(9000,3),15000);a.equal(P.total(10000.5,0),10001);
+ [[14325,'14.33'],[9000,'9.00'],[14324,'14.32'],[0,'0.00'],[5,'0.01'],[4,'0.00'],[99995,'100.00'],[60004.9,'60.00'],[1234,'1.23']].forEach(([x,y])=>a.equal(P.fmt(x),y,'fmt '+x));
+ // rank
+ [[0,0],[12000,0],[12001,1],[16000,1],[16001,2],[22000,2],[22001,3],[30000,3],[30001,4],[90000,4]].forEach(([x,k])=>a.equal(P.rank(x),k,'rank '+x));
+ // shareText
+ a.equal(P.shareText('ko',337,12325,1,'https://juljatools.com/ko/rps-brain/'),'뒤늦은 가위바위보 12/4\n20문제 14.33초 (실수 1번)\nhttps://juljatools.com/ko/rps-brain/');
+ a.equal(P.shareText('ko',337,14325,0,'u'),'뒤늦은 가위바위보 12/4\n20문제 14.33초 (실수 없음)\nu');
+ a.equal(P.shareText('ko',0,10000,2,'u'),'뒤늦은 가위바위보 1/1\n20문제 14.00초 (실수 2번)\nu');
+ a.equal(P.shareText('en',0,9000,0,'u'),'Reverse rock paper scissors 1/1\n20 rounds 9.00 s (no mistakes)\nu');
+ a.equal(P.shareText('en',58,9000,2,'u'),'Reverse rock paper scissors 2/28\n20 rounds 13.00 s (2 mistakes)\nu');
+ a.equal(P.shareText('en',58,9000,1,'u').split('\n')[1],'20 rounds 11.00 s (1 mistake)');
+ a.equal(P.shareText('ja',58,15555,0,'u'),'後出しジャンケン 2/28\n20問 15.56秒 (ミスなし)\nu');
+ a.equal(P.shareText('ja',337,15555,2,'u'),'後出しジャンケン 12/4\n20問 19.56秒 (ミス2回)\nu');
+ a.equal(P.shareText('en',1,5000,0,'').split('\n').length,2);
+ a.equal(P.shareTimed('ko',27,'https://juljatools.com/ko/rps-brain/'),'뒤늦은 가위바위보 30초: 27개 https://juljatools.com/ko/rps-brain/');
+ a.equal(P.shareTimed('en',3,'u'),'Reverse rock paper scissors 30 seconds: 3 correct u');a.equal(P.shareTimed('ja',12,'u'),'後出しジャンケン 30秒: 12問正解 u');
+ // updateStats
+ let st=P.updateStats(null,10,14325);a.deepEqual(st,{last:10,streak:1,best:1,bestMs:14325,days:{10:14325}});
+ st=P.updateStats(st,11,18000);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.bestMs,14325,'bestMs keeps the smallest');a.equal(st.days[11],18000);
+ a.deepEqual(P.updateStats(st,11,5000),st,'same day replay changes nothing');a.equal(P.updateStats(st,11,5000).days[11],18000);
+ st=P.updateStats(st,14,12000);a.equal(st.streak,1,'gap resets');a.equal(st.best,2);a.equal(st.bestMs,12000,'new smallest');a.equal(st.days[10],14325);
+ st=P.updateStats(st,15,30000);a.equal(st.streak,2);a.equal(st.bestMs,12000);
+ const bf=JSON.stringify(st);P.updateStats(st,16,1000);a.equal(JSON.stringify(st),bf,'input not mutated');
+ let s3=null;for(let d=0;d<100;d++)s3=P.updateStats(s3,d,20000-d);a.equal(s3.streak,100);a.equal(s3.best,100);a.equal(s3.bestMs,19901);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ // content
+ const RC=require('./content/rps-brain.json');for(const l of ['ko','en','ja']){const c=RC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
+  a.equal(c.js.hands.length,3);a.equal(c.js.hl.length,3);a.deepEqual(Object.keys(c.js.cmds).sort(),['d','l','w']);a.deepEqual(c.ui.hn,c.js.hands)}
+ a.deepEqual(RC.ko.js.hands,['가위','바위','보']);a.deepEqual(RC.ja.js.hands,['チョキ','グー','パー']);a.deepEqual(RC.en.js.hands,['Scissors','Rock','Paper']);
+ a.deepEqual(RC.ko.js.cmds,{w:'이기세요',l:'지세요',d:'비기세요'});a.deepEqual(RC.ja.js.cmds,{w:'勝ってください',l:'負けてください',d:'あいこにしてください'});a.deepEqual(RC.en.js.cmds,{w:'Win',l:'Lose',d:'Draw'});
+}
 console.log('all tests passed');
