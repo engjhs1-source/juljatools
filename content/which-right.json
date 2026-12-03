@@ -1,0 +1,242 @@
+{
+ "ko": {
+  "name": "맞춤법 퀴즈",
+  "one": "둘 중 맞는 말 고르기. 매일 새 10문제와 한 줄 해설, 목숨 3개 서바이벌, 연속 기록",
+  "title": "맞춤법 퀴즈 - 되/돼, 안/않, 며칠 헷갈리는 맞춤법 매일 10문제",
+  "desc": "되/돼, 안/않, 며칠, 왠지/웬일처럼 헷갈리는 맞춤법을 둘 중 하나를 고르며 익히는 퀴즈입니다. 매일 자정에 새 10문제가 나오고 문제마다 한 줄 해설이 붙습니다. 목숨 3개로 몇 문제까지 버티는지 겨루는 서바이벌 모드도 있습니다.",
+  "intro": "문장의 빈칸에 들어갈 맞는 말을 고르세요. 답을 고르면 왜 그런지 한 줄 해설이 나옵니다. 오늘의 10문제는 모두에게 같아서 결과를 친구와 비교할 수 있습니다.",
+  "ui": {
+   "how": "빈칸에 들어갈 맞는 말을 두 개 중에서 고르세요. 고르고 나면 한 줄 해설이 나옵니다.",
+   "how2": "키보드: 1·2 또는 ←·→로 고르고, Enter로 다음 문제",
+   "modes": "모드",
+   "tab_d": "오늘의 10문제",
+   "tab_s": "서바이벌",
+   "choices": "보기",
+   "next": "다음 문제",
+   "lives": "목숨",
+   "pts": "점수",
+   "best": "최고",
+   "time": "남은 시간",
+   "start": "시작",
+   "s_intro": "목숨 3개, 문제마다 8초입니다. 틀리거나 시간이 지나면 목숨이 하나 줄어요. 몇 문제까지 버틸 수 있을까요?",
+   "practice": "다른 날의 문제로 연습하는 중입니다. 결과는 저장되지 않습니다.",
+   "res_title": "오늘의 결과",
+   "score": "맞힌 문제",
+   "rank": "칭호",
+   "streak": "연속 기록",
+   "list": "오늘의 문제와 해설",
+   "share": "결과 공유",
+   "to_s": "서바이벌 하기",
+   "next_in": "다음 문제까지",
+   "s_over": "게임 끝",
+   "s_pts": "버틴 문제",
+   "s_best": "최고 기록",
+   "again": "다시 하기",
+   "share_s": "결과 공유",
+   "lang": "ko"
+  },
+  "js": {
+   "prog": "{i} / {n}",
+   "blank": "빈칸",
+   "next": "다음 문제",
+   "to_res": "결과 보기",
+   "ok": "정답!",
+   "no": "아쉬워요. 정답은 '{a}'입니다.",
+   "timeout": "시간이 다 됐어요. 정답은 '{a}'입니다.",
+   "lives_label": "목숨 {n}개",
+   "sec_left": "{n}초 남음",
+   "marks_label": "10문제 중 {n}문제 맞힘",
+   "streak": "{n}일 연속 · 최고 {b}일",
+   "ranks": [
+    "아직은 헷갈려요",
+    "꽤 잘 아시네요",
+    "맞춤법 고수",
+    "만점! 걸어 다니는 사전"
+   ],
+   "right_tag": "맞힘",
+   "wrong_tag": "틀림",
+   "not": "틀린 쪽: '{b}'",
+   "record": "새 최고 기록! {n}문제 늘었습니다.",
+   "first": "첫 기록입니다!",
+   "share_s": "맞춤법 서바이벌: {n}문제 연속 생존 {url}"
+  },
+  "faq": [
+   [
+    "점수는 어떻게 매기나요?",
+    "오늘의 10문제는 처음 고른 답만 채점하고, 맞힌 수에 따라 칭호가 붙습니다. 0~4개는 '아직은 헷갈려요', 5~7개는 '꽤 잘 아시네요', 8~9개는 '맞춤법 고수', 10개는 '만점! 걸어 다니는 사전'입니다. 서바이벌은 목숨 3개가 다 없어질 때까지 맞힌 문제 수가 점수입니다."
+   ],
+   [
+    "정답은 무엇을 기준으로 정했나요?",
+    "국립국어원의 한글 맞춤법과 표준국어대사전을 기준으로 했습니다. 짜장면/자장면처럼 둘 다 인정되는 말, 최근에 규정이 바뀐 말, 사람마다 판단이 갈릴 수 있는 말은 일부러 넣지 않았습니다. 문장마다 맞는 답이 하나뿐인 문제만 골랐습니다."
+   ],
+   [
+    "오늘의 문제는 언제 바뀌나요?",
+    "매일 자정, 지금 쓰는 기기의 시간 기준으로 바뀝니다. 같은 날에는 누구에게나 같은 10문제가 나오므로 친구와 결과를 비교할 수 있습니다. 연속 기록에는 하루 한 번만 들어갑니다."
+   ],
+   [
+    "무엇이 저장되나요?",
+    "연속 기록과 최고 연속 기록, 최근 60일의 결과, 서바이벌 최고 기록만 이 브라우저의 로컬 저장소에 남깁니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Which is right? Confusing words quiz",
+  "one": "Pick the right word for the blank. 10 new questions every day with a short explanation, a survival mode and streaks",
+  "title": "Which is right? Confusing words quiz - their/there, affect/effect and more",
+  "desc": "Their or there, affect or effect, lose or loose? Pick the right word for each sentence and get a one-line explanation. A new set of 10 every day at midnight, plus a survival mode with 3 lives. Your streak and best score stay in this browser.",
+  "intro": "Each sentence has a blank and two words that are easy to mix up. Pick the right one and read why. Everyone gets the same 10 questions each day, so you can compare results with friends.",
+  "ui": {
+   "how": "Pick the word that fits the blank. After each answer you get a one-line explanation.",
+   "how2": "Keyboard: 1 and 2 or ← and → to choose, Enter for the next question",
+   "modes": "Mode",
+   "tab_d": "Today's 10",
+   "tab_s": "Survival",
+   "choices": "Choices",
+   "next": "Next question",
+   "lives": "Lives",
+   "pts": "Points",
+   "best": "Best",
+   "time": "Time left",
+   "start": "Start",
+   "s_intro": "3 lives and 8 seconds per question. A wrong answer or running out of time costs a life. How long can you last?",
+   "practice": "This is a practice set from another day. Nothing is saved.",
+   "res_title": "Today's result",
+   "score": "Correct",
+   "rank": "Title",
+   "streak": "Streak (days)",
+   "list": "Today's questions and explanations",
+   "share": "Share result",
+   "to_s": "Play survival",
+   "next_in": "Next set in",
+   "s_over": "Game over",
+   "s_pts": "Points",
+   "s_best": "Best",
+   "again": "Play again",
+   "share_s": "Share result",
+   "lang": "en"
+  },
+  "js": {
+   "prog": "{i} / {n}",
+   "blank": "blank",
+   "next": "Next question",
+   "to_res": "See result",
+   "ok": "Correct!",
+   "no": "Not quite. The answer is \"{a}\".",
+   "timeout": "Time's up. The answer is \"{a}\".",
+   "lives_label": "{n} lives left",
+   "sec_left": "{n} seconds left",
+   "marks_label": "{n} of 10 correct",
+   "streak": "{n} now · best {b}",
+   "ranks": [
+    "Still a bit mixed up",
+    "Pretty good",
+    "Word expert",
+    "Perfect! A walking dictionary"
+   ],
+   "right_tag": "Correct",
+   "wrong_tag": "Missed",
+   "not": "\"{b}\" is the wrong word here.",
+   "record": "New best, {n} more than before!",
+   "first": "Your first score!",
+   "share_s": "Which is right? survival: {n} in a row {url}"
+  },
+  "faq": [
+   [
+    "How is it scored?",
+    "In today's 10, only your first pick counts, and your score gives you a title: 0 to 4 is \"Still a bit mixed up\", 5 to 7 \"Pretty good\", 8 or 9 \"Word expert\" and 10 \"Perfect! A walking dictionary\". In survival, your score is the number of questions you get right before your 3 lives run out."
+   ],
+   [
+    "Where do the answers come from?",
+    "They follow standard edited English as found in major US and UK dictionaries. We left out anything that is disputed or depends on a style guide, such as who/whom, that/which, further/farther and US vs UK spellings. Every sentence has only one answer that fits."
+   ],
+   [
+    "When does the daily set change?",
+    "At midnight, in your own local time. Everyone gets the same 10 questions on the same day, so you can compare results with friends. Each day counts once for your streak."
+   ],
+   [
+    "What is stored?",
+    "Only your streak, your best streak, the results of the last 60 days and your best survival score, kept in this browser's local storage. Nothing is sent anywhere, and clearing the site data in your browser removes it."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "どっちが正しい？日本語クイズ",
+  "one": "二択で正しい日本語を選ぶクイズ。毎日新しい10問と一言解説、サバイバルモード、連続記録",
+  "title": "どっちが正しい？日本語クイズ - 同音異義語・送り仮名・読み間違いを毎日10問",
+  "desc": "意外と以外、温かいと暖かい、「雰囲気」の読みは？ 文の空欄に入る正しい言葉を二択で選ぶクイズです。毎日0時に新しい10問が出て、答えるたびに一言解説が出ます。ライフ3つで何問続けられるかに挑戦するサバイバルモードもあります。",
+  "intro": "文の空欄に入る正しいほうを選んでください。答えると、なぜそうなるのかを一言で説明します。今日の10問はみんな同じなので、結果を友だちと比べられます。",
+  "ui": {
+   "how": "空欄に入る正しい言葉を二つの中から選んでください。答えると一言解説が出ます。",
+   "how2": "キーボード: 1・2 または ←・→ で選び、Enterで次の問題へ",
+   "modes": "モード",
+   "tab_d": "今日の10問",
+   "tab_s": "サバイバル",
+   "choices": "選択肢",
+   "next": "次の問題",
+   "lives": "ライフ",
+   "pts": "得点",
+   "best": "ベスト",
+   "time": "残り時間",
+   "start": "スタート",
+   "s_intro": "ライフは3つ、1問8秒です。まちがえるか時間切れになるとライフが1つ減ります。何問続けられるでしょうか。",
+   "practice": "ほかの日の問題で練習中です。結果は保存されません。",
+   "res_title": "今日の結果",
+   "score": "正解",
+   "rank": "称号",
+   "streak": "連続記録",
+   "list": "今日の問題と解説",
+   "share": "結果をシェア",
+   "to_s": "サバイバルで遊ぶ",
+   "next_in": "次の問題まで",
+   "s_over": "ゲーム終了",
+   "s_pts": "正解数",
+   "s_best": "ベスト",
+   "again": "もう一度",
+   "share_s": "結果をシェア",
+   "lang": "ja"
+  },
+  "js": {
+   "prog": "{i} / {n}",
+   "blank": "空欄",
+   "next": "次の問題",
+   "to_res": "結果を見る",
+   "ok": "正解！",
+   "no": "残念。正しいのは「{a}」です。",
+   "timeout": "時間切れです。正しいのは「{a}」です。",
+   "lives_label": "ライフ残り{n}",
+   "sec_left": "残り{n}秒",
+   "marks_label": "10問中{n}問正解",
+   "streak": "{n}日連続・最高{b}日",
+   "ranks": [
+    "まだ迷いがち",
+    "なかなかの腕前",
+    "日本語の達人",
+    "満点！歩く国語辞典"
+   ],
+   "right_tag": "正解",
+   "wrong_tag": "不正解",
+   "not": "「{b}」はまちがいです。",
+   "record": "ベスト更新！ 前より{n}問多く正解しました。",
+   "first": "初めての記録です！",
+   "share_s": "どっちが正しい？サバイバル: {n}問連続正解 {url}"
+  },
+  "faq": [
+   [
+    "点数はどう決まりますか",
+    "今日の10問は最初に選んだ答えだけを採点し、正解数に応じて称号が付きます。0〜4問は「まだ迷いがち」、5〜7問は「なかなかの腕前」、8〜9問は「日本語の達人」、10問は「満点！歩く国語辞典」です。サバイバルは、ライフ3つがなくなるまでに正解した数が得点です。"
+   ],
+   [
+    "正解は何を基準にしていますか",
+    "常用漢字表、内閣告示の「送り仮名の付け方」と「現代仮名遣い」、一般的な国語辞典を基準にしています。「的を射る/的を得る」や「重複」の読みのように辞書や人によって判断が分かれるもの、ら抜き言葉、許容の送り仮名がある語は、わざと入れていません。"
+   ],
+   [
+    "今日の問題はいつ変わりますか",
+    "毎日0時、お使いの端末の時刻で変わります。同じ日ならだれでも同じ10問なので、友だちと結果を比べられます。連続記録に数えるのは1日1回です。"
+   ],
+   [
+    "何が保存されますか",
+    "連続記録と最高連続記録、最近60日の結果、サバイバルのベストスコアだけを、このブラウザのローカルストレージに保存します。どこにも送信せず、ブラウザのサイトデータを消すと一緒に消えます。"
+   ]
+  ]
+ }
+}
