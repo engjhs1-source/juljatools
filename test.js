@@ -240,6 +240,16 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.equal(nm('남궁민수').std,'Namgung Minsu');a.equal(nm('남궁민수').common,'Namgung Minsu');a.equal(nm('선 우진').std,'Seon Ujin');
  a.equal(nm('홍길동').kana,'ホン ギルドン');a.equal(nm('김민준').kana,'キム ミンジュン');a.equal(nm('송').std,'Song');a.equal(nm('Tom'),null);
  a.ok(H.nameLike('홍길동')&&!H.nameLike('홍 길동')&&!H.nameLike('가')&&!H.nameLike('대한민국만세'));
+ const D='장현수 Jang Hyunsoo, 김민준 Kim Minjun, 이서연 Lee Seoyeon, 박지성 Park Jisung, 최영희 Choi Younghee, 정우성 Jung Woosung, 강동원 Kang Dongwon, 손흥민 Son Heungmin, 이병헌 Lee Byunghun, 송혜교 Song Hyekyo, 봉준호 Bong Junho, 문재인 Moon Jaein, 박근혜 Park Geunhye, 이명박 Lee Myungbak, 김대중 Kim Daejung, 노무현 Noh Moohyun, 반기문 Ban Kimoon, 류현진 Ryu Hyunjin, 이정후 Lee Junghoo, 남궁민수 Namgung Minsoo, 홍길동 Hong Gildong';
+ for(const q of D.split(', ')){const i=q.indexOf(' ');a.equal(H.commonName(q.slice(0,i)).main,q.slice(i+1),q)}
+ const cn=H.commonName('장현수');a.deepEqual(cn.alts,['Jang Hyun-soo','Jang Hyunsu','Chang Hyunsoo']);a.equal(cn.std,'Jang Hyeonsu');a.equal(cn.kana,'チャン ヒョンス');
+ a.deepEqual(cn.given.map(g=>g.opts),[['hyun','hyeon'],['soo','su']]);a.deepEqual(cn.surOpts,['Jang','Chang']);
+ const co=H.commonName('장현수',{hyphen:true,caps:true,givenFirst:true});a.equal(co.main,'HYUN-SOO JANG');a.equal(co.std,'HYEON-SU JANG');a.deepEqual(co.alts,['HYUNSOO JANG','HYUN-SU JANG','HYUN-SOO CHANG']);
+ const cc=H.commonName('장현수',{},{sur:'Chang',given:['hyeon','bogus']});a.equal(cc.main,'Chang Hyeonsoo');a.deepEqual(cc.alts,['Chang Hyeon-soo','Chang Hyeonsu','Jang Hyeonsoo']);
+ a.equal(H.commonName('김뷁').main,'Kim Bwek');a.deepEqual(H.commonName('김뷁').alts,[]);a.equal(H.commonName('뷁뷁').main,'Bwek Bwek');
+ a.ok(!H.commonName('김민준').alts.includes('Gim Minjun'),'std not repeated');a.ok(!H.commonName('남궁민수').alts.includes('Namgung Minsu'),'std not repeated 2');
+ a.equal(H.commonName('김').main,'Kim');a.equal(H.commonName('서울특별시 종로구'),null);
+ for(const k in H.GIVEN)a.ok(H.GIVEN[k].length&&H.GIVEN[k].every(x=>x===x.toLowerCase()),k);
  a.equal(Object.keys(H.SUR).length,96);a.equal(H.SUR["이"],"Lee/Yi/I/Rhee");
  a.equal(H.romanize('종로3가'),'Jongno3ga');a.equal(H.romanize('서울 Seoul 123'),'Seoul Seoul 123');a.equal(H.romanize('(서울)"부산" 종로x가'),'(Seoul)"Busan" Jongnoxga');
  a.equal(nm('서울특별시 종로구'),null);a.equal(nm('안녕하세요 여러분'),null);a.equal(nm('대한민국만세'),null);a.equal(nm('남궁 민수').std,'Namgung Minsu');

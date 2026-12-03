@@ -185,9 +185,10 @@ def body(tool, u):
         def res(i, lab):
             return (f'<div class="hr-res" id="hr-b-{i}"{" hidden" if i == "com" else ""}><div class="tc-bar"><span class="sub" style="margin:0" id="hr-l-{i}">{lab}</span>'
                     f'<button type="button" class="btn ghost hr-copy" data-copy="hr-{i}" aria-describedby="hr-l-{i}">{{COPY}}</button></div><div class="hr-out" id="hr-{i}" aria-live="polite"></div></div>')
-        outs = [res("std", u["std"]), res("com", u["com"]), res("kana", u["kana"])]
+        alt = f'<div class="hr-res" id="hr-b-alt" hidden><span class="sub" style="margin:0 0 6px;display:block" id="hr-l-alt">{u["alt"]}</span><ul class="hr-alts" id="hr-alts" aria-labelledby="hr-l-alt"></ul></div>'
+        outs = [res("com", u["com"]), alt, res("std", u["std"]), res("kana", u["kana"])]
         if u.get("first") == "kana":
-            outs = [outs[2], outs[0], outs[1]]
+            outs = [outs[3]] + outs[:3]
         return f'''<div class="panel"><label for="hr-input">{u["inp"]}</label><textarea id="hr-input" class="hr-in" placeholder="{u["ph"]}" autocomplete="off" spellcheck="false"></textarea>
 <div class="chips" id="hr-ex" style="margin-top:10px" role="group" aria-label="{u["examples"]}"></div>
 <div class="row"><fieldset class="segf"><legend>{u["mode"]}</legend><div class="seg"><label><input type="radio" name="hr-mode" value="name"><span>{u["m_name"]}</span></label><label><input type="radio" name="hr-mode" value="text" checked><span>{u["m_text"]}</span></label></div></fieldset></div>
