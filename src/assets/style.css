@@ -237,3 +237,9 @@ html[lang=ko] .ty-text{word-break:keep-all}
 @keyframes sr-pulse{50%{opacity:.25;transform:scale(.8)}}
 #sr-q .chip{min-height:36px}
 #sr-msg:empty,#sr-env:empty{display:none}
+.hr-in{min-height:96px}
+.hr-outs{margin-top:6px}
+.hr-res{margin-top:14px}
+.hr-res .tc-bar{margin:0 0 6px}
+.hr-copy{padding:6px 14px}
+.hr-out{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:2.9em;font-size:18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
