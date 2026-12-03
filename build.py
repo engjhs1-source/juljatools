@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -181,6 +181,22 @@ def body(tool, u):
 <div id="sr-done" hidden><video id="sr-out" class="gf-video" controls playsinline aria-label="{u["preview"]}"></video><p class="meta" id="sr-info"></p>
 <div class="row"><a class="btn" id="sr-dl" href="#" download>{u["dl"]}</a><button type="button" class="btn ghost" id="sr-again">{u["again"]}</button></div><p class="hint">{u["kept"]}</p></div></div>'''
 
+    if tool == "hangul-romanize":
+        def res(i, lab):
+            return (f'<div class="hr-res" id="hr-b-{i}"{" hidden" if i == "com" else ""}><div class="tc-bar"><span class="sub" style="margin:0" id="hr-l-{i}">{lab}</span>'
+                    f'<button type="button" class="btn ghost hr-copy" data-copy="hr-{i}" aria-describedby="hr-l-{i}">{{COPY}}</button></div><div class="hr-out" id="hr-{i}" aria-live="polite"></div></div>')
+        outs = [res("std", u["std"]), res("com", u["com"]), res("kana", u["kana"])]
+        if u.get("first") == "kana":
+            outs = [outs[2], outs[0], outs[1]]
+        return f'''<div class="panel"><label for="hr-input">{u["inp"]}</label><textarea id="hr-input" class="hr-in" placeholder="{u["ph"]}" autocomplete="off" spellcheck="false"></textarea>
+<div class="chips" id="hr-ex" style="margin-top:10px" role="group" aria-label="{u["examples"]}"></div>
+<div class="row"><fieldset class="segf"><legend>{u["mode"]}</legend><div class="seg"><label><input type="radio" name="hr-mode" value="name"><span>{u["m_name"]}</span></label><label><input type="radio" name="hr-mode" value="text" checked><span>{u["m_text"]}</span></label></div></fieldset></div>
+<div id="hr-gopts" class="ld-opts"><label class="check"><input type="checkbox" id="hr-cap" checked> {u["cap"]}</label></div>
+<div id="hr-nopts" hidden><div class="row"><fieldset class="segf"><legend>{u["order"]}</legend><div class="seg"><label><input type="radio" name="hr-order" value="sg" checked><span>{u["o_sg"]}</span></label><label><input type="radio" name="hr-order" value="gs"><span>{u["o_gs"]}</span></label></div></fieldset></div>
+<div class="ld-opts"><label class="check"><input type="checkbox" id="hr-hyph"> {u["hyphen"]}</label><label class="check"><input type="checkbox" id="hr-caps"> {u["caps"]}</label></div>
+<div id="hr-surw" hidden><p class="sub">{u["sur"]}</p><div id="hr-sur"></div><p class="hint">{u["sur_note"]}</p></div></div>
+<div class="hr-outs">{"".join(outs)}</div><p class="meta" id="hr-hint" hidden></p></div>'''
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -258,7 +274,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

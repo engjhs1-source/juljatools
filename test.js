@@ -225,4 +225,28 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.equal(SR.fixWebmDuration(Uint8Array.from([1,2,3]),1),null);a.equal(SR.fixWebmDuration(Uint8Array.from([...ebml,...seg,0x11,0x4D,0x9B,0x74,0x80]),1),null,'SeekHead: leave alone');
  // 크기를 아는 Segment도 크기를 고친다
  const known=Uint8Array.from([...ebml,0x18,0x53,0x80,0x67,0x40,info.length+cl.length,...info,...cl]);const ko=SR.fixWebmDuration(known,99);a.ok(ko);a.equal(SR.vint(ko,ebml.length+4).v,info.length+cl.length+7+11);}
+// hangul-romanize
+{const H=require('./src/assets/hangul-romanize.js');
+ const R='구미 gumi, 영동 yeongdong, 백암 baegam, 옥천 okcheon, 합덕 hapdeok, 호법 hobeop, 월곶 wolgot, 벚꽃 beotkkot, 한밭 hanbat, 구리 guri, 설악 seorak, 칠곡 chilgok, 임실 imsil, 울릉 ulleung, 대관령 daegwallyeong, 백마 baengma, 종로 jongno, 왕십리 wangsimni, 별내 byeollae, 신라 silla, 해돋이 haedoji, 같이 gachi, 굳히다 guchida, 좋고 joko, 놓다 nota, 낳지 nachi, 묵호 mukho, 집현전 jiphyeonjeon, 압구정 apgujeong, 낙동강 nakdonggang, 죽변 jukbyeon, 낙성대 nakseongdae, 합정 hapjeong, 팔당 paldang, 샛별 saetbyeol, 울산 ulsan, 독립문 dongnimmun, 국민 gungmin, 값 gap, 닭 dak, 읽다 ikda, 없다 eopda, 좋아 joa, 많이 mani, 앉아 anja, 먹어 meogeo, 꽃이 kkochi, 밥을 babeul, 있어 isseo, 감사합니다 gamsahamnida, 안녕하세요 annyeonghaseyo, 한국어 hangugeo, 서울 seoul, 부산 busan, 읽어 ilgeo, 없어 eopseo, 놓는 nonneun, 있는 inneun, 심리 simni, 협력 hyeomnyeok, 밭이 bachi, 많다 manta';
+ for(const p of R.split(', ')){const [k,r]=p.split(' ');a.equal(H.romWord(k),r,k)}
+ a.equal(H.romanize('서울특별시 종로구, OK!'),'Seoulteukbyeolsi Jongnogu, OK!');a.equal(H.romanize('감사합니다',{cap:false}),'gamsahamnida');
+ const K='김 キム, 박 パク, 이 イ, 서울 ソウル, 부산 プサン, 한국 ハングク, 한글 ハングル, 감사합니다 カムサハムニダ, 안녕하세요 アンニョンハセヨ, 사랑해 サランヘ, 김치 キムチ, 가구 カグ, 바다 パダ, 자주 チャジュ, 고기 コギ, 대한민국 テハンミングク, 떡볶이 トクポッキ, 오빠 オッパ, 한국어 ハングゴ, 음악 ウマク, 아까 アッカ, 떡 トク, 빵 パン, 계 ケ, 희 ヒ, 의자 ウイジャ';
+ for(const p of K.split(', ')){const [k,r]=p.split(' ');a.equal(H.kanaWord(k),r,k)}
+ a.equal(H.katakana('서울 A1'),'ソウル A1');
+ const nm=(s,o)=>H.romanizeName(s,o||{});
+ a.equal(nm('한복남').std,'Han Boknam');a.equal(nm('홍빛나').std,'Hong Bitna');a.equal(nm('민용하').std,'Min Yongha');a.equal(nm('송나리').std,'Song Nari');
+ a.equal(nm('김민준').std,'Gim Minjun');a.equal(nm('김민준').common,'Kim Minjun');a.equal(nm('김민준',{surname:'Gim'}).common,'Gim Minjun');
+ a.equal(nm('홍길동',{hyphen:true}).std,'Hong Gil-dong');a.equal(nm('홍길동',{givenFirst:true,caps:true}).common,'GILDONG HONG');
+ a.equal(nm('남궁민수').std,'Namgung Minsu');a.equal(nm('남궁민수').common,'Namgung Minsu');a.equal(nm('선 우진').std,'Seon Ujin');
+ a.equal(nm('홍길동').kana,'ホン ギルドン');a.equal(nm('김민준').kana,'キム ミンジュン');a.equal(nm('송').std,'Song');a.equal(nm('Tom'),null);
+ a.ok(H.nameLike('홍길동')&&!H.nameLike('홍 길동')&&!H.nameLike('가')&&!H.nameLike('대한민국만세'));
+ a.equal(Object.keys(H.SUR).length,96);a.equal(H.SUR["이"],"Lee/Yi/I/Rhee");
+ a.equal(H.romanize('종로3가'),'Jongno3ga');a.equal(H.romanize('서울 Seoul 123'),'Seoul Seoul 123');a.equal(H.romanize('(서울)"부산" 종로x가'),'(Seoul)"Busan" Jongnoxga');
+ a.equal(nm('서울특별시 종로구'),null);a.equal(nm('안녕하세요 여러분'),null);a.equal(nm('대한민국만세'),null);a.equal(nm('남궁 민수').std,'Namgung Minsu');
+ a.equal(H.initMode(null,'name'),'name');a.equal(H.initMode('','text'),'text');a.equal(H.initMode('text','name'),'text');a.equal(H.initMode('bad',undefined),'text');
+ a.deepEqual(H.crossHint('서울','name'),{kind:'word',rom:'Seoul',kana:'ソウル'});a.equal(H.crossHint('서울','text'),null);a.equal(H.crossHint('설악산','text'),null);a.equal(H.crossHint('바다','text'),null);
+ a.equal(H.crossHint('김민준','text'),null);a.deepEqual(H.crossHint(' 김치 ','name'),{kind:'word',rom:'Gimchi',kana:'キムチ'});
+ a.equal(H.crossHint('서울 종로','name'),null);a.equal(H.crossHint('대한민국만세','name'),null);a.equal(H.crossHint('김','text'),null);a.equal(H.crossHint('경복궁','text'),null);
+}
+{const H=require('./src/assets/hangul-romanize.js');a.equal(H.romanizeName('감사합니다'),null);a.equal(H.romanizeName('남궁민수현').std,'Namgung Minsuhyeon');a.equal(H.romanizeName('김민준').common,'Kim Minjun');a.equal(H.romanize('감사합니다'),'Gamsahamnida');}
 console.log('all tests passed');
