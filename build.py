@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -198,6 +198,35 @@ def body(tool, u):
 <div id="hr-surw" hidden><p class="sub">{u["sur"]}</p><div id="hr-sur"></div><p class="hint">{u["sur_note"]}</p></div></div>
 <div class="hr-outs">{"".join(outs)}</div><p class="meta" id="hr-hint" hidden></p></div>'''
 
+    if tool == "number-words":
+        def box(i, lab, opts="", hid=False):
+            return (f'<div class="hr-res" id="nw-b-{i}"{" hidden" if hid else ""}><div class="tc-bar"><span class="sub" style="margin:0" id="nw-l-{i}">{lab}</span>'
+                    f'<button type="button" class="btn ghost hr-copy" data-copy="nw-{i}" aria-describedby="nw-l-{i}">{{COPY}}</button></div>{opts}<div class="hr-out" id="nw-{i}"></div></div>')
+        def seg(name, legend, opts, default):
+            r = "".join(f'<label><input type="radio" name="{name}" value="{v}" data-k="{name}"{" checked" if v == default else ""}><span>{l}</span></label>' for v, l in opts)
+            return f'<fieldset class="segf"><legend class="sr">{legend}</legend><div class="seg">{r}</div></fieldset>'
+        def opts(*x):
+            return '<div class="ld-opts" style="margin:0 0 8px">' + "".join(x) + '</div>'
+        def chk(i, lab, on=True):
+            return f'<label class="check"><input type="checkbox" id="{i}" data-k="{i}"{" checked" if on else ""}> {lab}</label>'
+        head = (f'<div class="panel" id="nw"><label for="nw-input">{u["inp"]}</label><input type="text" id="nw-input" class="nw-in" placeholder="{u["ph"]}" autocomplete="off" spellcheck="false" style="font-size:20px">'
+                f'<div class="chips" id="nw-ex" style="margin-top:10px" role="group" aria-label="{u["examples"]}"></div><p class="msg" id="nw-msg" role="alert"></p>')
+        if u["page"] == "en":
+            top = opts(chk("nw-brit", u["brit"], False), seg("nw-case", u["case"], [("lower", u["c_lower"]), ("sentence", u["c_sentence"]), ("upper", u["c_upper"])], "lower"))
+            cur = f'<div class="ld-opts" style="margin:0 0 8px"><label class="check" for="nw-cur">{u["cur"]} <input type="text" id="nw-cur" data-k="nw-cur" value="Dollars" autocomplete="off" style="width:140px;padding:6px 10px"></label></div>'
+            outs = top + box("words", u["words"]) + box("cheque", u["cheque"], cur) + box("ord", u["ord"]) + box("ords", u["ords"]) + '<p class="hint" id="nw-note"></p>'
+            return head + f'<div id="nw-outs" hidden>{outs}</div></div>'
+        if u["page"] == "ko":
+            outs = (box("doc", u["doc"], opts(chk("nw-kin", u["kin"]), seg("nw-suf", u["suf"], [("원", u["suf_won"]), ("원정", u["suf_jeong"]), ("", u["suf_none"])], "원정")))
+                    + box("read", u["read"]) + box("hanja", u["hanja"], opts(chk("nw-gaji", u["gaji"], False))) + box("comma", u["comma"]) + box("man", u["man"]))
+        else:
+            outs = (opts(chk("nw-kin", u["kin"])) + box("kan", u["kan"]) + box("da", u["da"], opts(seg("nw-sufa", u["suf"], [("円", "円"), ("円也", "円也")], "円也")))
+                    + box("db", u["db"], opts(seg("nw-sufb", u["suf"], [("圓", "圓"), ("圓也", "圓也")], "圓"))) + box("comma", u["comma"]) + box("man", u["man"]))
+        rev = (f'<h2 class="ip-h">{u["rev"]}</h2><label for="nw-rin">{u["rinp"]}</label><input type="text" id="nw-rin" placeholder="{u["rph"]}" autocomplete="off" spellcheck="false" style="font-size:20px">'
+               f'<div class="chips" id="nw-rex" style="margin-top:10px" role="group" aria-label="{u["examples"]}"></div><p class="msg" id="nw-rmsg" role="alert"></p>'
+               f'<div id="nw-routs" hidden>{box("rc", u["rc"])}{box("rw", u["rw"])}</div>')
+        return head + f'<div id="nw-outs" hidden>{outs}</div>{rev}</div>'
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -275,7 +304,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

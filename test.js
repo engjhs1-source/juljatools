@@ -259,4 +259,42 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.equal(H.crossHint('서울 종로','name'),null);a.equal(H.crossHint('대한민국만세','name'),null);a.equal(H.crossHint('김','text'),null);a.equal(H.crossHint('경복궁','text'),null);
 }
 {const H=require('./src/assets/hangul-romanize.js');a.equal(H.romanizeName('감사합니다'),null);a.equal(H.romanizeName('남궁민수현').std,'Namgung Minsuhyeon');a.equal(H.romanizeName('김민준').common,'Kim Minjun');a.equal(H.romanize('감사합니다'),'Gamsahamnida');}
+{const N=require('./src/assets/number-words.js');const eq=(x,y,m)=>a.equal(x,y,m||String(y));
+ const K=[[10,'일십'],[100,'일백'],[1000,'일천'],[10000,'일만'],[12345,'일만이천삼백사십오'],[100000,'일십만'],[1234567,'일백이십삼만사천오백육십칠'],[100000000,'일억'],[100010000,'일억일만'],[20000000,'이천만'],[10n**12n,'일조'],[10n**16n,'일경'],[0,'영']];
+ for(const [n,w] of K)eq(N.koDoc(BigInt(n)),w);
+ eq(N.koAmount(1234567n),'금 일백이십삼만사천오백육십칠 원정');eq(N.koAmount(0n),'금 영 원정');eq(N.koAmount(5n,{kin:false,suffix:'원'}),'오 원');eq(N.koAmount(5n,{suffix:''}),'금 오');
+ const R=[[10000,'만'],[12345,'만 이천삼백사십오'],[110000,'십일만'],[100010000,'일억 일만'],[100000000,'일억'],[10000000,'천만'],[1234567,'백이십삼만 사천오백육십칠'],[0,'영']];
+ for(const [n,w] of R)eq(N.koRead(BigInt(n)),w);
+ eq(N.koHanja(1234567n),'一百二十三萬四千五百六十七');eq(N.koHanja(1234567n,true),'壹百貳拾參萬四千五百六拾七');eq(N.koHanja(0n),'零');
+ eq(N.commas(1234567n),'1,234,567');eq(N.koMan(1234567n),'123만 4,567');eq(N.koMan(123456789n),'1억 2,345만 6,789');eq(N.koMan(50000000n),'5,000만');eq(N.koMan(0n),'0');
+ const KR=[['삼천오백만',35000000n],['1억 2천만',120000000n],['이십삼',23n],['천이백삼십사만 오천육백칠십팔',12345678n],['십만',100000n],['3천5백',3500n],['2.5억',250000000n],['일만이천',12000n],['영',0n],['금 일백이십삼만사천오백육십칠 원정',1234567n],['1,234 원',1234n]];
+ for(const [s,v] of KR)a.deepEqual(N.parseWords(s),{val:v},s);
+ for(const s of ['안녕','십백','만억','이삼','1.5','일억만','abc'])a.ok(N.parseWords(s).err,s);a.equal(N.parseWords('  ').err,'empty');
+ // 입력 정리
+ eq(N.parse('1,234,567').int,1234567n);eq(N.parse('１２３４').int,1234n);eq(N.parse('₩ 5,000원').int,5000n);eq(N.parse('¥3,000').int,3000n);eq(N.parse('3000円').int,3000n);eq(N.parse('$12').int,12n);
+ eq(N.parse('').err,'empty');eq(N.parse('12a').err,'invalid');eq(N.parse('1.5',{intOnly:true}).err,'int');eq(N.parse('-5',{intOnly:true}).err,'int');
+ eq(N.parse('99999999999999999999').int,10n**20n-1n);eq(N.parse('100000000000000000000').err,'big');eq(N.koDoc(10n**20n-1n).slice(0,4),'구천구백');
+ // 日本語
+ const J=[[0,'〇'],[10,'十'],[11,'十一'],[100,'百'],[1000,'千'],[10000,'一万'],[12345,'一万二千三百四十五'],[1234567,'百二十三万四千五百六十七'],[10000000,'一千万'],[11000000,'千百万'],[100000000,'一億'],[30000,'三万'],[100000000000,'一千億']];
+ for(const [n,w] of J)eq(N.jaKan(BigInt(n)),w);
+ eq(N.jaDaijiA(1234567n,{suffix:'円'}),'金壱百弐拾参万四千五百六拾七円');eq(N.jaDaijiA(10000n,{suffix:'円'}),'金壱万円');eq(N.jaDaijiA(110000n,{suffix:'円'}),'金壱拾壱万円');eq(N.jaDaijiA(10000n),'金壱万円也');eq(N.jaDaijiA(10000n,{kin:false,suffix:'円'}),'壱万円');
+ const B=[[30000,'金参萬圓'],[5000,'金伍阡圓'],[10000,'金壱萬圓'],[100000,'金壱拾萬圓'],[15000,'金壱萬伍阡圓'],[50000,'金伍萬圓']];
+ for(const [n,w] of B)eq(N.jaDaijiB(BigInt(n)),w);eq(N.jaDaijiB(30000n,{suffix:'圓也'}),'金参萬圓也');
+ eq(N.jaMan(1234567n),'123万4,567');
+ const JR=[['三万五千',35000n],['一億二千万',120000000n],['金参萬圓',30000n],['千二百三十四',1234n],['壱拾壱万',110000n],['3万5千',35000n],['2.5億',250000000n],['金壱萬伍阡圓也',15000n]];
+ for(const [s,v] of JR)a.deepEqual(N.parseWords(s),{val:v},s);a.ok(N.parseWords('三万x').err);
+ // English
+ const E=[['0','zero'],['13','thirteen'],['21','twenty-one'],['100','one hundred'],['101','one hundred one'],['1234','one thousand two hundred thirty-four'],['1000000','one million'],['1000001','one million one'],['12345678','twelve million three hundred forty-five thousand six hundred seventy-eight'],['3.14','three point one four'],['-5','minus five'],['-1,234.5','minus one thousand two hundred thirty-four point five']];
+ for(const [s,w] of E)eq(N.enWords(s),w);
+ eq(N.enWords('1000000000000000000'),'one quintillion');eq(N.enWords('999999999999999999999').slice(0,40),'nine hundred ninety-nine quintillion nin');eq(N.parse('1000000000000000000000',{max:N.MAX_EN}).err,'big');
+ const BR=[['101','one hundred and one'],['1234','one thousand two hundred and thirty-four'],['1000001','one million and one'],['2000000','two million']];
+ for(const [s,w] of BR)eq(N.enWords(s,{british:true}),w);
+ eq(N.cheque('1234.56'),'One thousand two hundred thirty-four and 56/100');eq(N.cheque('0.5'),'Zero and 50/100');eq(N.cheque('100'),'One hundred and 00/100');
+ eq(N.cheque('1.005'),'One and 01/100');eq(N.cheque('0.994'),'Zero and 99/100');eq(N.cheque('0.995'),'One and 00/100');eq(N.cheque('12','Dollars'),'Twelve and 00/100 Dollars');eq(N.cheque('-3'),'');
+ const O=[['1','first'],['2','second'],['3','third'],['12','twelfth'],['21','twenty-first'],['43','forty-third'],['100','one hundredth'],['101','one hundred first'],['1000','one thousandth'],['1000000','one millionth']];
+ for(const [s,w] of O)eq(N.ordinal(s),w);eq(N.ordinal('1.5'),'');
+ const S=[['1','1st'],['2','2nd'],['3','3rd'],['11','11th'],['12','12th'],['13','13th'],['21','21st'],['112','112th']];
+ for(const [s,w] of S)eq(N.ordShort(s),w);
+ eq(N.caps('one hundred','sentence'),'One hundred');eq(N.caps('one','upper'),'ONE');eq(N.enWords('１２'),'twelve');eq(N.enWords(''),'');eq(N.enWords('abc'),'');
+}
 console.log('all tests passed');

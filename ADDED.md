@@ -4,7 +4,7 @@
 기간: 2026-12-03 17:00 ~ 2026-12-06 23:00 (KST), 홀수 시 정각.
 
 ## 이미 있는 도구 (중복 금지)
-char-counter, ladder, team-split, image-resize, text-convert(ko 한영타/en 대소문자/ja 전각반각),
+char-counter, ladder, team-split, image-resize, text-convert(ko 한영타/en 대소문자/ja 전각반각), hangul-romanize, number-words,
 id-photo, mosaic, gif-maker, typing-test, screen-recorder
 
 ## 고르는 원칙
@@ -26,3 +26,4 @@ id-photo, mosaic, gif-maker, typing-test, screen-recorder
 ## 기록
 - 12/3 17시: hangul-romanize (한글 로마자·가타카나 변환, 영문 이름 변환). 검수: 단위 테스트 통과, 내 대조 53개 일치, 브라우저 PC·휴대폰 통과, 기존 도구 회귀 FAILS 0. 검수 중 고친 것: 자동 이름 판정 제거(서울→Seo Ul 문제), 5글자 문장 이름 처리, 숫자 뒤 대문자.
 - 12/3 18시(사용자 요청, 회차 외): hangul-romanize 개선. 이름 모드에서 흔히 쓰는 표기(이름 글자 포함)를 맨 위로, "이렇게도 씁니다" 조합, 글자별 표기 선택. 검수 통과, 회귀 FAILS 0.
+- 12/3 19시: number-words (숫자 한글 변환·금액 한글 표기 / 数字 漢数字 / number to words). 검수: 단위 테스트 통과, 내 별도 기준 구현과 450개 숫자 × 10종 표기 전부 일치, 한글·한자 → 숫자 되돌리기 7,200건 일치, 영어 500개 일치, 브라우저 PC·휴대폰 통과, 기존 도구 회귀 FAILS 0.
