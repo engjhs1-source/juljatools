@@ -446,4 +446,56 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
   // 낱말 하나하나가 자기 뼈대로 정답 처리되는지
   for(const o of W)a.equal(Q.judge(l,o,o.w),'ok')}
 }
+// which-right: 맞춤법 퀴즈 / どっちが正しい？ / which is right
+{const R=require('./src/assets/which-right.js');
+ const pk=o=>[o.a,o.b].sort().join('\u0000');
+ for(const l of ['ko','en','ja']){const I=R.ITEMS[l],seen=new Set(),cnt={},gc={};
+  a.equal(I.length,90,l+' count');
+  I.forEach((o,i)=>{a.deepEqual(Object.keys(o).sort(),['a','b','s','why'],l+' keys '+i);
+   for(const k of ['s','a','b','why'])a.ok(typeof o[k]==='string'&&o[k].trim()!=='',l+' '+k+' '+i);
+   a.equal(o.s.split('___').length,2,l+' marker '+o.s);a.ok(!/_{4}/.test(o.s),l+' marker len '+o.s);
+   a.notEqual(o.a,o.b,l+' a!==b '+o.s);a.ok(!/___/.test(o.a+o.b+o.why),l+' marker in option '+o.s);
+   if(l==='en'){const w=o.s.trim().split(/\s+/).length;a.ok(w>=4&&w<=14,'en words '+w+' '+o.s);a.ok(o.why.length<=110,'en why '+o.why)}
+   else{const n=Array.from(o.s).length;a.ok(n>=8&&n<=40,l+' len '+n+' '+o.s);a.ok(Array.from(o.why).length<=60,l+' why '+o.why)}
+   a.ok(!seen.has(o.s),l+' dup '+o.s);seen.add(o.s);
+   cnt[pk(o)]=(cnt[pk(o)]||0)+1;const g=R.group(l,i);gc[g]=(gc[g]||0)+1});
+  for(const k in cnt)a.ok(cnt[k]<=3,l+' pair used '+cnt[k]+' '+k);
+  for(const g in gc)a.ok(gc[g]<=3,l+' group '+g+' '+gc[g]);
+  a.ok(Object.keys(cnt).length>=35,l+' distinct pairs '+Object.keys(cnt).length)}
+ // rng / dayNumber (word-quiz 와 같은 정의)
+ const r1=R.rng(7),r2=R.rng(7);for(let i=0;i<50;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(R.dayNumber(new Date(2026,0,1)),0);a.equal(R.dayNumber(new Date(2026,0,1,23,59)),0);a.equal(R.dayNumber(new Date(2026,11,4,8)),337);a.equal(R.dayNumber(new Date(2025,11,31)),-1);
+ // dailySet
+ for(const l of ['ko','en','ja']){let prev=R.dailySet(l,-1);
+  for(let d=0;d<=800;d++){const s=R.dailySet(l,d);a.deepEqual(s,R.dailySet(l,d),l+' deterministic '+d);a.equal(s.length,10);a.equal(new Set(s).size,10,l+' distinct '+d);
+   for(const i of s)a.ok(Number.isInteger(i)&&i>=0&&i<90);
+   a.ok(!s.some(i=>prev.includes(i)),l+' overlap day '+d);
+   a.equal(new Set(s.map(i=>pk(R.ITEMS[l][i]))).size,10,l+' pair twice on day '+d);
+   a.equal(new Set(s.map(i=>R.group(l,i))).size,10,l+' group twice on day '+d);prev=s}
+  a.notDeepEqual(R.dailySet(l,10),R.dailySet(l,12));
+  const used=new Set();for(let d=0;d<40;d++)R.dailySet(l,d).forEach(i=>used.add(i));a.ok(used.size>=85,l+' coverage '+used.size)}
+ // flip
+ for(const l of ['ko','en','ja']){let t=0;for(let d=0;d<100;d++)for(let k=0;k<10;k++){const f=R.flip(l,d,k);a.equal(typeof f,'boolean');a.equal(f,R.flip(l,d,k));if(f)t++}
+  a.ok(t>=400&&t<=600,l+' flip balance '+t)}
+ // parts / mark / shareText
+ a.deepEqual(R.parts('이제 집에 가도 ___?'),['이제 집에 가도 ','?']);a.deepEqual(R.parts('___ raining.'),['',' raining.']);a.deepEqual(R.parts('「雰囲気」の読みは ___'),['「雰囲気」の読みは ','']);
+ for(const l of ['ko','en','ja'])for(const o of R.ITEMS[l]){const p=R.parts(o.s);a.equal(p[0]+'___'+p[1],o.s)}
+ a.equal(R.mark(true),'a');a.equal(R.mark(false),'x');
+ a.equal(R.shareText('ko',337,['a','a','x','a','a','a','a','x','a','a'],'https://juljatools.com/ko/which-right/'),'맞춤법 퀴즈 12/4  8/10\n🟩🟩⬜🟩🟩🟩🟩⬜🟩🟩\nhttps://juljatools.com/ko/which-right/');
+ a.equal(R.shareText('en',0,'xxxxxxxxxx','u'),'Which is right? 1/1  0/10\n⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜\nu');a.equal(R.shareText('ja',58,'aaaaaaaaaa','u').split('\n')[0],'どっちが正しい？ 2/28  10/10');
+ // updateStats
+ let st=R.updateStats(null,10,'aaxaaaaaaa'.split(''));a.deepEqual(st,{last:10,streak:1,best:1,days:{10:'aaxaaaaaaa'}});
+ st=R.updateStats(st,11,'aaaaaaaaaa');a.equal(st.streak,2);a.equal(st.best,2);
+ a.deepEqual(R.updateStats(st,11,'xxxxxxxxxx'),st,'same day replay changes nothing');
+ st=R.updateStats(st,14,'axaxaxaxax');a.equal(st.streak,1);a.equal(st.best,2);a.equal(st.days[14],'axaxaxaxax');a.equal(st.days[11],'aaaaaaaaaa');
+ let s3=null;for(let d=0;d<100;d++)s3=R.updateStats(s3,d,'aaaaaaaaaa');a.equal(s3.streak,100);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ const bf=JSON.stringify(st);R.updateStats(st,15,'aaaaaaaaaa');a.equal(JSON.stringify(st),bf,'input not mutated');
+ // rank
+ [[0,0],[4,0],[5,1],[7,1],[8,2],[9,2],[10,3]].forEach(([n,k])=>a.equal(R.rank('ko',n),k,'rank '+n));
+ // survivalOrder
+ for(const l of ['ko','en','ja']){const o=R.survivalOrder(l,12345);a.equal(o.length,90);a.deepEqual([...o].sort((x,y)=>x-y),[...Array(90).keys()]);
+  a.deepEqual(o,R.survivalOrder(l,12345));a.notDeepEqual(o,R.survivalOrder(l,54321))}
+ // content: 칭호 네 개, FAQ 네 개
+ const WC=require('./content/which-right.json');for(const l of ['ko','en','ja']){a.equal(WC[l].js.ranks.length,4);a.equal(WC[l].faq.length,4);a.ok(!/—/.test(JSON.stringify(WC[l])),l+' em dash')}
+}
 console.log('all tests passed');
