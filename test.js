@@ -387,4 +387,63 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
   a.ok(n&&n.days>=0&&n.days<=390);a.deepEqual(G.toLunar(n.date),n.lunar);a.equal(n.lunar.m,l.m)}
  a.equal(G.lunarAnimal(D(1990,1,20)),5);a.equal(G.lunarAnimal(D(1990,5,17)),6);a.equal(G.lunarAnimal(D(1900,1,30)),null);
 }
+// word-quiz: 초성 퀴즈 / 母音クイズ / missing vowels
+{const Q=require('./src/assets/word-quiz.js');
+ a.equal(Q.skeleton('ko','사과'),'ㅅㄱ');a.equal(Q.skeleton('ko','토끼'),'ㅌㄲ');a.equal(Q.skeleton('ko','떡볶이'),'ㄸㅂㅇ');a.equal(Q.skeleton('ko','쌍둥이'),'ㅆㄷㅇ');
+ a.equal(Q.skeleton('en','apple'),'_PPL_');a.equal(Q.skeleton('en','orange'),'_R_NG_');a.equal(Q.skeleton('en','yoga'),'Y_G_');
+ a.equal(Q.skeleton('ja','りんご'),'いんお');a.equal(Q.skeleton('ja','きゃべつ'),'あえう');a.equal(Q.skeleton('ja','がっこう'),'あっおう');a.equal(Q.skeleton('ja','らーめん'),'あーえん');
+ a.equal(Q.skeleton('ja','ちょこれーと'),'おおえーお');a.equal(Q.skeleton('ja','ぎゅうにゅう'),'うううう');a.equal(Q.skeleton('ja','ぱんだ'),'あんあ');
+ a.deepEqual(Q.units('ja','きゃべつ'),['きゃ','べ','つ']);a.deepEqual(Q.skelUnits('ja','きゃべつ'),['あ','え','う']);
+ a.deepEqual(Q.units('ko','사과'),['사','과']);a.deepEqual(Q.units('en','apple'),['a','p','p','l','e']);a.deepEqual(Q.skelUnits('en','apple'),['_','P','P','L','_']);
+ for(const l of ['ko','en','ja'])for(const o of Q.WORDS[l]){const u=Q.units(l,o.w),k=Q.skelUnits(l,o.w);a.equal(u.length,k.length,o.w);a.equal(k.join(''),Q.skeleton(l,o.w))}
+ // normalize
+ a.equal(Q.normalize('ja','リンゴ'),'りんご');a.equal(Q.normalize('ja','ﾘﾝｺﾞ'),'りんご');a.equal(Q.normalize('ja','ｷｬﾍﾞﾂ'),'きゃべつ');a.equal(Q.normalize('ja',' ラー　メン '),'らーめん');
+ a.equal(Q.normalize('en','  Ap ple\t'),'apple');a.equal(Q.normalize('ko',' 사 과 '),'사과');a.equal(Q.normalize('ko','사과'),'사과');a.equal(Q.normalize('en',''),'');
+ // judge
+ const W=(l,w)=>Q.WORDS[l].find(o=>o.w===w);
+ const ko=W('ko','사과');a.equal(Q.judge('ko',ko,'사과'),'ok');a.equal(Q.judge('ko',ko,' 사 과'),'ok');a.equal(Q.judge('ko',ko,'수건'),'ok','other list word, same skeleton');
+ a.equal(Q.judge('ko',ko,'세계'),'unknown');a.equal(Q.judge('ko',ko,'포도'),'shape');a.equal(Q.judge('ko',ko,''),'shape');a.equal(Q.judge('ko',ko,'ㅅㄱ'),'shape');a.equal(Q.judge('ko',ko,'사과나무'),'shape');
+ const en=W('en','apple');a.equal(Q.judge('en',en,'APPLE'),'ok');a.equal(Q.judge('en',en,'ippla'),'unknown');a.equal(Q.judge('en',en,'ample'),'shape');a.equal(Q.judge('en',en,'  '),'shape');a.equal(Q.judge('en',en,'_ppl_'),'shape');
+ const ja=W('ja','りんご');a.equal(Q.judge('ja',ja,'りんご'),'ok');a.equal(Q.judge('ja',ja,'リンゴ'),'ok');a.equal(Q.judge('ja',ja,'ﾘﾝｺﾞ'),'ok');a.equal(Q.judge('ja',ja,'きんこ'),'unknown');a.equal(Q.judge('ja',ja,'みかん'),'shape');a.equal(Q.judge('ja',ja,''),'shape');
+ const neko=W('ja','ねこ');a.equal(Q.judge('ja',neko,'猫'),'ok','written form');a.equal(Q.judge('ja',neko,'へそ'),'ok','same skeleton in list');a.equal(Q.judge('ja',neko,'犬'),'shape');
+ // rng / dayNumber
+ const r1=Q.rng(42),r2=Q.rng(42);for(let i=0;i<100;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(Q.dayNumber(new Date(2026,0,1)),0);a.equal(Q.dayNumber(new Date(2026,0,1,23,59,59)),0);a.equal(Q.dayNumber(new Date(2026,11,3,23,59)),336);a.equal(Q.dayNumber(new Date(2026,11,3,0,0)),336);
+ a.equal(Q.dayNumber(new Date(2025,11,31)),-1);a.equal(Q.dayNumber(new Date(2027,0,1)),365);
+ for(let i=0;i<800;i++){const d=new Date(2026,0,1+i,0,30),e=new Date(2026,0,1+i,23,30);a.equal(Q.dayNumber(d),i);a.equal(Q.dayNumber(e),i)}
+ // dailySet
+ for(const l of ['ko','en','ja']){let prev=Q.dailySet(l,-1);
+  for(let d=0;d<=800;d++){const s=Q.dailySet(l,d);a.deepEqual(s,Q.dailySet(l,d));a.equal(s.length,5);a.equal(new Set(s).size,5);
+   for(const i of s)a.ok(Number.isInteger(i)&&i>=0&&i<Q.WORDS[l].length);
+   a.equal(new Set(s.map(i=>Q.WORDS[l][i].c)).size,5,l+' cats day '+d);a.ok(!s.some(i=>prev.includes(i)),l+' overlap day '+d);prev=s}
+  a.notDeepEqual(Q.dailySet(l,10),Q.dailySet(l,11))}
+ // hintUnits / mark
+ a.deepEqual(Q.hintUnits('en',en,1),['a','P','P','L','_']);a.deepEqual(Q.hintUnits('en',en,2),['a','P','P','L','e']);a.equal(Q.hintMax('en',en),1);a.equal(Q.hintMax('ko',ko),1);a.equal(Q.hintMax('ja',W('ja','きゃべつ')),2);a.deepEqual(Q.hintUnits('ja',W('ja','きゃべつ'),1),['きゃ','え','う']);a.deepEqual(Q.hintUnits('ko',ko,0),['ㅅ','ㄱ']);
+ a.equal(Q.mark(1,false,true),'a');a.equal(Q.mark(1,true,true),'b');a.equal(Q.mark(3,false,true),'b');a.equal(Q.mark(3,false,false),'x');a.equal(Q.mark(0,true,false),'x');
+ // shareText
+ a.equal(Q.shareText('ko',336,['a','a','b','a','x'],'https://juljatools.com/ko/word-quiz/'),'초성 퀴즈 12/3  4/5\n🟩🟩🟨🟩⬜\nhttps://juljatools.com/ko/word-quiz/');
+ a.equal(Q.shareText('en',0,'xxxxx','u'),'Missing vowels quiz 1/1  0/5\n⬜⬜⬜⬜⬜\nu');a.equal(Q.shareText('ja',58,'aaaaa','u').split('\n')[0],'母音クイズ 2/28  5/5');
+ // updateStats
+ let st=Q.updateStats(null,10,['a','b','x','a','a']);a.deepEqual(st,{last:10,streak:1,best:1,days:{10:'abxaa'}});
+ st=Q.updateStats(st,11,'aaaaa');a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.last,11);
+ const same=Q.updateStats(st,11,'xxxxx');a.deepEqual(same,st,'same day replay changes nothing');
+ st=Q.updateStats(st,14,'axaxa');a.equal(st.streak,1);a.equal(st.best,2);a.equal(st.days[14],'axaxa');a.equal(st.days[11],'aaaaa');
+ let s2=null;for(let d=0;d<100;d++)s2=Q.updateStats(s2,d,'aaaaa');a.equal(s2.streak,100);a.equal(s2.best,100);a.equal(Object.keys(s2.days).length,60);a.ok(!(39 in s2.days)&&40 in s2.days&&99 in s2.days);
+ const before=JSON.stringify(st);Q.updateStats(st,15,'aaaaa');a.equal(JSON.stringify(st),before,'input not mutated');
+ // 낱말 목록 규칙
+ a.deepEqual(Q.CATS,['animal','food','object','nature','job','sport','place','body']);
+ const SMALLOK=/^[いきしちにひみりぎじぢびぴ][ゃゅょ]$/;
+ for(const l of ['ko','en','ja']){const W=Q.WORDS[l],seen=new Set(),cnt={};a.ok(W.length>=200&&W.length<=280,l+' size '+W.length);
+  for(const o of W){a.ok(Q.CATS.includes(o.c),o.w);a.ok(!seen.has(o.w),l+' dup '+o.w);seen.add(o.w);cnt[o.c]=(cnt[o.c]||0)+1;
+   if(l==='ko'){a.ok(/^[가-힣]{2,4}$/.test(o.w),'ko '+o.w)}
+   if(l==='en'){a.ok(/^[a-z]{4,9}$/.test(o.w),'en '+o.w);a.ok(/[aeiou]/.test(o.w),'en vowel '+o.w);a.ok(o.w.replace(/[aeiou]/g,'').length>=2,'en consonants '+o.w)}
+   if(l==='ja'){a.ok(typeof o.d==='string'&&o.d.length>0,'ja d '+o.w);a.ok(/^[ぁ-んー]{2,6}$/.test(o.w),'ja '+o.w);a.ok(!/[ぁぃぅぇぉゎ]/.test(o.w),'ja small vowel '+o.w);
+    a.ok(!/^[ゃゅょっー]/.test(o.w),'ja start '+o.w);for(const u of Q.units('ja',o.w))if(u.length>1)a.ok(SMALLOK.test(u),'ja unit '+u);
+    a.ok(!/[ゃゅょ]/.test(o.w.replace(/[いきしちにひみりぎじぢびぴ][ゃゅょ]/g,'')),'ja stray small '+o.w);a.ok(Q.units('ja',o.w).length>=2);
+    a.equal(Q.normalize('ja',o.d)===o.w||/[一-鿿]/.test(o.d)||o.d===o.w,true,'ja d matches reading '+o.w+' '+o.d)}
+   if(l!=='ja')a.ok(!('d' in o))}
+  for(const c of Q.CATS)a.ok(cnt[c]>=25,l+' '+c+' '+cnt[c]);
+  // 낱말 하나하나가 자기 뼈대로 정답 처리되는지
+  for(const o of W)a.equal(Q.judge(l,o,o.w),'ok')}
+}
 console.log('all tests passed');

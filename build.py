@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -274,6 +274,26 @@ def body(tool, u):
 <h2 class="ip-h">{u["miles"]}</h2><ul class="ag-miles" id="ag-miles"></ul>
 <textarea id="ag-sum" hidden></textarea><div class="row"><button type="button" class="btn" data-copy="ag-sum">{u["copy_all"]}</button></div></div>{conv}</div>'''
 
+    if tool == "word-quiz":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        return f'''<div class="panel wq" id="wq"><p class="wq-how">{u["how"]}<br><b>{u["how_ex"]}</b></p>
+<div class="wq-top"><div class="wq-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="wq-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="wq-tab-t" aria-pressed="false">{u["tab_t"]}</button></div></div>
+<div class="wq-bar" id="wq-bar"><span class="wq-cat" id="wq-cat"></span><span class="wq-meta" id="wq-dbar"><b id="wq-prog"></b></span>
+<span class="wq-meta" id="wq-tbar" hidden><span><span class="sr">{u["time"]} </span><b id="wq-time">60</b>{u["sec"]}</span><span>{u["pts"]} <b id="wq-pts">0</b></span><span>{u["best"]} <b id="wq-best">-</b></span></span></div>
+<div id="wq-play"><div class="wq-q" id="wq-q" role="img"></div>
+<form class="wq-form" id="wq-form" autocomplete="off"><label class="sr" for="wq-in">{u["input"]}</label><input type="text" id="wq-in" lang="{u["lang"]}" placeholder="{u["ph"]}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="btn" id="wq-go">{u["go"]}</button></form>
+<div class="wq-acts"><button type="button" class="btn ghost" id="wq-hint">{u["hint"]}</button><button type="button" class="btn ghost" id="wq-skip">{u["skip"]}</button><button type="button" class="btn" id="wq-nx" hidden>{u["next"]}</button></div>
+<p class="wq-fb" id="wq-fb" aria-live="polite"></p></div>
+<div class="wq-start" id="wq-tstart" hidden><p>{u["t_intro"]}</p><button type="button" class="btn" id="wq-start">{u["start"]}</button></div>
+<section class="wq-res" id="wq-res" hidden><h2 class="ip-h">{u["res_title"]}</h2><p class="wq-prac" id="wq-prac" hidden>{u["practice"]}</p>
+<div class="wq-marks" id="wq-marks" role="img"></div><div class="stats">{stat("wq-score", u["score"])}{stat("wq-streak", u["streak"])}</div>
+<p class="sub">{u["answers"]}</p><ol class="wq-ans" id="wq-ans"></ol>
+<div class="row"><button type="button" class="btn" id="wq-share">{u["share"]}</button><button type="button" class="btn ghost" id="wq-to-t">{u["to_t"]}</button></div>
+<p class="meta" id="wq-next-w">{u["next_in"]} <b class="wq-clock" id="wq-next" role="timer">--:--:--</b></p></section>
+<section class="wq-res" id="wq-tres" hidden><h2 class="ip-h">{u["t_over"]}</h2><div class="stats">{stat("wq-tpts", u["t_pts"])}{stat("wq-tbest", u["t_best"])}</div>
+<p class="wq-rec" id="wq-trec" hidden></p><div class="row"><button type="button" class="btn" id="wq-again">{u["again"]}</button><button type="button" class="btn ghost" id="wq-share-t">{u["share_t"]}</button></div></section>
+<div class="wq-foot">{{SOUND}}</div></div>'''
+
 
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
@@ -351,7 +371,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))
