@@ -1,0 +1,98 @@
+{
+ "ko": {
+  "name": "팀 나누기",
+  "one": "이름을 넣으면 무작위로 팀 편성",
+  "title": "팀 나누기 - 랜덤 조 편성",
+  "desc": "이름을 넣고 팀 수를 정하면 무작위로 조를 나눠 줍니다. 수업 조 편성, 체육대회, 게임 팀 짜기에 쓰세요.",
+  "intro": "수업 조 편성, 운동 경기, 게임 팀 짜기에 쓰세요. 누를 때마다 새로 섞습니다.",
+  "ui": {
+   "names": "이름 (줄바꿈 또는 쉼표로 구분)",
+   "names_ph": "민수\n지영\n현우\n서연\n도윤\n하은",
+   "count": "팀 수",
+   "go": "팀 나누기"
+  },
+  "js": {
+   "team": "{n}팀",
+   "tooFew": "이름이 팀 수보다 적습니다. 이름을 더 넣거나 팀 수를 줄이세요.",
+   "minTeams": "팀 수는 2 이상이어야 합니다."
+  },
+  "faq": [
+   [
+    "인원이 딱 나누어떨어지지 않으면요?",
+    "앞 팀부터 한 명씩 더 들어갑니다. 예를 들어 7명을 3팀으로 나누면 3명, 2명, 2명이 됩니다."
+   ],
+   [
+    "결과가 마음에 들지 않으면요?",
+    "버튼을 다시 누르면 새로 섞습니다."
+   ],
+   [
+    "입력한 이름은 저장되나요?",
+    "저장하지 않습니다. 이름은 브라우저 안에서만 쓰이고 페이지를 닫으면 사라집니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Random team generator",
+  "one": "Split a list of names into random teams",
+  "title": "Random Team Generator - split names into groups",
+  "desc": "Paste a list of names, choose how many teams you need and get random, evenly sized groups. Handy for classrooms, sports and game nights.",
+  "intro": "For classrooms, pickup games and game nights. Every press reshuffles.",
+  "ui": {
+   "names": "Names (one per line, or separated by commas)",
+   "names_ph": "Alex\nSam\nJordan\nTaylor\nRiley\nCasey",
+   "count": "Number of teams",
+   "go": "Make teams"
+  },
+  "js": {
+   "team": "Team {n}",
+   "tooFew": "There are fewer names than teams. Add names or lower the number of teams.",
+   "minTeams": "You need at least 2 teams."
+  },
+  "faq": [
+   [
+    "What if the names do not divide evenly?",
+    "The first teams get one extra person. Seven names in three teams gives 3, 2 and 2."
+   ],
+   [
+    "Can I reshuffle?",
+    "Yes. Press the button again and the names are shuffled from scratch."
+   ],
+   [
+    "Are the names saved?",
+    "No. They stay in your browser and are gone when you close the page."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "チーム分け",
+  "one": "名前を入れるとランダムにチームを作る",
+  "title": "チーム分けツール - ランダムにグループ分け",
+  "desc": "名前を入力してチーム数を決めると、ランダムにグループ分けします。授業の班分け、スポーツ、ゲームのチーム決めに。",
+  "intro": "授業の班分け、スポーツ、ゲームのチーム決めに。押すたびに混ぜ直します。",
+  "ui": {
+   "names": "名前(改行またはカンマで区切る)",
+   "names_ph": "さくら\nはると\nゆい\nそうた\nひな\nれん",
+   "count": "チーム数",
+   "go": "チームを分ける"
+  },
+  "js": {
+   "team": "チーム{n}",
+   "tooFew": "名前の数がチーム数より少ないです。名前を増やすか、チーム数を減らしてください。",
+   "minTeams": "チーム数は2以上にしてください。"
+  },
+  "faq": [
+   [
+    "人数が割り切れないときは?",
+    "前のチームから一人ずつ多くなります。7人を3チームに分けると、3人、2人、2人になります。"
+   ],
+   [
+    "結果を変えたいときは?",
+    "もう一度ボタンを押すと、最初から混ぜ直します。"
+   ],
+   [
+    "入力した名前は保存されますか?",
+    "保存しません。名前はブラウザの中だけで使われ、ページを閉じると消えます。"
+   ]
+  ]
+ }
+}
