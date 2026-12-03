@@ -231,7 +231,7 @@ def body(tool, u):
         P = u["page"]
         def stat(i, lab, extra=""):
             return f'<div class="stat"><b id="{i}" data-l="{lab}"></b>{extra}<span>{lab}</span></div>'
-        stats = stat("ag-days", u["l_days"]) + stat("ag-born", u["l_born"]) + stat("ag-wd", u["l_wd"])
+        stats = stat("ag-days", u["l_days"]) + stat("ag-born", u["l_born"]) + (stat("ag-lunar", u["l_lunar"]) if P == "ko" else "") + stat("ag-wd", u["l_wd"])
         if P == "ja":
             stats += stat("ag-kazoe", u["l_kazoe"]) + stat("ag-wareki", u["l_wareki"])
         if P == "ko":
@@ -239,6 +239,13 @@ def body(tool, u):
         kan = f'<i class="ag-k" id="ag-kanshi" data-l="{u["l_kanshi"]}"></i>' if P != "en" else ""
         stats += stat("ag-animal", u["l_animal"], kan) + stat("ag-star", u["l_star"])
         notes = f'<p class="hint">{u["animal_note"]}</p>'
+        cal = lnext = ""
+        if P == "ko":
+            cal = (f'<div class="ag-cal"><fieldset class="segf"><legend class="sr">{u["cal"]}</legend><div class="seg">'
+                   f'<label><input type="radio" name="ag-cal" id="ag-cal-s" value="s" checked><span>{u["cal_s"]}</span></label>'
+                   f'<label><input type="radio" name="ag-cal" id="ag-cal-l" value="l"><span>{u["cal_l"]}</span></label></div></fieldset>'
+                   f'<label class="check" id="ag-leapw" hidden><input type="checkbox" id="ag-leap" disabled> {u["leap"]}</label></div>')
+            lnext = f'<p class="ag-nextw"><span class="sub">{u["l_lnext"]}</span><span id="ag-lnext" data-l="{u["l_lnext"]}"></span></p>'
         if P == "ko":
             notes = '<ul class="ag-notes">' + "".join(f"<li>{x}</li>" for x in u["ages"]) + "</ul>" + notes
         school = ""
@@ -253,7 +260,7 @@ def body(tool, u):
                     f'<div class="ag-co"><span class="sub" style="margin:0" id="ag-e2w-l">{u["e2w"]}</span><output id="ag-e2w" aria-labelledby="ag-e2w-l" aria-live="polite"></output></div></div>'
                     f'<div class="row ag-conv"><div><label for="ag-wyear">{u["wyear"]}</label><input type="text" id="ag-wyear" inputmode="numeric" autocomplete="off" placeholder="{u["wyear_ph"]}"></div>'
                     f'<div class="ag-co"><span class="sub" style="margin:0" id="ag-w2e-l">{u["w2e"]}</span><output id="ag-w2e" aria-labelledby="ag-w2e-l" aria-live="polite"></output></div></div><p class="hint">{u["conv_note"]}</p>')
-        return f'''<div class="panel" id="ag"><fieldset class="segf"><legend>{u["birth"]}</legend><div class="ag-date">
+        return f'''<div class="panel" id="ag"><fieldset class="segf"><legend>{u["birth"]}</legend>{cal}<div class="ag-date">
 <div class="ag-yf"><label for="ag-y">{u["y"]}</label><input type="text" id="ag-y" inputmode="numeric" autocomplete="bday-year" placeholder="{u["y_ph"]}" spellcheck="false"></div>
 <div><label for="ag-m">{u["m"]}</label><select id="ag-m" autocomplete="bday-month"></select></div>
 <div><label for="ag-d">{u["d"]}</label><select id="ag-d" autocomplete="bday-day"></select></div></div></fieldset>
@@ -262,8 +269,8 @@ def body(tool, u):
 <p class="msg" id="ag-msg" aria-live="polite"></p><p class="ag-empty" id="ag-empty">{u["empty"]}</p>
 <div id="ag-out" hidden><div class="ag-main"><span class="sub" style="margin:0">{u["l_full"]}</span><div class="ag-big" id="ag-full" data-l="{u["l_full"]}"></div>
 <p class="ag-ymd"><span class="sr">{u["l_ymd"]}: </span><span id="ag-ymd" data-l="{u["l_ymd"]}"></span></p></div>
-<p class="ag-nextw"><span class="sub">{u["l_next"]}</span><span id="ag-next" data-l="{u["l_next"]}"></span></p>
-<div class="stats ag-stats">{stats}</div>{notes}{school}
+<p class="ag-nextw"><span class="sub">{u["l_next"]}</span><span id="ag-next" data-l="{u["l_next"]}"></span></p>{lnext}
+<div class="stats ag-stats{" ag-s4" if P == "ko" else ""}">{stats}</div>{notes}{school}
 <h2 class="ip-h">{u["miles"]}</h2><ul class="ag-miles" id="ag-miles"></ul>
 <textarea id="ag-sum" hidden></textarea><div class="row"><button type="button" class="btn" data-copy="ag-sum">{u["copy_all"]}</button></div></div>{conv}</div>'''
 

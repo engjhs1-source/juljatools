@@ -354,5 +354,37 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  const ms=G.milestones(b,D(2024,12,3));a.deepEqual(ms.map(x=>x.n),[1000,5000,10000,15000,20000,25000,30000]);
  a.deepEqual(ms[0],{n:1000,date:D(1993,2,10),days:-11619});a.deepEqual(ms[2],{n:10000,date:D(2017,10,2),days:-2619});a.deepEqual(ms[3],{n:15000,date:D(2031,6,11),days:2381});
  a.equal(G.milestones(b,D(2017,10,2))[2].days,0);
+ // 음력
+ const LU=[['2024-02-10',2024,1,1,false],['2025-01-29',2025,1,1,false],['2026-02-17',2026,1,1,false],['1988-02-17',1987,12,30,false],['1988-02-18',1988,1,1,false],
+  ['2024-09-17',2024,8,15,false],['2017-02-26',2017,2,1,false],['2020-05-23',2020,4,1,true],['1990-05-17',1990,4,23,false],['1900-01-31',1900,1,1,false],['2051-02-10',2050,12,29,false]];
+ for(const [s,y,m,d,lp] of LU){a.deepEqual(G.toLunar(P(s)),{y,m,d,leap:lp},s);a.deepEqual(G.fromLunar(y,m,d,lp),P(s),'fromLunar '+s)}
+ a.equal(G.toLunar(D(1900,1,30)),null);a.equal(G.toLunar(D(2051,2,11)),null);a.ok(G.toLunar(D(2051,2,10)));
+ a.deepEqual(G.fromLunar(2020,4,1,true),D(2020,5,23));a.deepEqual(G.fromLunar(2020,4,1),D(2020,4,23));a.equal(G.fromLunar(2021,4,1,true),null);
+ a.equal(G.leapMonth(2020),4);a.equal(G.leapMonth(2023),2);a.equal(G.leapMonth(2025),6);a.equal(G.leapMonth(2024),0);a.equal(G.leapMonth(1899),0);a.equal(G.leapMonth(2051),0);
+ a.equal(G.fromLunar(1899,12,1),null);a.equal(G.fromLunar(2051,1,1),null);a.equal(G.fromLunar(2024,1,0),null);a.equal(G.fromLunar(2024,13,1),null);a.equal(G.fromLunar(2024,1,31),null);
+ a.equal(G.lunarMonthDays(2020,4,true),29);a.equal(G.lunarMonthDays(2020,5,true),0);a.equal(G.lunarMonthDays(2051,1),0);a.equal(G.lunarMonthDays(2024,0),0);
+ for(const ly of [1900,1950,2000,2020,2050])for(let m=1;m<=12;m++){const n=G.lunarMonthDays(ly,m,false);a.ok(n===29||n===30);a.ok(G.fromLunar(ly,m,n));a.equal(G.fromLunar(ly,m,n+1),null)}
+ // 범위 안의 모든 날: 양력 → 음력 → 양력, 그리고 하루씩 이어지는지
+ {let x=D(1900,1,31),prev=null,cnt=0;
+  while(true){const l=G.toLunar(x);if(!l)break;a.deepEqual(G.fromLunar(l.y,l.m,l.d,l.leap),x);
+   if(prev){if(l.d===1){a.ok(prev.d===29||prev.d===30);a.ok(l.y!==prev.y?(l.m===1&&!l.leap&&prev.m===12&&l.y===prev.y+1):(l.leap?l.m===prev.m&&!prev.leap:l.m===prev.m+1))}
+    else a.deepEqual([l.y,l.m,l.leap,l.d],[prev.y,prev.m,prev.leap,prev.d+1])}
+   prev=l;x=G.addDays(x,1);cnt++}
+  a.deepEqual(x,D(2051,2,11));a.equal(cnt,G.daysBetween(D(1900,1,31),D(2051,2,11)))}
+ // 음력 생일: 윤달생은 윤달 없는 해에 평달, 30일생은 작은달이면 29일
+ const LB={y:2020,m:4,d:1,leap:true};a.deepEqual(G.lunarBirthday(LB,2021),G.fromLunar(2021,4,1));a.deepEqual(G.lunarBirthday(LB,2020),D(2020,5,23));
+ a.equal(G.leapMonth(2039),5);a.deepEqual(G.lunarBirthday({y:2020,m:5,d:1,leap:true},2039),G.fromLunar(2039,5,1,true));
+ a.equal(G.leapMonth(2001),4);a.deepEqual(G.lunarBirthday(LB,2001),G.fromLunar(2001,4,1,true));a.equal(G.leapMonth(2022),0);a.deepEqual(G.lunarBirthday(LB,2022),G.fromLunar(2022,4,1));a.equal(G.lunarBirthday(LB,1899),null);a.equal(G.lunarBirthday(LB,2051),null);
+ a.equal(G.lunarMonthDays(1987,12),30);const L30={y:1987,m:12,d:30,leap:false},sm=[2000,2001,2002,2003,2004,2005].find(y=>G.lunarMonthDays(y,12)===29);
+ a.deepEqual(G.lunarBirthday(L30,sm),G.fromLunar(sm,12,29));
+ const lb=G.toLunar(b);a.deepEqual(G.nextLunarBirthday(lb,D(2026,12,3)),{date:D(2027,5,28),days:176,lunar:{y:2027,m:4,d:23,leap:false}});
+ a.deepEqual(G.nextLunarBirthday(lb,D(2027,5,28)),{date:D(2027,5,28),days:0,lunar:{y:2027,m:4,d:23,leap:false}});
+ a.deepEqual(G.nextLunarBirthday(lb,b).days,0);
+ // 해가 바뀌는 쪽: 음력 12월생은 양력 1월 기준일에 앞 음력 해의 생일이 남아 있을 수 있다
+ a.deepEqual(G.nextLunarBirthday(L30,D(2025,1,2)).lunar,{y:2024,m:12,d:Math.min(30,G.lunarMonthDays(2024,12)),leap:false});
+ a.equal(G.nextLunarBirthday(lb,D(2051,6,1)),null);
+ for(let i=0;i<400;i++){const s=G.addDays(D(1901,1,1),i*100),t=G.addDays(s,(i*7919)%14000),l=G.toLunar(s),n=G.nextLunarBirthday(l,t);
+  a.ok(n&&n.days>=0&&n.days<=390);a.deepEqual(G.toLunar(n.date),n.lunar);a.equal(n.lunar.m,l.m)}
+ a.equal(G.lunarAnimal(D(1990,1,20)),5);a.equal(G.lunarAnimal(D(1990,5,17)),6);a.equal(G.lunarAnimal(D(1900,1,30)),null);
 }
 console.log('all tests passed');
