@@ -1,0 +1,201 @@
+{
+ "ko": {
+  "name": "한글 로마자·가타카나 변환",
+  "one": "영문 이름 변환, 로마자 표기법과 가타카나 읽기",
+  "title": "한글 로마자 변환 - 영문 이름, 로마자 표기법, 가타카나",
+  "desc": "한글 이름과 낱말을 국어의 로마자 표기법(2000)에 따라 영문으로 바꾸고 가타카나 읽기도 함께 보여 줍니다. 김→Kim처럼 흔히 쓰는 성씨 표기를 고를 수 있습니다. 입력한 글은 전송되지 않습니다.",
+  "intro": "한글을 입력하면 로마자 표기와 가타카나 읽기가 바로 나옵니다. 이름은 성과 이름을 나눠 여권식 표기로 보여 줍니다.",
+  "ui": {
+   "inp": "한글 입력",
+   "ph": "홍길동",
+   "examples": "예시",
+   "mode": "변환 방식",
+   "m_name": "이름",
+   "m_text": "일반 문장",
+   "cap": "낱말 첫 글자를 대문자로",
+   "order": "순서",
+   "o_sg": "성 먼저",
+   "o_gs": "이름 먼저",
+   "hyphen": "이름 음절 사이에 붙임표(-)",
+   "caps": "모두 대문자 (여권식)",
+   "sur": "성씨 표기 고르기",
+   "sur_note": "고른 표기는 '흔히 쓰는 표기' 줄에 반영됩니다. 표준 표기 줄은 그대로입니다.",
+   "std": "로마자 표기",
+   "com": "흔히 쓰는 표기",
+   "kana": "가타카나"
+  },
+  "js": {
+   "std_text": "로마자 표기 (국어의 로마자 표기법)",
+   "std_name": "표준 표기 (국어의 로마자 표기법)",
+   "sur_for": "{s} 성씨 표기",
+   "examples": [
+    [
+     "홍길동",
+     "name"
+    ],
+    [
+     "서울특별시 종로구",
+     "text"
+    ],
+    [
+     "감사합니다",
+     "text"
+    ]
+   ],
+   "defaultMode": "name",
+   "hint_word": "단어로 읽으면",
+   "hint_name": "이름으로 읽으면"
+  },
+  "faq": [
+   [
+    "어떤 규칙을 따르나요?",
+    "문화체육관광부의 '국어의 로마자 표기법'(2000)을 따릅니다. 일반 문장에서는 종로→Jongno, 같이→gachi처럼 발음 변화를 반영하고, 된소리되기는 반영하지 않습니다. 이름은 표기법에 따라 음절 사이 발음 변화를 반영하지 않고 한 글자씩 옮깁니다(한복남→Han Boknam)."
+   ],
+   [
+    "표준 표기는 Gim인데 왜 Kim도 보여 주나요?",
+    "표기법대로 쓰면 김은 Gim, 이는 I, 박은 Bak이지만 실제로는 Kim, Lee, Park이 훨씬 많이 쓰입니다. 그래서 표준 표기와 흔히 쓰는 표기를 함께 보여 줍니다. 여권 영문 이름은 한 번 정하면 바꾸기 어려우니 가족의 기존 표기 등을 살펴 신중히 정하고 외교부 여권 안내를 확인하세요. 이 도구의 결과는 참고용입니다."
+   ],
+   [
+    "결과가 공식 표기와 다를 수 있나요?",
+    "네. 신문로, 학여울, 알약처럼 'ㄴ' 소리가 덧나는 경우나 사전을 봐야 알 수 있는 발음은 처리하지 못합니다. 지명과 도로명은 이미 정해진 공식 표기가 따로 있을 수 있으니 확인해 주세요."
+   ],
+   [
+    "입력한 글이 어딘가로 전송되나요?",
+    "아니요. 변환은 모두 브라우저 안에서 이루어지고 입력한 글은 어디에도 전송되거나 저장되지 않습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Hangul romanizer",
+  "one": "Korean names and words in English letters and katakana",
+  "title": "Hangul Romanizer - Korean names in English letters and katakana",
+  "desc": "Convert Korean (Hangul) names and words to English letters using the official Revised Romanization of Korean (2000), with a katakana reading. Choose common surname spellings such as Kim or Lee. Runs in your browser; nothing is uploaded.",
+  "intro": "Type Korean text to see its romanization and katakana reading as you type. Names are split into surname and given name.",
+  "ui": {
+   "inp": "Korean text",
+   "ph": "김민준",
+   "examples": "Examples",
+   "mode": "Mode",
+   "m_name": "Name",
+   "m_text": "Text",
+   "cap": "Capitalise each word",
+   "order": "Order",
+   "o_sg": "Surname first",
+   "o_gs": "Given name first",
+   "hyphen": "Hyphen between given-name syllables",
+   "caps": "ALL CAPS (passport style)",
+   "sur": "Surname spelling",
+   "sur_note": "Your choice changes the 'Common spelling' line. The standard line stays as it is.",
+   "std": "Romanization",
+   "com": "Common spelling",
+   "kana": "Katakana"
+  },
+  "js": {
+   "std_text": "Romanization (Revised Romanization)",
+   "std_name": "Standard spelling (Revised Romanization)",
+   "sur_for": "Spelling for {s}",
+   "examples": [
+    [
+     "김민준",
+     "name"
+    ],
+    [
+     "경복궁",
+     "text"
+    ],
+    [
+     "감사합니다",
+     "text"
+    ]
+   ],
+   "defaultMode": "text",
+   "hint_word": "Read as a word",
+   "hint_name": "Read as a name"
+  },
+  "faq": [
+   [
+    "Which rules does this use?",
+    "It follows the Revised Romanization of Korean (2000), the official system in South Korea. In text mode it reflects sound changes between syllables, such as Jongno for 종로, but not tensing. For names the standard does not apply sound changes between syllables, so each syllable is written on its own (한복남 becomes Han Boknam)."
+   ],
+   [
+    "Why does it show both Gim and Kim?",
+    "The official system writes 김 as Gim, 이 as I and 박 as Bak, but Kim, Lee and Park are far more common in practice. Both are shown so you can compare. A passport spelling is hard to change later, so decide carefully and check official guidance. The results here are for reference only."
+   ],
+   [
+    "Can the result differ from official spellings?",
+    "Yes. Cases that need a dictionary, such as an added n sound in 신문로, 학여울 or 알약, are not handled. Place names and road names may already have fixed official spellings, so check them."
+   ],
+   [
+    "Is my text uploaded?",
+    "No. Everything runs in your browser. Your text is not sent or stored anywhere."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "ハングル ローマ字・カタカナ変換",
+  "one": "ハングルの読み方をカタカナとローマ字で表示",
+  "title": "ハングル カタカナ・ローマ字変換 - 韓国語の読み方",
+  "desc": "ハングルの名前や単語を、カタカナの読みと韓国の公式ローマ字表記(2000年式)に変換します。名前は姓と名に分けて表示し、Kim や Lee などよく使われるつづりも選べます。入力した文字は送信されません。",
+  "intro": "ハングルを入力すると、カタカナの読みとローマ字表記がすぐに表示されます。カタカナは目安の読み方です。",
+  "ui": {
+   "inp": "ハングルを入力",
+   "ph": "안녕하세요",
+   "examples": "例",
+   "mode": "変換方法",
+   "m_name": "名前",
+   "m_text": "一般の文",
+   "cap": "単語の先頭を大文字にする",
+   "order": "順序",
+   "o_sg": "姓が先",
+   "o_gs": "名が先",
+   "hyphen": "名の音節の間にハイフン",
+   "caps": "すべて大文字(パスポート式)",
+   "sur": "姓のつづり",
+   "sur_note": "選んだつづりは「よく使われる表記」の行に反映されます。標準表記の行は変わりません。",
+   "std": "ローマ字表記",
+   "com": "よく使われる表記",
+   "kana": "カタカナ",
+   "first": "kana"
+  },
+  "js": {
+   "std_text": "ローマ字表記(韓国の公式表記法)",
+   "std_name": "標準表記(韓国の公式表記法)",
+   "sur_for": "{s} のつづり",
+   "examples": [
+    [
+     "안녕하세요",
+     "text"
+    ],
+    [
+     "김민준",
+     "name"
+    ],
+    [
+     "서울",
+     "text"
+    ]
+   ],
+   "defaultMode": "text",
+   "hint_word": "単語として読むと",
+   "hint_name": "名前として読むと"
+  },
+  "faq": [
+   [
+    "どの規則で変換していますか?",
+    "韓国の公式ローマ字表記法(2000年式)に従います。一般の文では 종로→Jongno のように音の変化を反映し、濃音化は反映しません。名前は表記法に従って音節の間の変化を反映せず、1文字ずつ表記します(한복남→Han Boknam)。カタカナも同じ発音をもとにした目安の読み方です。"
+   ],
+   [
+    "Gim と Kim の両方が出るのはなぜですか?",
+    "公式の表記法では 김 は Gim、이 は I、박 は Bak ですが、実際には Kim、Lee、Park が広く使われています。そのため両方を表示します。パスポートのつづりは後から変えにくいので、公式の案内を確認して慎重に決めてください。この結果は参考用です。"
+   ],
+   [
+    "公式の表記と違うことはありますか?",
+    "あります。신문로、학여울、알약 のように n の音が加わる場合など、辞書が必要な発音には対応していません。地名や道路名は公式表記が決まっていることがあるので確認してください。"
+   ],
+   [
+    "入力した文字は送信されますか?",
+    "いいえ。変換はすべてブラウザの中で行われ、入力した文字はどこにも送信・保存されません。"
+   ]
+  ]
+ }
+}
