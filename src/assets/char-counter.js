@@ -24,7 +24,7 @@ function tokens(s){
 }
 function topWords(s,n){
  var m=new Map();tokens(s).forEach(function(w){m.set(w,(m.get(w)||0)+1)});
- return Array.from(m).sort(function(a,b){return b[1]-a[1]}).slice(0,n||8);
+ return Array.from(m).filter(function(e){return e[1]>1}).sort(function(a,b){return b[1]-a[1]}).slice(0,n||8);
 }
 // 여러 칸 공백과 3줄 이상 빈 줄을 정리
 function tidy(s){
@@ -62,7 +62,8 @@ function renderGoal(){
  txt.textContent=fill(g.over?T.over:T.left,{n:n.toLocaleString(),goal:target.toLocaleString(),r:Math.abs(g.left).toLocaleString()});
 }
 function renderWords(){
- var list=topWords(ta.value,8),ul=$('cc-words');ul.textContent='';$('cc-wwrap').hidden=!list.length;
+ var list=topWords(ta.value,8),ul=$('cc-words');ul.textContent='';$('cc-wwrap').hidden=!tokens(ta.value).length;
+ $('cc-wnone').hidden=!!list.length;ul.hidden=!list.length;
  if(!list.length)return;var max=list[0][1];
  list.forEach(function(w){var li=document.createElement('li'),b=document.createElement('b'),i=document.createElement('i'),s=document.createElement('span');
   b.textContent=w[0];b.title=w[0];i.style.width=(w[1]/max*100)+'%';s.textContent=w[1];li.appendChild(b);var d=document.createElement('div');d.appendChild(i);li.appendChild(d);li.appendChild(s);ul.appendChild(li)});
