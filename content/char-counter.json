@@ -1,0 +1,164 @@
+{
+ "ko": {
+  "name": "글자수 세기",
+  "one": "공백 포함·제외, 바이트, 원고지 매수",
+  "title": "글자수 세기 - 공백 포함·제외, 바이트 계산",
+  "desc": "자소서, 리포트, SNS 글의 글자수를 공백 포함·제외, 바이트, 원고지 매수로 바로 세어 줍니다. 입력한 글은 전송되지 않습니다.",
+  "intro": "글을 붙여 넣으면 바로 셉니다. 입력한 글은 어디에도 전송되지 않습니다.",
+  "ui": {
+   "label": "세어 볼 글",
+   "ph": "여기에 글을 입력하거나 붙여 넣으세요",
+   "clear": "지우기"
+  },
+  "js": {
+   "stats": [
+    [
+     "chars",
+     "공백 포함"
+    ],
+    [
+     "nospace",
+     "공백 제외"
+    ],
+    [
+     "bytes2",
+     "바이트 (한글 2바이트)"
+    ],
+    [
+     "bytes",
+     "바이트 (UTF-8)"
+    ],
+    [
+     "lines",
+     "줄 수"
+    ],
+    [
+     "ms200",
+     "원고지 200자 기준 매수"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "공백 포함과 공백 제외는 무엇이 다른가요?",
+    "공백 포함은 띄어쓰기와 줄바꿈까지 한 글자로 셉니다. 공백 제외는 띄어쓰기, 줄바꿈, 탭을 빼고 셉니다. 지원서마다 기준이 다르니 안내문을 확인하세요."
+   ],
+   [
+    "바이트가 왜 두 가지인가요?",
+    "한글 한 글자를 2바이트로 세는 곳과 3바이트(UTF-8)로 세는 곳이 있어서 둘 다 보여 줍니다."
+   ],
+   [
+    "제출하는 사이트의 숫자와 다를 수 있나요?",
+    "네. 줄바꿈이나 특수문자를 세는 방식이 사이트마다 달라 몇 글자 차이가 날 수 있습니다. 참고용으로 쓰세요."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Character counter",
+  "one": "Characters, words, sentences and reading time",
+  "title": "Character Counter - count characters and words",
+  "desc": "Count characters with and without spaces, words, sentences, lines and reading time as you type. Your text never leaves your browser.",
+  "intro": "Paste your text and the counts update as you type. Nothing is uploaded.",
+  "ui": {
+   "label": "Text to count",
+   "ph": "Type or paste your text here",
+   "clear": "Clear"
+  },
+  "js": {
+   "stats": [
+    [
+     "chars",
+     "Characters"
+    ],
+    [
+     "nospace",
+     "Characters without spaces"
+    ],
+    [
+     "words",
+     "Words"
+    ],
+    [
+     "sentences",
+     "Sentences"
+    ],
+    [
+     "lines",
+     "Lines"
+    ],
+    [
+     "reading",
+     "Minutes to read"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "Do spaces count as characters?",
+    "The first number counts everything, including spaces and line breaks. The second leaves out spaces, tabs and line breaks. Check which one your form or assignment asks for."
+   ],
+   [
+    "How is reading time worked out?",
+    "It assumes 200 words a minute, a common pace for silent reading. Treat it as a rough guide."
+   ],
+   [
+    "Why does another site show a different number?",
+    "Sites treat line breaks, emoji and special characters differently, so counts can be off by a few. Use the limit shown on the site you are submitting to as the final word."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "文字数カウント",
+  "one": "空白あり・なし、バイト数、原稿用紙の枚数",
+  "title": "文字数カウント - 空白あり・なし、バイト数",
+  "desc": "レポート、ES、SNS投稿の文字数を、空白あり・なし、バイト数、原稿用紙の枚数ですぐに数えます。入力した文章は送信されません。",
+  "intro": "文章を貼り付けると、すぐに数えます。入力した文章はどこにも送信されません。",
+  "ui": {
+   "label": "数える文章",
+   "ph": "ここに文章を入力するか、貼り付けてください",
+   "clear": "消去"
+  },
+  "js": {
+   "stats": [
+    [
+     "chars",
+     "文字数(空白込み)"
+    ],
+    [
+     "nospace",
+     "文字数(空白なし)"
+    ],
+    [
+     "bytes",
+     "バイト数 (UTF-8)"
+    ],
+    [
+     "bytes2",
+     "バイト数 (全角2バイト)"
+    ],
+    [
+     "lines",
+     "行数"
+    ],
+    [
+     "ms400",
+     "原稿用紙(400字)の枚数"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "空白込みと空白なしの違いは?",
+    "空白込みはスペースと改行も1文字として数えます。空白なしはスペース、改行、タブを除いて数えます。提出先の指定を確認してください。"
+   ],
+   [
+    "原稿用紙の枚数はどう計算していますか?",
+    "改行を除いた文字数を400で割って切り上げた目安です。実際の原稿用紙では改行や段落の字下げで枚数が増えることがあります。"
+   ],
+   [
+    "提出先のサイトと数字が違うことはありますか?",
+    "あります。改行や記号の数え方はサイトによって異なるため、数文字ずれることがあります。目安としてお使いください。"
+   ]
+  ]
+ }
+}
