@@ -243,3 +243,9 @@ html[lang=ko] .ty-text{word-break:keep-all}
 .hr-res .tc-bar{margin:0 0 6px}
 .hr-copy{padding:6px 14px}
 .hr-out{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:2.9em;font-size:18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#hr-com{font-size:22px;font-weight:700;border-width:2px;border-color:var(--ink)}
+.hr-alts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hr-alts li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:6px 6px 6px 12px;overflow-wrap:anywhere}
+.hr-sm{padding:4px 10px;font-size:13px;flex:none}
+.hr-grp{margin-top:6px;align-items:center}
+.hr-glab{margin:0 4px 0 0;min-width:1.6em}
