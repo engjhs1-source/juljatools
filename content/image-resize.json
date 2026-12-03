@@ -1,0 +1,116 @@
+{
+ "ko": {
+  "name": "이미지 크기 변환",
+  "one": "사진 크기 줄이기, JPG·PNG·WebP 변환",
+  "title": "이미지 크기 변환 - 사진 용량 줄이기, JPG PNG WebP 변환",
+  "desc": "사진의 가로세로 크기를 바꾸고 JPG, PNG, WebP로 변환합니다. 사진은 서버에 올라가지 않고 브라우저 안에서 처리됩니다.",
+  "intro": "사진은 서버에 올라가지 않습니다. 변환은 모두 이 브라우저 안에서 이루어집니다.",
+  "ui": {
+   "drop": "여기를 눌러 사진을 고르거나, 사진을 끌어다 놓으세요",
+   "w": "가로 (px)",
+   "h": "세로 (px)",
+   "lock": "비율 유지",
+   "type": "형식",
+   "q": "화질",
+   "go": "변환하기",
+   "dl": "내려받기"
+  },
+  "js": {
+   "original": "원본",
+   "result": "결과",
+   "notImage": "이미지 파일을 골라 주세요.",
+   "badSize": "가로와 세로는 1 이상 12000 이하의 숫자로 입력하세요.",
+   "failed": "변환하지 못했습니다. 다른 형식을 골라 보세요."
+  },
+  "faq": [
+   [
+    "사진이 서버에 저장되나요?",
+    "아니요. 사진은 기기 밖으로 나가지 않습니다. 인터넷 연결이 끊겨도 변환됩니다."
+   ],
+   [
+    "용량을 줄이려면 어떻게 하나요?",
+    "가로세로 크기를 줄이고, 형식을 JPG나 WebP로 고른 뒤 화질을 70~80으로 낮춰 보세요."
+   ],
+   [
+    "화질 설정이 PNG에는 왜 안 먹히나요?",
+    "PNG는 화질을 낮추지 않고 저장하는 형식이라 화질 값이 적용되지 않습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Image resizer",
+  "one": "Resize photos and convert to JPG, PNG or WebP",
+  "title": "Image Resizer - resize and convert to JPG, PNG, WebP",
+  "desc": "Change the pixel size of a photo and convert it to JPG, PNG or WebP. The image is processed in your browser and never uploaded.",
+  "intro": "Your photo is not uploaded. Everything happens in this browser.",
+  "ui": {
+   "drop": "Click to choose a photo, or drop one here",
+   "w": "Width (px)",
+   "h": "Height (px)",
+   "lock": "Keep proportions",
+   "type": "Format",
+   "q": "Quality",
+   "go": "Convert",
+   "dl": "Download"
+  },
+  "js": {
+   "original": "Original",
+   "result": "Result",
+   "notImage": "Choose an image file.",
+   "badSize": "Width and height must be numbers between 1 and 12000.",
+   "failed": "The image could not be converted. Try another format."
+  },
+  "faq": [
+   [
+    "Is my photo stored anywhere?",
+    "No. It never leaves your device, and the tool keeps working if you go offline."
+   ],
+   [
+    "How do I make the file smaller?",
+    "Reduce the width and height, choose JPG or WebP, and lower the quality to around 70 to 80."
+   ],
+   [
+    "Why does quality do nothing for PNG?",
+    "PNG saves every pixel without loss, so the quality setting does not apply to it."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "画像リサイズ",
+  "one": "写真のサイズ変更、JPG・PNG・WebP変換",
+  "title": "画像リサイズ - 写真のサイズ変更とJPG PNG WebP変換",
+  "desc": "写真の縦横サイズを変更し、JPG、PNG、WebPに変換します。画像はサーバーに送信されず、ブラウザの中で処理されます。",
+  "intro": "写真はサーバーに送信されません。変換はすべてこのブラウザの中で行われます。",
+  "ui": {
+   "drop": "ここを押して写真を選ぶか、写真をドロップしてください",
+   "w": "幅 (px)",
+   "h": "高さ (px)",
+   "lock": "縦横比を保つ",
+   "type": "形式",
+   "q": "画質",
+   "go": "変換する",
+   "dl": "ダウンロード"
+  },
+  "js": {
+   "original": "元の画像",
+   "result": "結果",
+   "notImage": "画像ファイルを選んでください。",
+   "badSize": "幅と高さは1から12000までの数字で入力してください。",
+   "failed": "変換できませんでした。別の形式を選んでください。"
+  },
+  "faq": [
+   [
+    "写真はサーバーに保存されますか?",
+    "いいえ。写真は端末の外に出ません。オフラインでも変換できます。"
+   ],
+   [
+    "ファイルサイズを小さくするには?",
+    "幅と高さを小さくし、形式をJPGかWebPにして、画質を70から80に下げてみてください。"
+   ],
+   [
+    "PNGで画質が変わらないのはなぜ?",
+    "PNGは画質を落とさずに保存する形式のため、画質の設定は反映されません。"
+   ]
+  ]
+ }
+}
