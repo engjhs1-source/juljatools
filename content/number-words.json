@@ -1,0 +1,181 @@
+{
+ "ko": {
+  "name": "숫자 한글 변환 (금액 한글 표기)",
+  "one": "숫자를 금액 한글 표기, 읽는 법, 한자로. 한글 숫자를 다시 숫자로",
+  "title": "숫자 한글 변환 - 금액 한글 표기(금 일백만 원정), 한자, 만 단위",
+  "desc": "숫자를 계약서·영수증에 쓰는 금액 한글 표기(금 일백이십삼만사천오백육십칠 원정), 읽는 방식, 한자(갖은자), 만 단위 표기로 바꿉니다. 삼천오백만 같은 한글 숫자를 숫자로 되돌리는 것도 됩니다. 입력한 내용은 전송되지 않습니다.",
+  "intro": "숫자를 넣으면 금액 한글 표기, 읽는 방식, 한자, 만 단위 표기가 바로 나옵니다. 아래 칸에서는 한글로 쓴 금액을 숫자로 바꿀 수 있습니다.",
+  "ui": {
+   "page": "ko",
+   "inp": "숫자",
+   "ph": "1234567",
+   "examples": "예시",
+   "doc": "금액 표기 (문서용)",
+   "kin": "앞에 '금' 붙이기",
+   "suf": "끝말",
+   "suf_won": "원",
+   "suf_jeong": "원정",
+   "suf_none": "없음",
+   "read": "읽는 방식 (일상)",
+   "hanja": "한자",
+   "gaji": "갖은자 (壹貳參拾)",
+   "comma": "쉼표 표기",
+   "man": "만 단위 표기",
+   "rev": "한글 숫자 → 숫자",
+   "rinp": "한글로 쓴 금액",
+   "rph": "삼천오백만",
+   "rc": "숫자",
+   "rw": "금액 표기"
+  },
+  "js": {
+   "examples": [
+    "1234567",
+    "50000000",
+    "100010000",
+    "99999999999999999999"
+   ],
+   "rexamples": [
+    "삼천오백만",
+    "1억 2천만",
+    "천이백삼십사만 오천육백칠십팔",
+    "2.5억"
+   ],
+   "err_invalid": "숫자만 입력해 주세요. 쉼표, 띄어쓰기, 원, ₩는 써도 됩니다.",
+   "err_int": "0 이상의 정수만 바꿀 수 있습니다.",
+   "err_big": "너무 큽니다. 9999경 9999조 9999억 9999만 9999까지 바꿀 수 있습니다.",
+   "err_frac": "계산 결과가 정수가 아닙니다. 단위를 확인해 주세요."
+  },
+  "faq": [
+   [
+    "금액 표기와 읽는 방식은 어떻게 다른가요?",
+    "금액 표기는 계약서, 영수증, 차용증처럼 고쳐 쓰기를 막아야 하는 문서에 씁니다. 숫자 1도 '일'로 모두 적고(일십, 일백, 일천, 일만) 띄어 쓰지 않아 앞뒤에 글자를 끼워 넣기 어렵습니다. 읽는 방식은 말할 때처럼 '일'을 빼고(백이십삼만) 만 단위로 띄어 씁니다."
+   ],
+   [
+    "한자 표기의 갖은자는 무엇인가요?",
+    "갖은자는 획을 늘려 고치기 어렵게 만든 한자입니다. 이 도구는 一, 二, 三, 十을 壹, 貳, 參, 拾으로 바꿉니다. 그 밖의 숫자는 보통 한자 그대로 둡니다."
+   ],
+   [
+    "얼마까지 바꿀 수 있나요?",
+    "0부터 9999경 9999조 9999억 9999만 9999(20자리)까지입니다. 쉼표, 띄어쓰기, 원, ₩, 전각 숫자는 자동으로 무시합니다. 아래 칸에서는 삼천오백만, 1억 2천만, 2.5억처럼 한글과 숫자를 섞어 써도 됩니다."
+   ],
+   [
+    "결과를 그대로 계약서에 써도 되나요?",
+    "이 도구의 결과는 참고용입니다. 계약서, 영수증, 수표처럼 금액이 중요한 문서에는 숫자와 표기가 맞는지 직접 확인하고 쓰세요. 입력한 숫자는 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Number to words",
+  "one": "Numbers in English words, cheque style and ordinals",
+  "title": "Number to Words - write numbers in English words, cheque amounts and ordinals",
+  "desc": "Converts numbers to English words (one thousand two hundred thirty-four), the British style with and, the amount line for a cheque or check (and 56/100), and ordinals (twenty-first, 21st). Runs in your browser; nothing is uploaded.",
+  "intro": "Type a number to see it in words, written for a cheque, and as an ordinal. Commas, spaces, currency symbols and decimals are fine.",
+  "ui": {
+   "page": "en",
+   "inp": "Number",
+   "ph": "1234.56",
+   "examples": "Examples",
+   "brit": "British 'and'",
+   "case": "Capitalisation",
+   "c_lower": "lower",
+   "c_sentence": "Sentence",
+   "c_upper": "UPPER",
+   "words": "Words",
+   "cheque": "Cheque / check amount",
+   "cur": "Currency word",
+   "ord": "Ordinal",
+   "ords": "Ordinal (short)"
+  },
+  "js": {
+   "examples": [
+    "1234.56",
+    "1000001",
+    "21",
+    "999999999999999999999"
+   ],
+   "err_invalid": "Please enter a number. Commas, spaces, a minus sign and $, ¥, ₩ are fine.",
+   "err_big": "Too large. The largest number is 999,999,999,999,999,999,999 (just under one sextillion).",
+   "note_neg": "Cheque and ordinal forms are shown for numbers that are not negative.",
+   "note_dec": "Ordinals are shown for whole numbers only."
+  },
+  "faq": [
+   [
+    "Which style should I use?",
+    "The plain words line follows the usual US style (one hundred one). Tick British 'and' for the style common in the UK and Australia (one hundred and one, one million and one). The cheque line is written the way amounts are spelled out on cheques: whole units in words, then cents as a fraction such as 56/100."
+   ],
+   [
+    "How are cents and decimals handled?",
+    "In the words line, digits after the point are read one by one (3.14 is three point one four). In the cheque line, the amount is rounded to two places, rounding half up on the digits you typed, so 1.005 becomes One and 01/100. No floating-point arithmetic is used."
+   ],
+   [
+    "How large a number can I enter?",
+    "Whole numbers up to 999,999,999,999,999,999,999 (just under one sextillion), with any number of decimal places and an optional minus sign. Commas, spaces and $, ¥ or ₩ are ignored."
+   ],
+   [
+    "Can I copy the result straight onto a cheque or contract?",
+    "Treat the result as a reference. For cheques, contracts and receipts, check that the words match the figures yourself before you use them. The number you type stays in your browser and is not uploaded."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "数字 漢数字 変換 (金額の書き方)",
+  "one": "数字を漢数字、領収書・祝儀袋の大字(壱弐参)に。漢数字から数字へも",
+  "title": "数字 漢数字 変換 - 金額の大字(金壱萬圓)の書き方、万単位表記",
+  "desc": "数字を漢数字、領収書・契約書向けの大字(金壱百弐拾参万円也)、祝儀袋・香典袋向けの大字(金参萬圓)、万単位表記に変換します。三万五千のような漢数字を数字に戻すこともできます。入力した内容は送信されません。",
+  "intro": "数字を入れると、漢数字、大字での金額の書き方、万単位表記がすぐに表示されます。下の欄では漢数字を数字に変換できます。",
+  "ui": {
+   "page": "ja",
+   "inp": "数字",
+   "ph": "1234567",
+   "examples": "例",
+   "kan": "漢数字(通常)",
+   "da": "大字 領収書・契約書向け",
+   "db": "大字 祝儀袋・香典袋向け",
+   "kin": "頭に「金」を付ける",
+   "suf": "末尾",
+   "comma": "カンマ区切り",
+   "man": "万単位表記",
+   "rev": "漢数字 → 数字",
+   "rinp": "漢数字",
+   "rph": "三万五千",
+   "rc": "数字",
+   "rw": "漢数字"
+  },
+  "js": {
+   "examples": [
+    "30000",
+    "1234567",
+    "11000000",
+    "99999999999999999999"
+   ],
+   "rexamples": [
+    "三万五千",
+    "一億二千万",
+    "金参萬圓",
+    "壱拾壱万"
+   ],
+   "err_invalid": "数字を入力してください。カンマ、空白、円、¥は使えます。",
+   "err_int": "0以上の整数のみ変換できます。",
+   "err_big": "大きすぎます。9999京9999兆9999億9999万9999まで変換できます。",
+   "err_frac": "計算結果が整数になりません。単位を確認してください。"
+  },
+  "faq": [
+   [
+    "大字はどの書き方を使えばよいですか",
+    "領収書や契約書では、書き換えを防ぐために壱、弐、参、拾を使い、1も「壱」と書きます(金壱拾壱万円也)。祝儀袋や香典袋では、さらに伍、阡、萬、圓を使う書き方が一般的です(金参萬圓、金伍阡圓)。地域や習慣による違いもあるので、迷ったときは周りの方に確認してください。"
+   ],
+   [
+    "通常の漢数字で「一」を付けないのはなぜですか",
+    "縦書きの文章では十、百、千の前の一を省くのが一般的です(百二十三)。ただし千万、千億のように千の後ろに単位が続くときは、一千万、一千億と書く慣習に合わせています。万、億の前の一は省きません(一万、一億)。"
+   ],
+   [
+    "どこまで変換できますか",
+    "0から9999京9999兆9999億9999万9999(20桁)までです。カンマ、空白、円、¥、全角数字は自動で無視します。下の欄では3万5千や2.5億のように数字と漢数字を混ぜて書いても変換できます。"
+   ],
+   [
+    "結果をそのまま領収書に書いてもよいですか",
+    "このツールの結果は参考用です。領収書、契約書、小切手など金額が大切な書類では、数字と表記が合っているかご自身で確認してください。入力した数字はブラウザの中だけで処理され、どこにも送信されません。"
+   ]
+  ]
+ }
+}
