@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """정적 사이트 생성기.  사용법:  python3 build.py https://내도메인.com
 src/assets 의 파일과 아래 문구를 합쳐 dist/ 폴더를 만든다."""
-import json, os, shutil, sys
+import hashlib, json, os, re, shutil, sys
 from datetime import date
 from html import escape as e
 
@@ -32,7 +32,7 @@ def body(tool, u):
 <div><label for="cc-basis">{u["basis"]}</label><select id="cc-basis"></select></div></div>
 <div class="chips" id="cc-presets" style="margin-top:10px" role="group" aria-label="{u["presets"]}"></div>
 <div id="cc-gwrap" hidden><div class="gbar" id="cc-gbar" aria-hidden="true"><i></i></div><p class="gtext" id="cc-gtext" aria-live="polite"></p></div></div>
-<div id="cc-wwrap" hidden><p class="sub">{u["words"]}</p><ol class="words" id="cc-words"></ol></div></div>'''
+<div id="cc-wwrap" hidden><p class="sub">{u["words"]}</p><ol class="words" id="cc-words"></ol><p class="hint" id="cc-wnone" hidden>{u["words_none"]}</p></div></div>'''
     if tool == "ladder":
         return f'''<div class="panel"><div class="row" style="margin-top:0;align-items:center"><span class="sub" style="margin:0" id="ld-n-l">{u["count"]}</span>
 <div class="stepper" role="group" aria-labelledby="ld-n-l"><button type="button" id="ld-minus" aria-label="{u["minus"]}">−</button><output id="ld-n" aria-live="polite">4</output><button type="button" id="ld-plus" aria-label="{u["plus"]}">+</button></div></div>
@@ -45,7 +45,7 @@ def body(tool, u):
 <div class="row"><button type="button" class="btn" id="ld-go">{u["go"]}</button></div><p class="msg" id="ld-msg" role="alert"></p>
 <div id="ld-stage" hidden><p class="meta" style="margin:0">{u["pick"]}</p><div class="row" id="ld-picks" style="margin-top:8px"></div>
 <canvas id="ld-canvas" role="img" aria-label="{u["canvas"]}"></canvas>
-<div class="row"><button type="button" class="btn" id="ld-all">{u["all"]}</button><button type="button" class="btn ghost" id="ld-again">{u["again"]}</button></div>
+<div class="row"><button type="button" class="btn" id="ld-all">{u["all"]}</button><button type="button" class="btn ghost" id="ld-again">{u["again"]}</button><button type="button" class="btn ghost" id="ld-showall" hidden>{u["showall"]}</button></div>
 <ul class="results" id="ld-list" style="margin-top:14px" aria-live="polite"></ul><textarea id="ld-text" hidden></textarea>
 <div class="row"><button type="button" class="btn ghost" id="ld-copy" data-copy="ld-text" hidden>{{COPY}}</button><button type="button" class="btn ghost" id="ld-save" hidden>{u["save"]}</button></div></div></div>'''
     if tool == "team-split":
@@ -121,7 +121,23 @@ def page(lang, path, title, desc, main, scripts="", t=None, alt=True):
 '''
 
 
+_HASH = {}
+
+
+def bust(text):
+    """/assets/파일 주소 뒤에 ?v=내용 해시를 붙여 배포 후 옛 캐시를 피한다"""
+    def rep(m):
+        n = m.group(1)
+        if n not in _HASH:
+            with open(os.path.join(ROOT, "src", "assets", n), "rb") as f:
+                _HASH[n] = hashlib.sha1(f.read()).hexdigest()[:8]
+        return f'/assets/{n}?v={_HASH[n]}"'
+    return re.sub(r'/assets/([\w.-]+)"', rep, text)
+
+
 def write(rel, text):
+    if rel.endswith(".html"):
+        text = bust(text)
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:

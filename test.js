@@ -25,6 +25,7 @@ a.equal(C.fn.bytes2('가a'),3);a.equal(C.fn.words(' a  b '),2);
 a.equal(C.tidy('a   b\t\tc  \n\n\n\nd   '),'a b c\n\nd');a.equal(C.tidy('  indent  x'),'  indent x');a.equal(C.tidy('ok'),'ok');
 const tw=C.topWords('The cat and the dog. The cat! 12 3 a',8);a.deepEqual(tw[0],['the',3]);a.deepEqual(tw[1],['cat',2]);
 a.ok(!tw.some(w=>w[0]==='12'||w[0]==='a'),'skip numbers and 1-char');
+a.equal(tw.length,2,'only words used 2+ times');a.deepEqual(C.topWords('one two three',8),[]);
 a.ok(C.topWords('今日は東京で会議があります。東京は雨です。').some(w=>w[0]==='東京'&&w[1]===2),'japanese segmentation');
 a.deepEqual(C.topWords('',8),[]);
 let g=C.goal(320,500);a.equal(g.left,180);a.ok(!g.over);a.equal(g.pct,64);g=C.goal(523,500);a.ok(g.over);a.equal(g.left,-23);a.equal(g.pct,100);
