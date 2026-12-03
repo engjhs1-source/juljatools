@@ -1,0 +1,53 @@
+{
+ "ko": {
+  "home_title": "Julja Tools - 설치 없이 바로 쓰는 무료 도구",
+  "home_h1": "설치 없이 바로 쓰는 도구",
+  "home_desc": "글자수 세기, 사다리타기, 팀 나누기, 이미지 크기 변환, 한영타 변환. 가입 없이 브라우저에서 바로 씁니다.",
+  "home_intro": "가입도 설치도 없습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.",
+  "more": "다른 도구",
+  "faq": "자주 묻는 질문",
+  "privacy": "개인정보 처리방침",
+  "copy": "복사",
+  "copied": "복사됨",
+  "privacy_body": [
+   "이 사이트의 도구는 모두 브라우저 안에서 동작합니다. 입력한 글, 이름, 이미지는 서버로 전송하거나 저장하지 않습니다.",
+   "글자수 세기는 작성 중인 글을 다시 열었을 때 이어서 쓸 수 있도록 사용 중인 브라우저에만 보관합니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.",
+   "방문 통계와 광고를 위해 Google 등 제3자 서비스가 쿠키를 사용할 수 있습니다. 쿠키는 브라우저 설정에서 차단하거나 삭제할 수 있습니다.",
+   "도구의 결과는 참고용입니다. 결과를 이용해 생긴 손해에 대해서는 책임지지 않습니다."
+  ]
+ },
+ "en": {
+  "home_title": "Julja Tools - Free tools that run in your browser",
+  "home_h1": "Small tools, no sign-up",
+  "home_desc": "Character counter, ladder game picker, team generator, image resizer and case converter. Free, no sign-up, runs in your browser.",
+  "home_intro": "Nothing to install and no account. What you type stays in your browser.",
+  "more": "Other tools",
+  "faq": "Questions",
+  "privacy": "Privacy",
+  "copy": "Copy",
+  "copied": "Copied",
+  "privacy_body": [
+   "Every tool on this site runs inside your browser. The text, names and images you enter are not sent to or stored on a server.",
+   "The character counter keeps your draft in this browser only, so it is still there when you come back. Clearing the site data in your browser removes it.",
+   "Third-party services such as Google may use cookies for visit statistics and advertising. You can block or delete cookies in your browser settings.",
+   "Results are provided for reference only, without any warranty."
+  ]
+ },
+ "ja": {
+  "home_title": "Julja Tools - インストール不要の無料ツール",
+  "home_h1": "すぐ使える小さなツール",
+  "home_desc": "文字数カウント、あみだくじ、チーム分け、画像リサイズ、全角半角変換。登録不要、ブラウザだけで使えます。",
+  "home_intro": "登録もインストールも不要です。入力した内容はブラウザの中だけで処理されます。",
+  "more": "ほかのツール",
+  "faq": "よくある質問",
+  "privacy": "プライバシーポリシー",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "privacy_body": [
+   "このサイトのツールはすべてブラウザの中で動作します。入力した文章、名前、画像をサーバーに送信・保存することはありません。",
+   "文字数カウントは、書きかけの文章を次回も続けられるよう、お使いのブラウザにのみ保存します。ブラウザのサイトデータを消去すると削除されます。",
+   "アクセス解析と広告のため、Googleなどの第三者サービスがCookieを使用する場合があります。Cookieはブラウザの設定で拒否・削除できます。",
+   "ツールの結果は参考用です。結果の利用によって生じた損害について責任を負いません。"
+  ]
+ }
+}
