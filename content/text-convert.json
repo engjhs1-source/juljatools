@@ -1,0 +1,152 @@
+{
+ "ko": {
+  "name": "한영타 변환",
+  "one": "영어로 잘못 친 글을 한글로, 한글을 영타로",
+  "title": "한영타 변환 - 영타를 한글로, 한글을 영타로",
+  "desc": "한영 키를 안 누르고 친 글(dkssud)을 한글(안녕)로 바꿉니다. 반대로 한글을 영타로도 바꿉니다. 입력한 글은 전송되지 않습니다.",
+  "intro": "한영 키를 안 누르고 쳐 버린 글을 다시 치지 말고 바꾸세요. dkssud → 안녕",
+  "ui": {
+   "inp": "바꿀 글",
+   "ph": "dkssudgktpdy",
+   "out": "결과"
+  },
+  "js": {
+   "modes": [
+    [
+     "en2ko",
+     "영타 → 한글"
+    ],
+    [
+     "ko2en",
+     "한글 → 영타"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "어떤 자판 기준인가요?",
+    "표준 두벌식 자판 기준입니다. 세벌식 자판은 지원하지 않습니다."
+   ],
+   [
+    "영어 단어가 섞여 있으면요?",
+    "'영타 → 한글'은 모든 영문자를 한글 자판 위치로 바꾸기 때문에 원래 영어였던 단어도 한글로 바뀝니다. 바꿀 부분만 넣어 주세요."
+   ],
+   [
+    "비밀번호를 영타로 만들 때 써도 되나요?",
+    "'한글 → 영타'로 한글 문장을 영문 자판 글자로 바꿀 수 있습니다. 입력한 글은 전송되지 않지만, 화면에 그대로 보이니 주변을 확인하세요."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Case converter",
+  "one": "UPPERCASE, lowercase, Title Case, snake_case and more",
+  "title": "Case Converter - uppercase, lowercase, title case, snake_case",
+  "desc": "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case or kebab-case. Runs in your browser; nothing is uploaded.",
+  "intro": "Left caps lock on? Paste the text and pick a style instead of retyping it.",
+  "ui": {
+   "inp": "Text to convert",
+   "ph": "Paste your text here",
+   "out": "Result"
+  },
+  "js": {
+   "modes": [
+    [
+     "sentence",
+     "Sentence case"
+    ],
+    [
+     "lower",
+     "lowercase"
+    ],
+    [
+     "upper",
+     "UPPERCASE"
+    ],
+    [
+     "title",
+     "Title Case"
+    ],
+    [
+     "camel",
+     "camelCase"
+    ],
+    [
+     "snake",
+     "snake_case"
+    ],
+    [
+     "kebab",
+     "kebab-case"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "What is sentence case?",
+    "Only the first letter of each sentence is capitalised. Names and other proper nouns are lowered too, so check those afterwards."
+   ],
+   [
+    "Does title case follow a style guide?",
+    "No. It capitalises the first letter of every word, including short words such as 'of' and 'the'. Style guides such as AP or Chicago have extra rules."
+   ],
+   [
+    "What are camelCase, snake_case and kebab-case for?",
+    "They are ways to join words without spaces, used for names in code, file names and web addresses. Each line is converted separately."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "全角半角変換",
+  "one": "全角⇔半角、ひらがな⇔カタカナ",
+  "title": "全角半角変換 - 英数字・カタカナ・ひらがな変換",
+  "desc": "全角の英数字を半角に、半角カタカナを全角に、ひらがなをカタカナに変換します。入力した文章は送信されません。",
+  "intro": "フォームで「半角で入力してください」と言われたときに。貼り付けて変換の種類を選ぶだけです。",
+  "ui": {
+   "inp": "変換する文章",
+   "ph": "ここに文章を貼り付けてください",
+   "out": "結果"
+  },
+  "js": {
+   "modes": [
+    [
+     "z2h",
+     "全角英数 → 半角"
+    ],
+    [
+     "h2z",
+     "半角英数 → 全角"
+    ],
+    [
+     "hk2zk",
+     "半角カナ → 全角カナ"
+    ],
+    [
+     "zk2hk",
+     "全角カナ → 半角カナ"
+    ],
+    [
+     "hira2kata",
+     "ひらがな → カタカナ"
+    ],
+    [
+     "kata2hira",
+     "カタカナ → ひらがな"
+    ]
+   ]
+  },
+  "faq": [
+   [
+    "全角英数 → 半角では何が変わりますか?",
+    "全角の英字、数字、記号、スペースが半角になります。ひらがな、カタカナ、漢字はそのままです。"
+   ],
+   [
+    "半角カナの濁点はどうなりますか?",
+    "「ｶﾞ」のように2文字に分かれた濁点・半濁点は、全角では「ガ」の1文字にまとめます。逆の変換では2文字に分けます。"
+   ],
+   [
+    "入力した文章は保存されますか?",
+    "保存しません。変換はブラウザの中だけで行われます。"
+   ]
+  ]
+ }
+}
