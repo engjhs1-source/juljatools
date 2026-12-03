@@ -12,7 +12,7 @@
    "names": "참가자 (줄바꿈 또는 쉼표로 구분)",
    "names_ph": "민수\n지영\n현우\n서연",
    "results": "결과 (참가자 수만큼)",
-   "results_ph": "당첨\n꽝\n꽝\n꽝",
+   "results_ph": "비워 두면 1명 당첨으로 채워집니다",
    "presets": "결과 빠르게 채우기",
    "hint": "첫 줄 결과가 나오면 축하 효과가 나옵니다.",
    "shuffle": "결과 위치 섞기",
@@ -22,17 +22,18 @@
    "normal": "보통",
    "fast": "빠르게",
    "go": "사다리 만들기",
-   "pick": "이름을 누르면 한 명씩 내려갑니다",
+   "pick": "이름을 누르면 한 명씩 내려갑니다. 이미 내려간 이름을 누르면 그 길만 보여 줍니다",
    "canvas": "사다리 그림",
    "all": "모두 한 번에",
    "again": "다시 만들기",
-   "save": "이미지로 저장"
+   "save": "이미지로 저장",
+   "showall": "모두 보기"
   },
   "js": {
    "need2": "참가자를 2명 이상 입력하세요.",
    "max12": "참가자는 12명까지 넣을 수 있습니다.",
    "blank": "꽝",
-   "player": "참가자 {n}",
+   "player": "{n}번",
    "curtain": "출발하면 열립니다",
    "presets": {
     "win": [
@@ -62,7 +63,7 @@
    ],
    [
     "결과 칸을 비워 두면 어떻게 되나요?",
-    "참가자 수보다 결과가 적으면 남는 자리는 '꽝'으로 채웁니다. 첫 줄에 적은 결과가 나오면 색종이 효과가 나옵니다."
+    "결과를 하나도 적지 않으면 1명 당첨, 나머지 꽝으로 채워 결과 칸에 보여 줍니다. 결과가 참가자 수보다 적으면 남는 자리는 '꽝'으로 채웁니다. 첫 줄에 적은 결과가 나오면 색종이 효과가 나옵니다."
    ],
    [
     "몇 명까지 할 수 있나요?",
@@ -83,7 +84,7 @@
    "names": "Names (one per line, or separated by commas)",
    "names_ph": "Alex\nSam\nJordan\nTaylor",
    "results": "Outcomes (one for each name)",
-   "results_ph": "Pays for lunch\nSafe\nSafe\nSafe",
+   "results_ph": "Leave empty for one winner and the rest safe",
    "presets": "Quick outcomes",
    "hint": "The outcome on the first line gets confetti.",
    "shuffle": "Shuffle outcomes",
@@ -93,17 +94,18 @@
    "normal": "Normal",
    "fast": "Fast",
    "go": "Make the ladder",
-   "pick": "Tap a name to send it down the ladder",
+   "pick": "Tap a name to send it down. Tap a finished name to highlight its path",
    "canvas": "Ladder drawing",
    "all": "Run everyone",
    "again": "New ladder",
-   "save": "Save as image"
+   "save": "Save as image",
+   "showall": "Show all paths"
   },
   "js": {
    "need2": "Enter at least 2 names.",
    "max12": "You can enter up to 12 names.",
    "blank": "-",
-   "player": "Player {n}",
+   "player": "P{n}",
    "curtain": "Opens when the first marker starts",
    "presets": {
     "win": [
@@ -133,7 +135,7 @@
    ],
    [
     "What if I enter fewer outcomes than names?",
-    "Empty spots are filled with a dash. The outcome on the first line is treated as the prize and gets confetti."
+    "If the outcomes box is empty, it is filled with one winner and the rest safe, and shown in the box. If some outcomes are given, empty spots are filled with a dash. The outcome on the first line is treated as the prize and gets confetti."
    ],
    [
     "How many players can I add?",
@@ -154,7 +156,7 @@
    "names": "参加者(改行またはカンマで区切る)",
    "names_ph": "さくら\nはると\nゆい\nそうた",
    "results": "結果(参加者と同じ数)",
-   "results_ph": "当たり\nはずれ\nはずれ\nはずれ",
+   "results_ph": "空欄なら1人当たりで埋まります",
    "presets": "結果をすばやく入力",
    "hint": "1行目の結果が出ると、紙吹雪でお祝いします。",
    "shuffle": "結果の位置をシャッフル",
@@ -164,17 +166,18 @@
    "normal": "ふつう",
    "fast": "速い",
    "go": "あみだくじを作る",
-   "pick": "名前を押すと一人ずつ進みます",
+   "pick": "名前を押すと一人ずつ進みます。進み終わった名前を押すと、その線だけを強調します",
    "canvas": "あみだくじの図",
    "all": "全員まとめてスタート",
    "again": "作り直す",
-   "save": "画像で保存"
+   "save": "画像で保存",
+   "showall": "すべて表示"
   },
   "js": {
    "need2": "参加者を2人以上入力してください。",
    "max12": "参加者は12人まで入力できます。",
    "blank": "はずれ",
-   "player": "参加者{n}",
+   "player": "{n}番",
    "curtain": "スタートすると開きます",
    "presets": {
     "win": [
@@ -204,7 +207,7 @@
    ],
    [
     "結果の数が足りないときは?",
-    "参加者より結果が少ない場合、残りは「はずれ」になります。1行目の結果が出ると紙吹雪が舞います。"
+    "結果を空欄にすると、1人当たり・残りはずれで埋めて結果の欄に表示します。結果が参加者より少ない場合、残りは「はずれ」になります。1行目の結果が出ると紙吹雪が舞います。"
    ],
    [
     "何人まで使えますか?",

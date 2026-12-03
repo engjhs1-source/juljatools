@@ -15,7 +15,8 @@
    "goal_ph": "예: 500",
    "basis": "기준",
    "presets": "자주 쓰는 목표",
-   "words": "자주 쓴 단어"
+   "words": "자주 쓴 단어",
+   "words_none": "두 번 이상 쓴 단어가 아직 없습니다."
   },
   "js": {
    "stats": [
@@ -128,7 +129,8 @@
    "goal_ph": "e.g. 280",
    "basis": "Count by",
    "presets": "Common goals",
-   "words": "Most used words"
+   "words": "Most used words",
+   "words_none": "No word has been used twice yet."
   },
   "js": {
    "stats": [
@@ -236,7 +238,8 @@
    "goal_ph": "例: 400",
    "basis": "数え方",
    "presets": "よく使う目標",
-   "words": "よく使われている言葉"
+   "words": "よく使われている言葉",
+   "words_none": "2回以上使われた言葉はまだありません。"
   },
   "js": {
    "stats": [
