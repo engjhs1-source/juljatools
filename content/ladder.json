@@ -1,0 +1,110 @@
+{
+ "ko": {
+  "name": "사다리타기",
+  "one": "이름과 결과를 넣고 사다리로 뽑기",
+  "title": "사다리타기 - 온라인 사다리 게임",
+  "desc": "이름과 결과를 넣으면 사다리를 만들어 줍니다. 점심 내기, 벌칙, 당번, 순서 정하기에 쓰세요. 설치와 가입이 필요 없습니다.",
+  "intro": "점심 내기, 당번, 순서 정하기에 쓰세요. 이름을 누르면 사다리를 타고 내려갑니다.",
+  "ui": {
+   "names": "참가자 (줄바꿈 또는 쉼표로 구분)",
+   "names_ph": "민수\n지영\n현우\n서연",
+   "results": "결과 (참가자 수만큼)",
+   "results_ph": "당첨\n꽝\n꽝\n꽝",
+   "go": "사다리 만들기",
+   "all": "전체 결과 보기",
+   "pick": "이름을 누르면 한 명씩 확인합니다",
+   "canvas": "사다리 그림"
+  },
+  "js": {
+   "need2": "참가자를 2명 이상 입력하세요.",
+   "max12": "참가자는 12명까지 넣을 수 있습니다.",
+   "blank": "꽝"
+  },
+  "faq": [
+   [
+    "결과는 공정한가요?",
+    "사다리를 만들 때마다 가로줄을 무작위로 새로 놓습니다. 같은 이름과 결과를 넣어도 매번 다르게 나옵니다."
+   ],
+   [
+    "결과 칸을 비워 두면 어떻게 되나요?",
+    "참가자 수보다 결과가 적으면 남는 자리는 '꽝'으로 채웁니다."
+   ],
+   [
+    "몇 명까지 할 수 있나요?",
+    "2명부터 12명까지 할 수 있습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Ladder game picker",
+  "one": "Draw lots with a ladder (ghost leg)",
+  "title": "Ladder Game - random picker (Ghost Leg / Amidakuji)",
+  "desc": "Enter names and outcomes and draw lots with a ladder, also known as ghost leg or amidakuji. Good for picking who pays, who goes first, or who gets which chore.",
+  "intro": "A fair way to decide who pays, who goes first or who gets which chore. Tap a name to follow it down the ladder.",
+  "ui": {
+   "names": "Names (one per line, or separated by commas)",
+   "names_ph": "Alex\nSam\nJordan\nTaylor",
+   "results": "Outcomes (one for each name)",
+   "results_ph": "Pays for lunch\nSafe\nSafe\nSafe",
+   "go": "Make the ladder",
+   "all": "Show all results",
+   "pick": "Tap a name to reveal one at a time",
+   "canvas": "Ladder drawing"
+  },
+  "js": {
+   "need2": "Enter at least 2 names.",
+   "max12": "You can enter up to 12 names.",
+   "blank": "-"
+  },
+  "faq": [
+   [
+    "What is a ladder game?",
+    "Each name starts at the top of a vertical line and moves down. Whenever it meets a horizontal rung it must cross to the next line. Every name ends at a different outcome, and nobody can tell which one until the path is traced."
+   ],
+   [
+    "Is it fair?",
+    "The rungs are placed at random every time you make a ladder, so the same names and outcomes give a different result each time."
+   ],
+   [
+    "What if I enter fewer outcomes than names?",
+    "Empty spots are filled with a dash."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "あみだくじ",
+  "one": "名前と結果を入れてあみだくじを作る",
+  "title": "あみだくじ - オンラインで作れる無料ツール",
+  "desc": "名前と結果を入力するだけで、あみだくじを作れます。当番決め、順番決め、罰ゲームに。登録もインストールも不要です。",
+  "intro": "当番決めや順番決めに使えます。名前を押すと、線をたどって結果が出ます。",
+  "ui": {
+   "names": "参加者(改行またはカンマで区切る)",
+   "names_ph": "さくら\nはると\nゆい\nそうた",
+   "results": "結果(参加者と同じ数)",
+   "results_ph": "当たり\nはずれ\nはずれ\nはずれ",
+   "go": "あみだくじを作る",
+   "all": "すべての結果を見る",
+   "pick": "名前を押すと一人ずつ確認できます",
+   "canvas": "あみだくじの図"
+  },
+  "js": {
+   "need2": "参加者を2人以上入力してください。",
+   "max12": "参加者は12人まで入力できます。",
+   "blank": "はずれ"
+  },
+  "faq": [
+   [
+    "結果は公平ですか?",
+    "作るたびに横線をランダムに引き直します。同じ名前と結果を入れても、毎回違う結果になります。"
+   ],
+   [
+    "結果の数が足りないときは?",
+    "参加者より結果が少ない場合、残りは「はずれ」になります。"
+   ],
+   [
+    "何人まで使えますか?",
+    "2人から12人まで使えます。"
+   ]
+  ]
+ }
+}
