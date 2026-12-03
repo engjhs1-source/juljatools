@@ -1,0 +1,266 @@
+{
+ "ko": {
+  "name": "증명사진·여권사진 만들기",
+  "one": "여권·반명함·증명사진 규격으로 자르고 인화용 한 장에 모으기",
+  "title": "증명사진·여권사진 만들기 - 규격 자르기, 4×6 인화지 배치",
+  "desc": "사진 한 장을 여권(35×45), 반명함(30×40), 증명사진(25×30) 등 규격에 맞춰 자르고 300 dpi JPG로 저장합니다. 4×6 인화지나 A4에 여러 장을 모아 인화용 파일도 만듭니다. 사진은 서버에 올라가지 않습니다.",
+  "intro": "사진을 넣고 규격을 고른 뒤 틀 안에서 위치와 크기를 맞추세요. 이 도구는 사진을 규격 크기로 자르기만 합니다. 배경 바꾸기나 얼굴 인식은 하지 않으며, 제출 규정은 기관마다 다르고 바뀔 수 있으니 반드시 발급 기관의 최신 기준을 확인하세요.",
+  "ui": {
+   "drop": "여기를 눌러 사진을 고르거나, 사진을 끌어다 놓으세요.",
+   "size": "규격",
+   "cw": "가로 (mm)",
+   "ch": "세로 (mm)",
+   "canvas": "사진 자르기 틀. 화살표 키로 이동, +와 - 키로 확대·축소",
+   "drag": "사진을 끌어서 옮기고, 마우스 휠이나 두 손가락으로 확대·축소합니다. 틀 안에 빈 곳이 생기지 않게 자동으로 맞춥니다.",
+   "zoom": "확대",
+   "rotate": "기울기 바로잡기",
+   "bright": "밝기",
+   "contrast": "대비",
+   "fit": "처음 상태로",
+   "guide": "얼굴 위치 안내선 보기",
+   "guide_note": "안내선은 머리 위치를 대략 보여 주는 참고용입니다. 정확한 머리 크기와 위치 기준은 기관마다 다릅니다.",
+   "out_single": "사진 한 장 저장",
+   "max": "파일 용량 제한",
+   "make_single": "사진 만들기",
+   "out_sheet": "인화용 모음 사진",
+   "paper": "용지",
+   "p46": "4×6 인치 (10×15 cm)",
+   "make_sheet": "인화용 파일 만들기",
+   "result": "만든 사진 미리보기",
+   "dl": "내려받기"
+  },
+  "js": {
+   "presets": [
+    [
+     "여권",
+     35,
+     45
+    ],
+    [
+     "반명함",
+     30,
+     40
+    ],
+    [
+     "증명사진",
+     25,
+     30
+    ],
+    [
+     "명함판",
+     50,
+     70
+    ],
+    [
+     "운전면허",
+     35,
+     45
+    ]
+   ],
+   "custom": "직접 입력",
+   "size": "{w}×{h} mm · 300 dpi에서 {pw} × {ph} px",
+   "badCustom": "가로와 세로는 10~200 mm 사이로 입력하세요.",
+   "notImage": "열 수 없는 파일입니다. JPG, PNG, WebP 사진을 골라 주세요. (아이폰 HEIC 사진은 JPG로 바꾼 뒤 넣어 주세요.)",
+   "tooBig": "사진이 너무 커서 열 수 없습니다. 크기를 줄인 사진으로 다시 해 보세요.",
+   "badMax": "파일 용량 제한을 1 이상의 숫자로 입력하세요.",
+   "notReached": "화질을 40까지 낮춰도 {t} KB 이하로 줄지 않았습니다. 지금 파일은 {s}입니다.",
+   "reached": "용량에 맞추려고 화질을 {q}으로 저장했습니다.",
+   "copies": "이 용지에 {n}장이 들어갑니다 ({c}열 × {r}줄).",
+   "noFit": "이 크기는 고른 용지에 들어가지 않습니다.",
+   "sheetNote": "{n}장을 2 mm 간격으로 배치했습니다. 인화할 때 '원본 크기' 또는 '맞춤 없음'을 고르세요."
+  },
+  "faq": [
+   [
+    "어떤 규격을 골라야 하나요?",
+    "제출할 기관의 안내를 먼저 확인하세요. 여기 있는 크기는 흔히 쓰는 값이지만 머리 크기, 배경색, 촬영 시기 같은 세부 기준은 기관마다 다르고 바뀔 수 있습니다. 목록에 없으면 직접 입력으로 mm 크기를 넣으면 됩니다."
+   ],
+   [
+    "배경을 흰색으로 바꾸거나 얼굴을 자동으로 맞춰 주나요?",
+    "아니요. 이 도구는 얼굴을 인식하지 않고 배경도 바꾸지 않습니다. 고른 크기의 틀로 자르기만 합니다. 처음부터 밝고 단색인 벽 앞에서 찍은 사진을 쓰세요."
+   ],
+   [
+    "인화는 어떻게 하나요?",
+    "인화용 파일 만들기를 누르면 4×6 인치(10×15 cm) 또는 A4 크기에 같은 사진이 여러 장 배치된 300 dpi JPG가 만들어집니다. 사진관이나 인화 앱에 맡길 때 크기를 늘리거나 자르지 않는 설정을 고르고, 회색 선을 따라 자르면 됩니다."
+   ],
+   [
+    "사진이 어딘가에 올라가나요?",
+    "아니요. 자르기와 저장은 모두 이 브라우저 안에서 이루어지고 사진은 기기 밖으로 나가지 않습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "ID & passport photo maker",
+  "one": "Crop a portrait to passport or visa size and make a print sheet",
+  "title": "ID & Passport Photo Maker - crop to size, 4x6 print sheet",
+  "desc": "Crop one photo to common passport and visa sizes such as 2x2 in or 35x45 mm and save it as a 300 dpi JPG. Make a 4x6 in or A4 print sheet with several copies. Your photo is not uploaded.",
+  "intro": "Add a photo, pick a size and place the face inside the frame. This tool only crops to size; it does not detect faces or replace the background. Photo rules differ between offices and change over time, so always check the current requirements of the office that issues your document.",
+  "ui": {
+   "drop": "Click to choose a photo, or drop it here.",
+   "size": "Size",
+   "cw": "Width (mm)",
+   "ch": "Height (mm)",
+   "canvas": "Photo crop frame. Arrow keys move the photo, + and - zoom",
+   "drag": "Drag to move the photo. Zoom with the mouse wheel or two fingers. The photo always fills the frame.",
+   "zoom": "Zoom",
+   "rotate": "Straighten",
+   "bright": "Brightness",
+   "contrast": "Contrast",
+   "fit": "Reset",
+   "guide": "Show face guide",
+   "guide_note": "The guide only shows a rough head position. Exact head size and position rules differ by country and office.",
+   "out_single": "Save a single photo",
+   "max": "Limit file size",
+   "make_single": "Make photo",
+   "out_sheet": "Print sheet",
+   "paper": "Paper",
+   "p46": "4×6 in",
+   "make_sheet": "Make print sheet",
+   "result": "Preview of the result",
+   "dl": "Download"
+  },
+  "js": {
+   "presets": [
+    [
+     "US passport",
+     51,
+     51,
+     0.6
+    ],
+    [
+     "UK / EU passport",
+     35,
+     45
+    ],
+    [
+     "Canada passport",
+     50,
+     70
+    ],
+    [
+     "India passport",
+     51,
+     51,
+     0.6
+    ],
+    [
+     "Schengen visa",
+     35,
+     45
+    ]
+   ],
+   "custom": "Custom",
+   "size": "{w}×{h} mm · {pw} × {ph} px at 300 dpi",
+   "badCustom": "Enter a width and height between 10 and 200 mm.",
+   "notImage": "This file can't be opened. Choose a JPG, PNG or WebP photo. (Convert iPhone HEIC photos to JPG first.)",
+   "tooBig": "This photo is too large to open. Try a smaller copy.",
+   "badMax": "Enter a file size limit of 1 or more.",
+   "notReached": "Even at quality 40 the file is larger than {t} KB. The current file is {s}.",
+   "reached": "Saved at quality {q} to stay under the size limit.",
+   "copies": "{n} copies fit on this paper ({c} × {r}).",
+   "noFit": "This size does not fit on the chosen paper.",
+   "sheetNote": "{n} copies with 2 mm gaps. When printing, choose actual size or no scaling."
+  },
+  "faq": [
+   [
+    "Which size should I choose?",
+    "Check the rules of the office that will receive the photo first. The sizes here are common ones, but head size, background colour, how recent the photo must be and other details differ between offices and change over time. If your size is not listed, use Custom and enter it in millimetres."
+   ],
+   [
+    "Does it make the background white or find my face?",
+    "No. The tool does not detect faces and does not change the background. It only crops your photo to the chosen frame. Start with a photo taken in front of a plain, light wall."
+   ],
+   [
+    "How do I print the photos?",
+    "Make print sheet creates a 300 dpi JPG at 4×6 in or A4 with as many copies as fit. Print it at actual size, without scaling or cropping, then cut along the light grey lines."
+   ],
+   [
+    "Is my photo uploaded anywhere?",
+    "No. Cropping and saving happen inside this browser, and the photo never leaves your device."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "証明写真・パスポート写真作成",
+  "one": "履歴書やパスポートのサイズに切り抜き、プリント用に面付け",
+  "title": "証明写真・パスポート写真作成 - サイズ切り抜き、プリント用面付け",
+  "desc": "写真を履歴書(30×40)、パスポート(35×45)、運転免許証(24×30)などのサイズに切り抜き、300 dpiのJPGで保存します。4×6インチやA4に複数枚並べたプリント用ファイルも作れます。写真はアップロードされません。",
+  "intro": "写真を選んでサイズを決め、枠の中で位置と大きさを合わせてください。このツールはサイズに切り抜くだけで、顔の検出や背景の加工はしません。規格は提出先ごとに異なり変更されることもあるため、必ず発行機関の最新の基準を確認してください。",
+  "ui": {
+   "drop": "ここをタップして写真を選ぶか、写真をドロップしてください。",
+   "size": "サイズ",
+   "cw": "幅 (mm)",
+   "ch": "高さ (mm)",
+   "canvas": "写真の切り抜き枠。矢印キーで移動、+と-キーで拡大・縮小",
+   "drag": "ドラッグで写真を動かし、マウスホイールや2本指で拡大・縮小します。枠の中に余白ができないよう自動で調整します。",
+   "zoom": "拡大",
+   "rotate": "傾きの補正",
+   "bright": "明るさ",
+   "contrast": "コントラスト",
+   "fit": "最初の状態に戻す",
+   "guide": "顔の位置ガイドを表示",
+   "guide_note": "ガイドは頭の位置の目安です。頭の大きさや位置の正確な基準は提出先によって異なります。",
+   "out_single": "写真を1枚保存",
+   "max": "ファイルサイズの上限",
+   "make_single": "写真を作る",
+   "out_sheet": "プリント用の面付け",
+   "paper": "用紙",
+   "p46": "4×6インチ (KG判)",
+   "make_sheet": "プリント用ファイルを作る",
+   "result": "作成した写真のプレビュー",
+   "dl": "ダウンロード"
+  },
+  "js": {
+   "presets": [
+    [
+     "履歴書",
+     30,
+     40
+    ],
+    [
+     "パスポート",
+     35,
+     45
+    ],
+    [
+     "運転免許証",
+     24,
+     30
+    ],
+    [
+     "マイナンバーカード",
+     35,
+     45
+    ]
+   ],
+   "custom": "サイズを入力",
+   "size": "{w}×{h} mm · 300 dpiで {pw} × {ph} px",
+   "badCustom": "幅と高さは10〜200 mmの範囲で入力してください。",
+   "notImage": "開けないファイルです。JPG、PNG、WebPの写真を選んでください。(iPhoneのHEIC写真はJPGに変換してから入れてください。)",
+   "tooBig": "写真が大きすぎて開けません。小さくした写真でお試しください。",
+   "badMax": "ファイルサイズの上限を1以上の数字で入力してください。",
+   "notReached": "画質を40まで下げても{t} KB以下になりませんでした。現在のファイルは{s}です。",
+   "reached": "上限に収めるため画質{q}で保存しました。",
+   "copies": "この用紙に{n}枚入ります ({c}列 × {r}行)。",
+   "noFit": "このサイズは選んだ用紙に入りません。",
+   "sheetNote": "{n}枚を2 mm間隔で並べました。印刷するときは「実際のサイズ」「拡大縮小なし」を選んでください。"
+  },
+  "faq": [
+   [
+    "どのサイズを選べばいいですか?",
+    "まず提出先の案内を確認してください。ここにあるのはよく使われるサイズですが、頭の大きさ、背景色、撮影時期などの細かい基準は提出先ごとに異なり、変更されることもあります。一覧にない場合は「サイズを入力」でmm単位の大きさを入れてください。"
+   ],
+   [
+    "背景を白くしたり、顔を自動で合わせたりできますか?",
+    "できません。このツールは顔を検出せず、背景も加工しません。選んだサイズの枠で切り抜くだけです。明るい無地の壁の前で撮った写真を使ってください。"
+   ],
+   [
+    "プリントはどうすればいいですか?",
+    "プリント用ファイルを作ると、4×6インチ(KG判)またはA4に同じ写真を並べた300 dpiのJPGができます。コンビニのプリントや写真店では拡大・縮小やトリミングをしない設定で印刷し、グレーの線に沿って切ってください。"
+   ],
+   [
+    "写真はどこかにアップロードされますか?",
+    "いいえ。切り抜きと保存はすべてこのブラウザの中で行われ、写真が端末の外に出ることはありません。"
+   ]
+  ]
+ }
+}

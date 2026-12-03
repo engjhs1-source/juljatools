@@ -1,0 +1,227 @@
+{
+ "ko": {
+  "name": "움짤(GIF) 만들기",
+  "one": "동영상 구간이나 사진 여러 장으로 움직이는 GIF 만들기",
+  "title": "움짤(GIF) 만들기 - 동영상, 사진으로 GIF 변환",
+  "desc": "동영상의 원하는 구간이나 사진 여러 장으로 움직이는 GIF를 만듭니다. 크기, 초당 프레임, 프레임 간격, 디더링을 고를 수 있고 모든 처리는 브라우저 안에서 이루어집니다.",
+  "intro": "사진 여러 장을 넣거나 동영상에서 구간을 골라 GIF로 만들어 보세요. 파일은 서버에 올라가지 않고 이 브라우저 안에서 변환됩니다.",
+  "ui": {
+   "source": "만들 재료",
+   "images": "사진 여러 장",
+   "video": "동영상",
+   "drop_imgs": "여기를 눌러 사진을 여러 장 고르거나, 끌어다 놓으세요. 파일 이름 순으로 추가됩니다.",
+   "clear": "모두 빼기",
+   "order": "끌어서 순서를 바꾸거나 ↑ ↓ 버튼을 누르세요.",
+   "delay": "한 장당 시간",
+   "fit": "크기가 다른 사진",
+   "contain": "여백 넣기",
+   "cover": "꽉 채워 자르기",
+   "bg": "여백 색",
+   "drop_video": "여기를 눌러 동영상을 고르거나, 끌어다 놓으세요. 이 브라우저에서 재생되는 형식이면 됩니다.",
+   "start": "시작",
+   "end": "끝",
+   "set_start": "지금 위치를 시작으로",
+   "set_end": "지금 위치를 끝으로",
+   "fps": "초당 프레임",
+   "width": "가로 크기",
+   "width_note": "원본보다 크게 늘리지 않습니다. 세로는 비율에 맞춥니다.",
+   "dither": "디더링 (색 단계를 점으로 부드럽게)",
+   "dither_note": "GIF는 256색까지만 쓸 수 있습니다. 사진이나 영상은 디더링을 켜면 자연스럽고, 단순한 그림은 끄면 용량이 작습니다.",
+   "go": "GIF 만들기",
+   "cancel": "취소",
+   "result": "만든 GIF",
+   "smaller": "용량이 크다면 가로 크기나 초당 프레임을 줄이거나, 구간을 짧게 해 보세요.",
+   "dl": "내려받기"
+  },
+  "js": {
+   "up": "{n}번 앞으로",
+   "down": "{n}번 뒤로",
+   "del": "{n}번 빼기",
+   "frames": "프레임 {n}장",
+   "skipped": "이미지가 아니라서 건너뛴 파일: {names}",
+   "maxFrames": "프레임은 {n}장까지 넣을 수 있습니다.",
+   "notVideo": "동영상 파일이 아닙니다.",
+   "badVideo": "이 동영상은 이 브라우저에서 열 수 없습니다. MP4(H.264)나 WebM으로 바꿔서 다시 해 보세요.",
+   "vinfo": "{w} × {h} px · {s}초",
+   "clipLen": "구간 {s}초 (최대 15초)",
+   "est": "프레임 {n}장 · {w} × {h} px",
+   "tooMany": "너무 많습니다. 프레임 300장, 전체 화소 수 기준 안으로 줄여 주세요 (가로 크기, 초당 프레임, 구간).",
+   "slow": "시간이 조금 걸릴 수 있습니다.",
+   "reading": "프레임 읽는 중 {i} / {n}",
+   "palette": "색 고르는 중…",
+   "encoding": "압축하는 중 {i} / {n}",
+   "result": "{s} · {w} × {h} px · 프레임 {n}장",
+   "done": "완료 ({t}초)",
+   "cancelled": "취소했습니다.",
+   "failed": "GIF를 만들지 못했습니다. 크기를 줄여 다시 해 보세요."
+  },
+  "faq": [
+   [
+    "어떤 동영상을 쓸 수 있나요?",
+    "이 브라우저에서 재생되는 동영상이면 됩니다. 대부분 MP4(H.264)와 WebM은 되고, 일부 HEVC나 오래된 형식은 브라우저에 따라 열리지 않을 수 있습니다. 한 번에 최대 15초 구간까지 GIF로 만들 수 있습니다."
+   ],
+   [
+    "GIF 용량을 줄이려면?",
+    "가로 크기를 줄이는 것이 가장 효과가 큽니다. 초당 프레임을 낮추거나 구간을 짧게 해도 줄어듭니다. 단순한 그림이나 캡처 화면은 디더링을 끄면 더 작아집니다."
+   ],
+   [
+    "색이 조금 달라 보여요.",
+    "GIF는 한 파일에 256색까지만 담을 수 있어서, 모든 프레임에서 많이 쓰인 색을 골라 쓰고 나머지는 가까운 색으로 바꿉니다. 디더링을 켜면 색이 바뀐 부분이 점 무늬로 부드럽게 보입니다."
+   ],
+   [
+    "파일이 서버에 올라가나요?",
+    "아니요. 프레임을 뽑고 GIF로 압축하는 과정이 모두 이 브라우저 안에서 이루어지고, 파일은 기기 밖으로 나가지 않습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "GIF maker",
+  "one": "Turn a video clip or a set of images into an animated GIF",
+  "title": "GIF Maker - video to GIF and images to GIF in your browser",
+  "desc": "Make an animated GIF from part of a video or from several images. Choose the width, frame rate, frame delay and dithering. Everything runs in your browser and nothing is uploaded.",
+  "intro": "Add a few images or pick a short part of a video and turn it into a GIF. Your files are not uploaded; the GIF is made inside this browser.",
+  "ui": {
+   "source": "Make it from",
+   "images": "Images",
+   "video": "Video",
+   "drop_imgs": "Click to choose images, or drop them here. They are added in file name order.",
+   "clear": "Remove all",
+   "order": "Drag to reorder, or use the ↑ ↓ buttons.",
+   "delay": "Time per frame",
+   "fit": "Images of different sizes",
+   "contain": "Fit with background",
+   "cover": "Fill and crop",
+   "bg": "Background",
+   "drop_video": "Click to choose a video, or drop it here. Any format this browser can play will work.",
+   "start": "Start",
+   "end": "End",
+   "set_start": "Set start to current time",
+   "set_end": "Set end to current time",
+   "fps": "Frames per second",
+   "width": "Width",
+   "width_note": "Never larger than the original. Height follows the aspect ratio.",
+   "dither": "Dithering (smooths colour steps with fine dots)",
+   "dither_note": "A GIF can only hold 256 colours. Dithering looks better for photos and video; turn it off for flat graphics to get a smaller file.",
+   "go": "Make GIF",
+   "cancel": "Cancel",
+   "result": "Your GIF",
+   "smaller": "To make it smaller, lower the width or frame rate, or use a shorter clip.",
+   "dl": "Download"
+  },
+  "js": {
+   "up": "Move frame {n} earlier",
+   "down": "Move frame {n} later",
+   "del": "Remove frame {n}",
+   "frames": "{n} frames",
+   "skipped": "Skipped files that are not images: {names}",
+   "maxFrames": "You can add up to {n} frames.",
+   "notVideo": "This is not a video file.",
+   "badVideo": "This browser can't play this video. Convert it to MP4 (H.264) or WebM and try again.",
+   "vinfo": "{w} × {h} px · {s} s",
+   "clipLen": "Clip {s} s (15 s max)",
+   "est": "{n} frames · {w} × {h} px",
+   "tooMany": "That is too much. Stay within 300 frames and the size limit by lowering the width, frame rate or clip length.",
+   "slow": "This may take a little while.",
+   "reading": "Reading frame {i} of {n}",
+   "palette": "Choosing colours…",
+   "encoding": "Compressing frame {i} of {n}",
+   "result": "{s} · {w} × {h} px · {n} frames",
+   "done": "Done in {t} s",
+   "cancelled": "Cancelled.",
+   "failed": "Could not make the GIF. Try a smaller size."
+  },
+  "faq": [
+   [
+    "Which videos can I use?",
+    "Any video this browser can play. MP4 (H.264) and WebM usually work; some HEVC or older formats may not open, depending on the browser. You can turn up to 15 seconds into a GIF at a time."
+   ],
+   [
+    "How do I make the GIF smaller?",
+    "Lowering the width helps the most. A lower frame rate or a shorter clip also helps. For flat graphics or screenshots, turning dithering off gives a smaller file."
+   ],
+   [
+    "Why do the colours look a little different?",
+    "A GIF can hold at most 256 colours, so the tool picks the colours used most across all frames and maps every pixel to the nearest one. With dithering on, those changes are softened with a fine dot pattern."
+   ],
+   [
+    "Are my files uploaded?",
+    "No. Extracting frames and compressing the GIF both happen inside this browser, and your files never leave your device."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "GIF作成",
+  "one": "動画の一部や複数の画像からアニメーションGIFを作成",
+  "title": "GIF作成 - 動画からGIF、画像からGIFをブラウザで",
+  "desc": "動画の好きな区間や複数の画像からアニメーションGIFを作ります。幅、フレームレート、表示時間、ディザリングを選べます。処理はすべてブラウザの中で行い、アップロードはしません。",
+  "intro": "画像を何枚か入れるか、動画の短い区間を選んでGIFにしましょう。ファイルはアップロードされず、このブラウザの中で変換されます。",
+  "ui": {
+   "source": "素材",
+   "images": "画像",
+   "video": "動画",
+   "drop_imgs": "ここをタップして画像を選ぶか、ドロップしてください。ファイル名の順に追加されます。",
+   "clear": "すべて外す",
+   "order": "ドラッグするか ↑ ↓ ボタンで順番を変えられます。",
+   "delay": "1枚の表示時間",
+   "fit": "サイズが違う画像",
+   "contain": "余白を入れる",
+   "cover": "切り抜いて埋める",
+   "bg": "余白の色",
+   "drop_video": "ここをタップして動画を選ぶか、ドロップしてください。このブラウザで再生できる形式なら使えます。",
+   "start": "開始",
+   "end": "終了",
+   "set_start": "現在位置を開始に",
+   "set_end": "現在位置を終了に",
+   "fps": "フレームレート",
+   "width": "幅",
+   "width_note": "元より大きくはしません。高さは縦横比に合わせます。",
+   "dither": "ディザリング (色の段差を細かい点でなめらかに)",
+   "dither_note": "GIFは256色までしか使えません。写真や動画はディザリングをオンにすると自然に、単純な図はオフにするとファイルが小さくなります。",
+   "go": "GIFを作る",
+   "cancel": "キャンセル",
+   "result": "作成したGIF",
+   "smaller": "ファイルが大きい場合は、幅やフレームレートを下げるか、区間を短くしてください。",
+   "dl": "ダウンロード"
+  },
+  "js": {
+   "up": "{n}枚目を前へ",
+   "down": "{n}枚目を後ろへ",
+   "del": "{n}枚目を外す",
+   "frames": "{n}フレーム",
+   "skipped": "画像ではないため飛ばしたファイル: {names}",
+   "maxFrames": "フレームは{n}枚まで追加できます。",
+   "notVideo": "動画ファイルではありません。",
+   "badVideo": "この動画はこのブラウザで開けません。MP4(H.264)やWebMに変換してからお試しください。",
+   "vinfo": "{w} × {h} px · {s}秒",
+   "clipLen": "区間 {s}秒 (最大15秒)",
+   "est": "{n}フレーム · {w} × {h} px",
+   "tooMany": "多すぎます。300フレームとサイズの上限に収まるよう、幅、フレームレート、区間を減らしてください。",
+   "slow": "少し時間がかかる場合があります。",
+   "reading": "フレームを読み込み中 {i} / {n}",
+   "palette": "色を選んでいます…",
+   "encoding": "圧縮中 {i} / {n}",
+   "result": "{s} · {w} × {h} px · {n}フレーム",
+   "done": "完了 ({t}秒)",
+   "cancelled": "キャンセルしました。",
+   "failed": "GIFを作成できませんでした。サイズを小さくしてお試しください。"
+  },
+  "faq": [
+   [
+    "どんな動画が使えますか?",
+    "このブラウザで再生できる動画なら使えます。MP4(H.264)やWebMはほとんど使えますが、HEVCや古い形式はブラウザによって開けないことがあります。一度にGIFにできるのは最大15秒です。"
+   ],
+   [
+    "GIFのファイルサイズを小さくするには?",
+    "幅を小さくするのがいちばん効果的です。フレームレートを下げたり、区間を短くしても小さくなります。単純な図や画面キャプチャはディザリングをオフにするとさらに小さくなります。"
+   ],
+   [
+    "色が少し違って見えます。",
+    "GIFは1つのファイルに256色までしか持てないため、全フレームでよく使われている色を選び、ほかの色はいちばん近い色に置き換えます。ディザリングをオンにすると、置き換えた部分が細かい点でなめらかに見えます。"
+   ],
+   [
+    "ファイルはアップロードされますか?",
+    "いいえ。フレームの取り出しもGIFへの圧縮もこのブラウザの中で行い、ファイルが端末の外に出ることはありません。"
+   ]
+  ]
+ }
+}

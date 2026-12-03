@@ -1,0 +1,173 @@
+{
+ "ko": {
+  "name": "사진 모자이크·블러",
+  "one": "얼굴, 번호판, 개인정보를 모자이크·흐림·가리기로 숨기기",
+  "title": "사진 모자이크·블러 - 얼굴, 번호판, 개인정보 가리기",
+  "desc": "사진 속 얼굴, 자동차 번호판, 주소나 계좌번호를 모자이크, 흐림, 단색 가리기로 숨깁니다. 사각형, 원, 붓으로 칠하고 되돌리기도 됩니다. 원본 해상도로 저장하며 사진은 서버에 올라가지 않습니다.",
+  "intro": "공유하기 전에 사진 속 얼굴과 개인정보를 가려 보세요. 모양을 고르고 사진 위를 끌거나 칠하면 됩니다. 다시 저장한 파일에는 촬영 위치(GPS) 같은 EXIF 정보가 남지 않습니다.",
+  "ui": {
+   "drop": "여기를 눌러 사진을 고르거나, 사진을 끌어다 놓으세요.",
+   "effect": "효과",
+   "pixelate": "모자이크",
+   "blur": "흐림",
+   "cover": "가리기",
+   "shape": "모양",
+   "rect": "사각형",
+   "ellipse": "원",
+   "brush": "붓",
+   "strength": "세기",
+   "size": "붓 굵기",
+   "color": "가리는 색",
+   "draw": "사진 위를 끌어서 영역을 고르거나 붓으로 칠하세요. 키보드에서는 사진에 초점을 두고 Enter를 누르면 가운데에 영역이 추가됩니다.",
+   "canvas": "편집할 사진",
+   "undo": "되돌리기",
+   "redo": "다시 하기",
+   "reset": "모두 지우기",
+   "compare": "누르고 있으면 원본",
+   "type": "저장 형식",
+   "save": "저장하기",
+   "dl": "다시 내려받기"
+  },
+  "js": {
+   "count": "작업 {n}개",
+   "added": "가운데에 영역을 추가했습니다",
+   "working": "원본 크기로 처리하는 중…",
+   "failed": "저장하지 못했습니다. PNG나 JPG 중 다른 형식으로 해 보세요.",
+   "notImage": "열 수 없는 파일입니다. JPG, PNG, WebP 사진을 골라 주세요.",
+   "tooBig": "사진이 너무 커서 열 수 없습니다. 크기를 줄인 사진으로 다시 해 보세요.",
+   "scaledDown": "사진이 커서 {w} × {h} px(약 1600만 화소)로 줄여 작업합니다."
+  },
+  "faq": [
+   [
+    "모자이크와 흐림, 가리기는 무엇이 다른가요?",
+    "모자이크는 칸마다 평균 색으로 채우고, 흐림은 주변 색과 섞어 부드럽게 뭉갭니다. 가리기는 고른 색으로 완전히 덮습니다. 원래 내용이 전혀 남지 않는 것은 가리기뿐입니다."
+   ],
+   [
+    "계좌번호나 주민등록번호 같은 글자는 어떻게 가리나요?",
+    "가리기를 쓰세요. 약한 모자이크나 흐림을 씌운 글자는 경우에 따라 다시 알아볼 수 있다고 알려져 있습니다. 중요한 숫자나 글자는 단색으로 덮는 것이 안전합니다."
+   ],
+   [
+    "저장하면 위치 정보도 지워지나요?",
+    "네. 이 도구는 사진을 새로 그려서 저장하므로 촬영 위치(GPS), 기기 이름, 촬영 시각 같은 EXIF 정보가 결과 파일에 들어가지 않습니다."
+   ],
+   [
+    "사진이 서버에 올라가나요?",
+    "아니요. 모든 처리는 이 브라우저 안에서 이루어집니다. 아주 큰 사진은 약 1600만 화소로 줄여서 처리하고, 그보다 작으면 원본 해상도 그대로 저장합니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Blur & pixelate photo",
+  "one": "Hide faces, number plates and personal details before sharing",
+  "title": "Blur & Pixelate Photo - hide faces, plates and personal info",
+  "desc": "Hide faces, number plates, addresses or account numbers with pixelate, blur or a solid cover. Use rectangles, ellipses or a brush, with undo and redo. Saved at full resolution; your photo is not uploaded.",
+  "intro": "Cover faces and personal details before you share a photo. Pick a shape, then drag or paint over the photo. The saved file no longer contains EXIF data such as GPS location.",
+  "ui": {
+   "drop": "Click to choose a photo, or drop it here.",
+   "effect": "Effect",
+   "pixelate": "Pixelate",
+   "blur": "Blur",
+   "cover": "Cover",
+   "shape": "Shape",
+   "rect": "Rectangle",
+   "ellipse": "Ellipse",
+   "brush": "Brush",
+   "strength": "Strength",
+   "size": "Brush size",
+   "color": "Cover colour",
+   "draw": "Drag over the photo to mark an area, or paint with the brush. With a keyboard, focus the photo and press Enter to add an area in the middle.",
+   "canvas": "Photo being edited",
+   "undo": "Undo",
+   "redo": "Redo",
+   "reset": "Clear all",
+   "compare": "Hold to see original",
+   "type": "File type",
+   "save": "Save",
+   "dl": "Download again"
+  },
+  "js": {
+   "count": "{n} edits",
+   "added": "Added an area in the middle",
+   "working": "Processing at full size…",
+   "failed": "Could not save. Try the other file type.",
+   "notImage": "This file can't be opened. Choose a JPG, PNG or WebP photo.",
+   "tooBig": "This photo is too large to open. Try a smaller copy.",
+   "scaledDown": "This photo is very large, so it is edited and saved at {w} × {h} px (about 16 megapixels)."
+  },
+  "faq": [
+   [
+    "What is the difference between pixelate, blur and cover?",
+    "Pixelate fills each square with its average colour, blur mixes nearby colours together, and cover paints over the area with one solid colour. Only cover leaves nothing of the original behind."
+   ],
+   [
+    "How should I hide account numbers or other text?",
+    "Use cover. Text under a light blur or large-block pixelation can sometimes be reconstructed, so for numbers and text that matter a solid cover is the safe choice."
+   ],
+   [
+    "Does saving remove the location data?",
+    "Yes. The photo is redrawn and saved as a new file, so EXIF data such as GPS location, camera model and capture time is not included in the result."
+   ],
+   [
+    "Is my photo uploaded?",
+    "No. Everything happens in this browser. Very large photos are reduced to about 16 megapixels; smaller photos are saved at their original resolution."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "写真モザイク・ぼかし",
+  "one": "顔やナンバープレート、個人情報をモザイク・ぼかし・塗りつぶしで隠す",
+  "title": "写真モザイク・ぼかし - 顔、ナンバー、個人情報を隠す",
+  "desc": "写真の顔、車のナンバープレート、住所や口座番号をモザイク、ぼかし、塗りつぶしで隠します。四角、円、ブラシで指定でき、元に戻すこともできます。元の解像度で保存し、写真はアップロードされません。",
+  "intro": "共有する前に、写真の顔や個人情報を隠しましょう。形を選んで写真の上をドラッグするか、ブラシでなぞります。保存したファイルには撮影場所(GPS)などのEXIF情報は残りません。",
+  "ui": {
+   "drop": "ここをタップして写真を選ぶか、写真をドロップしてください。",
+   "effect": "効果",
+   "pixelate": "モザイク",
+   "blur": "ぼかし",
+   "cover": "塗りつぶし",
+   "shape": "形",
+   "rect": "四角",
+   "ellipse": "円",
+   "brush": "ブラシ",
+   "strength": "強さ",
+   "size": "ブラシの太さ",
+   "color": "塗りつぶしの色",
+   "draw": "写真の上をドラッグして範囲を選ぶか、ブラシでなぞってください。キーボードでは写真にフォーカスしてEnterを押すと中央に範囲が追加されます。",
+   "canvas": "編集中の写真",
+   "undo": "元に戻す",
+   "redo": "やり直す",
+   "reset": "すべて消す",
+   "compare": "押している間は元の写真",
+   "type": "保存形式",
+   "save": "保存する",
+   "dl": "もう一度ダウンロード"
+  },
+  "js": {
+   "count": "編集 {n}件",
+   "added": "中央に範囲を追加しました",
+   "working": "元のサイズで処理しています…",
+   "failed": "保存できませんでした。もう一方の形式でお試しください。",
+   "notImage": "開けないファイルです。JPG、PNG、WebPの写真を選んでください。",
+   "tooBig": "写真が大きすぎて開けません。小さくした写真でお試しください。",
+   "scaledDown": "写真が大きいため、{w} × {h} px(約1600万画素)に縮小して編集・保存します。"
+  },
+  "faq": [
+   [
+    "モザイク、ぼかし、塗りつぶしの違いは?",
+    "モザイクはマスごとに平均の色で埋め、ぼかしは周りの色と混ぜてなめらかにします。塗りつぶしは選んだ色で完全に覆います。元の内容がまったく残らないのは塗りつぶしだけです。"
+   ],
+   [
+    "口座番号などの文字はどう隠せばいいですか?",
+    "塗りつぶしを使ってください。弱いぼかしやモザイクをかけた文字は、場合によっては読み取れてしまうことが知られています。大事な数字や文字は単色で覆うのが安全です。"
+   ],
+   [
+    "保存すると位置情報も消えますか?",
+    "はい。このツールは写真を描き直して新しいファイルとして保存するため、撮影場所(GPS)、機種、撮影日時などのEXIF情報は含まれません。"
+   ],
+   [
+    "写真はアップロードされますか?",
+    "いいえ。すべてこのブラウザの中で処理します。とても大きな写真は約1600万画素に縮小して処理し、それより小さければ元の解像度のまま保存します。"
+   ]
+  ]
+ }
+}
