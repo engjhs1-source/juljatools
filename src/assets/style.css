@@ -479,3 +479,63 @@ html[lang=ko] .ty-text{word-break:keep-all}
 .rp-nx{font-variant-numeric:tabular-nums}
 .rp-foot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .rp-foot .btn{padding:6px 12px;font-size:14px}
+/* 색깔 글자 게임 (color-word). 무대 카드는 두 테마 모두 같은 밝은 색이라 잉크 색 대비가 바뀌지 않는다 */
+.cw-how{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.cw-how b{color:var(--ink);font-weight:600}
+.cw-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.cw-tabs .btn{padding:8px 14px}
+.cw-prac{margin:12px 0 0;padding:8px 12px;border:1px dashed var(--line);border-radius:var(--r);background:var(--bg);font-size:14px}
+.cw-play:focus{outline:none}
+.cw-bar{display:flex;align-items:center;margin-top:10px;min-height:32px}
+.cw-meta{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cw-meta b{display:inline-block;font-size:19px;color:var(--ink);text-align:right}
+#cw-prog{min-width:4.6ch}#cw-clock{min-width:3.4ch}#cw-missn{min-width:1.2ch}#cw-time{min-width:2ch}#cw-pts{min-width:2ch}
+.cw-combo{font-weight:800;color:var(--ink)}
+.cw-combo.off{visibility:hidden}
+.cw-stage{position:relative;margin-top:6px;padding:12px 10px 10px;background:#f6f7f9;color:#14213d;border:1px solid #c5ccd8;border-radius:var(--r);text-align:center}
+.cw-rule{display:flex;align-items:center;justify-content:center;gap:.35em;max-width:100%;width:max-content;min-width:7.5em;height:1.9em;margin:0 auto;padding:0 .7em;border:2px solid #14213d;border-radius:999px;font-size:clamp(18px,5.2vw,24px);font-weight:800;line-height:1;white-space:nowrap;color:#14213d;background:transparent}
+.cw-rule[data-r=""]{visibility:hidden}
+.cw-rule[data-r=i]{background:#14213d;color:#fff}
+.cw-rule[data-r=m]{border-radius:3px;border-style:double;border-width:4px;background:#fff}
+.cw-ic{display:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cw-ic-i{fill:currentColor;stroke:none}
+.cw-rule[data-r=i] .cw-ic-i,.cw-rule[data-r=m] .cw-ic-m{display:block}
+.cw-rule.chg{box-shadow:0 0 0 4px #ffd21f;animation:cw-pop .35s ease-out}
+@keyframes cw-pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cw-ww{display:flex;align-items:center;justify-content:center;height:clamp(76px,22vw,104px);margin:8px 0 0;overflow:hidden}
+.cw-word{display:block;font-size:clamp(46px,15vw,76px);font-weight:900;line-height:1.1;letter-spacing:.01em;white-space:nowrap;text-transform:none}
+.cw-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f7f9;border-radius:var(--r)}
+.cw-over[hidden]{display:none}
+.btn.cw-go{min-height:64px;min-width:10em;padding:12px 28px;font-size:22px}
+.btn.cw-go[hidden]{display:none}
+.cw-cd{font-size:clamp(52px,16vw,76px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#14213d}
+.cw-cd:empty{display:none}
+.cw-lv{margin:6px 0 0;min-height:1.6em;font-size:14px;font-weight:600;line-height:1.6;text-align:center}
+.cw-cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:560px){.cw-cs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.btn.cw-c{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:64px;padding:8px 6px;background:var(--card);color:var(--ink);font-size:18px;line-height:1.2;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s,transform .08s}
+.cw-dot{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+#cw-c0 .cw-dot{background:#e03131}#cw-c1 .cw-dot{background:#1971c2}#cw-c2 .cw-dot{background:#2f9e44}#cw-c3 .cw-dot{background:#9c36b5}
+.cw-cn{font-weight:700;overflow-wrap:anywhere}
+.cw-ck{font-size:11px;font-weight:600;color:var(--mute)}
+.btn.cw-c:disabled{opacity:.5;cursor:default;transform:none}
+.btn.cw-c:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.btn.cw-c.ok{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.btn.cw-c.no{background:var(--warn);border-color:var(--warn);color:var(--card)}
+.btn.cw-c.ok .cw-ck,.btn.cw-c.no .cw-ck{color:inherit}
+.btn.cw-c.ans{box-shadow:inset 0 0 0 3px var(--ok);border-color:var(--ok)}
+.btn.cw-c.shake{animation:cw-shake .3s}
+@keyframes cw-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.cw-fb{margin:8px 0 0;min-height:3.2em;font-size:15px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.cw-fb.no{color:var(--warn);font-weight:600}
+.cw-res .ip-h{margin-top:16px}
+.cw-big{display:flex;flex-direction:column}
+.cw-big .sub{margin:0;color:var(--mute);font-weight:600}
+#cw-total{font-size:clamp(40px,12vw,56px);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#cw-raw,#cw-miss,#cw-record{font-size:24px}
+#cw-rank,#cw-streak{font-size:19px;overflow-wrap:anywhere}
+.cw-rec{margin:12px 0 0;font-weight:800}
+.cw-note{margin:10px 0 0;color:var(--mute);font-size:14px}
+.cw-nx{font-variant-numeric:tabular-nums}
+.cw-foot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.cw-foot .btn{padding:6px 12px;font-size:14px}
