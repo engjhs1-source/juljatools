@@ -1,0 +1,47 @@
+{
+ "ko": {
+  "name": "숫자 야구",
+  "one": "스트라이크와 볼 힌트로 숫자가 겹치지 않는 비밀 숫자 맞히기. 매일 모두에게 같은 숫자 하나, 기회는 10번, 정답을 가린 결과 공유, 3자리·4자리 자유 게임",
+  "title": "숫자 야구 게임 - 매일 새 숫자, 스트라이크와 볼로 비밀 숫자 맞히기",
+  "desc": "숫자가 겹치지 않는 4자리 비밀 숫자를 10번 안에 맞히는 숫자 야구입니다. 숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼입니다. 매일 자정에 모두에게 같은 새 숫자가 나오고, 결과는 숫자를 가린 채 공유할 수 있습니다. 3자리·4자리 자유 게임도 있습니다.",
+  "intro": "스트라이크와 볼 힌트를 보고 숨은 숫자를 10번 안에 맞혀 보세요. 오늘의 숫자는 모두에게 같아서 몇 번 만에 맞혔는지 친구와 비교할 수 있습니다.",
+  "faq": [
+   ["규칙이 어떻게 되나요?", "숫자가 모두 다른 비밀 숫자를 맞히는 게임입니다. 숫자를 넣으면 숫자와 자리가 모두 맞은 개수를 스트라이크(S), 숫자는 있지만 자리가 다른 개수를 볼(B)로 알려 주고, 하나도 맞지 않으면 아웃입니다. 예를 들어 비밀 숫자가 1234일 때 1325를 넣으면, 1은 자리까지 같아서 스트라이크, 3은 비밀 숫자에 있지만 자리가 달라서 볼, 2도 있지만 자리가 달라서 볼, 5는 없어서 아무것도 아닙니다. 그래서 결과는 1스트라이크 2볼(1S 2B)이고, 4스트라이크가 되면 성공입니다. 비밀 숫자에도 내가 넣는 숫자에도 같은 숫자는 두 번 쓰지 않아서, 이미 넣은 숫자는 키패드에서 누를 수 없습니다. 맨 앞에 0이 올 수 있어서 0123 같은 숫자도 정답이 될 수 있습니다."],
+   ["오늘의 숫자는 언제 바뀌나요?", "매일 자정, 지금 쓰는 기기의 시간 기준으로 바뀝니다. 같은 날에는 누구에게나 같은 숫자가 나오므로 몇 번 만에 맞혔는지 친구와 비교할 수 있고, 공유하는 결과에는 색 동그라미만 나오고 숫자는 나오지 않습니다. 하다가 페이지를 닫아도 넣은 숫자가 저장되어 있어서, 다시 열면 이어서 할 수 있습니다."],
+   ["'남은 경우의 수'는 무엇인가요?", "지금까지 받은 힌트에 모두 들어맞아서 아직 정답일 수 있는 숫자의 개수입니다. 처음에는 4자리면 5040개, 3자리면 720개이고, 숫자를 넣을 때마다 줄어듭니다. 1이 되면 정답이 하나로 좁혀진 것입니다. 처음에는 꺼져 있고, 켜면 이 브라우저가 설정을 기억합니다."],
+   ["무엇이 저장되나요?", "연속 기록과 최고 연속 기록, 성공한 날 수와 가장 적은 시도 횟수, 최근 60일의 결과, 오늘 게임에 넣은 숫자, '남은 경우의 수 보기' 설정만 이 브라우저의 로컬 저장소에 남깁니다. 자유 게임은 저장하지 않습니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다."]
+  ],
+  "ui": {"how": "숫자가 겹치지 않는 비밀 숫자를 10번 안에 맞히세요. 숫자와 자리가 맞으면 스트라이크(S), 숫자만 맞으면 볼(B)입니다.", "how2": "예: 비밀 숫자 1234에 1325를 넣으면 1S 2B (1은 스트라이크, 3과 2는 볼)", "modes": "모드", "tab_d": "오늘의 숫자", "tab_f": "자유 게임", "practice": "다른 날의 숫자로 연습하는 중입니다. 결과는 저장되지 않습니다.", "left": "남은 기회", "rows": "넣은 숫자", "cur": "입력 중인 숫자", "keypad": "숫자 키패드", "del": "지우기", "go": "확인", "memo": "메모", "memo_hint": "누를 때마다 표시 없음, 아님, 확실 순서로 바뀝니다", "rem_on": "남은 경우의 수 보기", "len": "자릿수", "len3": "3자리", "len4": "4자리", "new": "새 게임", "fwin": "성공", "fgames": "끝낸 게임", "res_title": "오늘의 결과", "ans": "정답", "tries": "시도", "streak": "연속 기록", "record": "성공 기록", "share": "결과 공유", "more": "새 게임 더 하기", "next_in": "다음 숫자까지"},
+  "js": {"short": "{s}S {b}B", "out": "아웃", "long": "{s}스트라이크 {b}볼", "long_out": "아웃", "row": "{n}번째: {g}, {r}", "cur": "입력: {v}", "need": "{n}자리를 모두 넣은 뒤 확인을 눌러 주세요.", "again": "이미 넣어 본 숫자예요: {g}. 다른 숫자를 넣어 보세요.", "result": "{g}: {r}", "sep": ". ", "win": "정답! {n}번 만에 맞혔어요.", "lose": "기회를 다 썼어요. 정답은 {a}입니다.", "rem": "남은 경우의 수 {n}", "memo": ["표시 없음", "아님", "확실"], "memo_lab": "{d} 메모: {m}", "key_m": ["", ", 메모: 아님", ", 메모: 확실"], "tries_x": "실패 (X / 10)", "streak": "{n}일 연속 · 최고 {b}일", "record": "성공 {w}일 · 최소 {t}번", "record_none": "성공 {w}일", "marks_ok": "{n}번 만에 맞힘", "marks_x": "10번 안에 못 맞힘"}
+ },
+ "en": {
+  "name": "Bulls and Cows (number guessing game)",
+  "one": "Find the secret number with all-different digits from bulls and cows clues. One secret number a day, the same for everyone, 10 tries, share your result without spoilers, and free play with 3 or 4 digits",
+  "title": "Bulls and Cows - daily number guessing game, find the 4-digit code in 10 tries",
+  "desc": "Guess the secret 4-digit number in 10 tries. A bull is a right digit in the right place and a cow is a right digit in the wrong place. Everyone gets the same new number every day at midnight, and you can share your result without giving it away. Free play with 3 or 4 digits too.",
+  "intro": "Use the bulls and cows clues to find the hidden number in 10 tries. Everyone gets the same number each day, so you can compare how many tries you needed.",
+  "faq": [
+   ["How do I play?", "Find the secret number. All of its digits are different. After each guess you see how many digits are right and in the right place (bulls) and how many are in the number but in a different place (cows). For example, if the secret is 1234 and you guess 1325: the 1 is in the right place, so it is a bull; the 3 is in the secret but in a different place, so it is a cow; the 2 is also in the secret but in a different place, so it is another cow; the 5 is not in the secret at all. The result is 1 bull, 2 cows. Four bulls means you solved it. No digit is ever used twice, in the secret or in a guess, so a digit you already typed is greyed out on the keypad. The number may start with 0, so 0123 can be the answer."],
+   ["When does the daily number change?", "At midnight, in your own local time. Everyone gets the same number on the same day, so you can compare how many tries you needed, and the result you share shows only coloured dots, never the digits. If you close the page halfway, your guesses are kept and you can carry on where you left off."],
+   ["What does the possible numbers left counter mean?", "It counts the numbers that still fit every clue you have had so far, so any of them could still be the answer. It starts at 5040 for 4 digits and 720 for 3 digits and goes down after each guess. When it reaches 1, only one answer is left. It is off by default, and this browser remembers your choice."],
+   ["What is stored?", "Only your streak, best streak, number of solved days, fewest tries, the results of the last 60 days, today's guesses and the possible numbers setting, kept in this browser's local storage. Free play is not stored. Nothing is sent anywhere, and clearing the site data in your browser removes it."]
+  ],
+  "ui": {"how": "Find the secret number with all-different digits in 10 tries. A bull is a right digit in the right place, a cow is a right digit in the wrong place.", "how2": "Example: secret 1234, guess 1325 gives 1 bull, 2 cows (the 1 is a bull, the 3 and the 2 are cows)", "modes": "Mode", "tab_d": "Today's number", "tab_f": "Free play", "practice": "This is a practice game from another day. Nothing is saved.", "left": "Tries left", "rows": "Your guesses", "cur": "Your guess", "keypad": "Number keypad", "del": "Delete", "go": "Enter", "memo": "Notes", "memo_hint": "Tap to cycle through no mark, not in it and sure", "rem_on": "Show possible numbers left", "len": "Digits", "len3": "3 digits", "len4": "4 digits", "new": "New game", "fwin": "Solved", "fgames": "Played", "res_title": "Today's result", "ans": "Answer", "tries": "Tries", "streak": "Streak (days)", "record": "Record", "share": "Share result", "more": "Play more games", "next_in": "Next number in"},
+  "js": {"short": "{s} {bull}, {b} {cow}", "out": "nothing", "long": "{s} {bull}, {b} {cow}", "long_out": "nothing", "bull": ["bull", "bulls"], "cow": ["cow", "cows"], "row": "Guess {n}: {g}, {r}", "cur": "Typed: {v}", "need": "Type all {n} digits, then press Enter.", "again": "You already tried {g}. Try a different number.", "result": "{g}: {r}", "sep": ". ", "win": "Solved in {n} tries!", "win1": "Solved in 1 try!", "lose": "Out of tries. The number was {a}.", "rem": "Possible numbers left: {n}", "memo": ["no mark", "not in it", "sure"], "memo_lab": "Note for {d}: {m}", "key_m": ["", ", note: not in it", ", note: sure"], "tries_x": "Failed (X / 10)", "streak": "{n} now · best {b}", "record": "{w} solved · best {t} tries", "record_none": "{w} solved", "marks_ok": "Solved in {n} tries", "marks_x": "Not solved in 10 tries"}
+ },
+ "ja": {
+  "name": "ヒットアンドブロー（数当てゲーム）",
+  "one": "ヒットとブローのヒントで、同じ数字を使わない秘密の数を当てるゲーム。毎日みんな同じ数が1つ、チャンスは10回、答えを伏せた結果シェア、3桁・4桁の自由プレイ",
+  "title": "ヒットアンドブロー - 毎日1問の数当てゲーム、4桁の数を10回で当てよう",
+  "desc": "同じ数字を使わない4桁の秘密の数を10回以内に当てるゲームです。数字と位置が合っていればヒット、数字だけ合っていればブローです。毎日0時にみんな同じ新しい数が出て、結果は数字を伏せたままシェアできます。3桁・4桁の自由プレイもあります。",
+  "intro": "ヒットとブローのヒントをたよりに、隠れた数を10回以内に当ててください。今日の数はみんな同じなので、何回で当てたかを友だちと比べられます。",
+  "faq": [
+   ["遊び方を教えてください", "数字がすべて異なる秘密の数を当てるゲームです。数を入れると、数字も位置も合っている個数をヒット(H)、数字は含まれているが位置が違う個数をブロー(B)で教えてくれます。たとえば秘密の数が1234のときに1325と入れると、1は位置まで同じなのでヒット、3は秘密の数にあるが位置が違うのでブロー、2もあるが位置が違うのでブロー、5は含まれていないので何もなしです。結果は1ヒット2ブロー(1H 2B)で、4ヒットになれば正解です。秘密の数にも入れる数にも同じ数字は2回使わないので、入力済みの数字はキーパッドで押せなくなります。先頭が0でもよく、0123のような数も答えになります。"],
+   ["今日の数はいつ変わりますか", "毎日0時、お使いの端末の時刻で変わります。同じ日ならだれでも同じ数なので、何回で当てたかを友だちと比べられます。シェアする結果には色の丸だけが出て、数字は出ません。途中でページを閉じても入れた数は保存されるので、次に開くと続きから遊べます。"],
+   ["「残りの候補数」とは何ですか", "これまでのヒントにすべて当てはまり、まだ答えの可能性がある数の個数です。最初は4桁なら5040個、3桁なら720個で、数を入れるたびに減っていきます。1になれば答えは1つに絞られています。初期設定ではオフで、オンにするとこのブラウザが設定を覚えます。"],
+   ["何が保存されますか", "連続記録と最高連続記録、正解した日数と最少回数、最近60日の結果、今日のゲームで入れた数、「残りの候補数を表示」の設定だけを、このブラウザのローカルストレージに保存します。自由プレイは保存しません。どこにも送信せず、ブラウザのサイトデータを消すと一緒に消えます。"]
+  ],
+  "ui": {"how": "数字がすべて異なる秘密の数を10回以内に当ててください。数字と位置が合えばヒット(H)、数字だけ合えばブロー(B)です。", "how2": "例: 秘密の数が1234のとき1325と入れると1H 2B（1がヒット、3と2がブロー）", "modes": "モード", "tab_d": "今日の数", "tab_f": "自由プレイ", "practice": "ほかの日の数で練習中です。結果は保存されません。", "left": "残り", "rows": "入れた数", "cur": "入力中の数", "keypad": "数字キーパッド", "del": "1文字消す", "go": "決定", "memo": "メモ", "memo_hint": "押すたびに、なし、使われていない、確実の順に変わります", "rem_on": "残りの候補数を表示", "len": "桁数", "len3": "3桁", "len4": "4桁", "new": "新しいゲーム", "fwin": "正解", "fgames": "プレイ", "res_title": "今日の結果", "ans": "答え", "tries": "回数", "streak": "連続記録", "record": "記録", "share": "結果をシェア", "more": "新しいゲームをもっと遊ぶ", "next_in": "次の数まで"},
+  "js": {"short": "{s}H {b}B", "out": "なし", "long": "{s}ヒット{b}ブロー", "long_out": "ヒットもブローもなし", "row": "{n}回目: {g}、{r}", "cur": "入力: {v}", "need": "{n}桁すべて入れてから決定を押してください。", "again": "{g}はもう入れました。別の数を入れてください。", "result": "{g}: {r}", "sep": "。", "win": "正解！{n}回で当てました。", "lose": "チャンスを使い切りました。答えは{a}です。", "rem": "残りの候補 {n}", "memo": ["なし", "使われていない", "確実"], "memo_lab": "{d}のメモ: {m}", "key_m": ["", "、メモ: 使われていない", "、メモ: 確実"], "tries_x": "不正解 (X / 10)", "streak": "{n}日連続・最高{b}日", "record": "正解{w}日・最少{t}回", "record_none": "正解{w}日", "marks_ok": "{n}回で正解", "marks_x": "10回で当てられず"}
+ }
+}
