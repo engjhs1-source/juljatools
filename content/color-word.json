@@ -1,0 +1,272 @@
+{
+ "ko": {
+  "name": "색깔 글자 게임",
+  "one": "글자 말고 색을 고르는 스트룹 테스트. 오늘의 20문제로 시간 재기, 30초 모드, 친구와 시간 비교",
+  "title": "색깔 글자 게임 - 글자 말고 색을 고르는 스트룹 테스트, 매일 20문제",
+  "desc": "색 이름이 다른 색으로 쓰여 나옵니다. 지시에 따라 글자의 색이나 글자의 뜻을 최대한 빨리 고르세요. 매일 자정에 새 20문제가 나와 모두 같은 문제로 시간을 겨루고, 30초 동안 몇 개 맞히는지 도전하는 모드도 있습니다.",
+  "intro": "'파랑'이라는 글자가 빨간색으로 쓰여 있으면 생각보다 헷갈립니다. 지시를 보고 글자의 색이나 글자의 뜻을 빨리 고르세요. 오늘의 20문제는 모두에게 같아서 친구와 시간을 비교할 수 있습니다.",
+  "ui": {
+   "how": "위의 지시가 '글자 색'이면 글자가 칠해진 색을, '글자 뜻'이면 글자가 뜻하는 색을 아래에서 최대한 빨리 누르세요.",
+   "how2": "키보드: 1 2 3 4 (빨강, 파랑, 초록, 보라)",
+   "modes": "모드",
+   "tab_d": "오늘의 20문제",
+   "tab_t": "30초 모드",
+   "practice": "다른 날의 20문제로 연습하는 중입니다. 결과는 저장되지 않습니다.",
+   "prog": "문제",
+   "time": "시간",
+   "miss": "실수",
+   "left": "남은 시간",
+   "sec": "초",
+   "pts": "맞힘",
+   "rule": "지시",
+   "choices": "고를 색",
+   "cn": ["빨강", "파랑", "초록", "보라"],
+   "res_title": "오늘의 결과",
+   "total": "최종 기록",
+   "raw": "걸린 시간",
+   "miss_r": "실수 (벌점)",
+   "rank": "칭호",
+   "streak": "연속 기록",
+   "record": "역대 최고 기록",
+   "share": "결과 공유",
+   "retry": "연습으로 다시 하기",
+   "to_t": "30초 모드 하기",
+   "next_in": "다음 20문제까지",
+   "t_over": "30초 결과",
+   "t_pts": "맞힌 개수",
+   "t_best": "최고 기록",
+   "again": "다시 하기",
+   "share_t": "결과 공유"
+  },
+  "js": {
+   "sec": "{s}초",
+   "start": "시작",
+   "start_t": "30초 시작",
+   "go": "시작!",
+   "over": "끝!",
+   "prog": "{i} / {n}",
+   "rules": {"i": "글자 색", "m": "글자 뜻"},
+   "names": ["빨강", "파랑", "초록", "보라"],
+   "cl": ["빨강", "파랑", "초록", "보라"],
+   "say": "{r}. 글자 {w}, 색 {k}",
+   "fb_i": "아쉬워요. 글자 색은 {a}",
+   "fb_m": "아쉬워요. 글자 뜻은 {a}",
+   "lv_i": "처음에는 '글자 색'만 나와요",
+   "lv_m": "이제 '글자 뜻'도 나와요",
+   "combo": "{n}연속",
+   "miss_n": "{n}번 (+{p})",
+   "miss_0": "없음",
+   "streak": "{n}일 연속 · 최고 {b}일",
+   "ranks": [
+    "색 읽기 달인",
+    "눈이 아주 빨라요",
+    "꽤 날카로워요",
+    "몸풀기 끝",
+    "천천히 즐기는 중"
+   ],
+   "new_rec": "새 최고 기록입니다!",
+   "first": "첫 기록입니다!",
+   "prac_res": "연습이라서 이 결과는 저장하지 않았어요.",
+   "retry_res": "연습 결과입니다. 저장된 오늘의 기록은 {t}입니다.",
+   "cancel_hide": "다른 화면으로 넘어가서 이번 판은 취소했어요. 다시 시작하세요."
+  },
+  "faq": [
+   [
+    "어떻게 하는 게임인가요?",
+    "색 이름이 쓰인 글자 위에 지시가 나옵니다. '글자 색'이면 글자가 칠해진 색을 고르세요. 예를 들어 '파랑'이 빨간색으로 쓰여 있으면 정답은 빨강입니다. '글자 뜻'이면 글자가 뜻하는 색을 고르세요. 예를 들어 '초록'이 보라색으로 쓰여 있으면 정답은 초록입니다. 오늘의 20문제는 앞 10문제가 모두 '글자 색'이고 뒤 10문제에 '글자 뜻'이 섞이며, 30초 모드는 8개를 맞힌 뒤부터 '글자 뜻'이 나옵니다."
+   ],
+   [
+    "스트룹 효과가 뭔가요?",
+    "글을 읽는 일은 저절로 일어나기 때문에, 글자의 색을 말하려 할 때 글자의 뜻이 끼어들어 느려지거나 틀리기 쉽습니다. 1935년에 J. R. 스트룹이 처음 소개해서 스트룹 효과라고 부릅니다. 이 게임은 그 효과를 재미로 겪어 보는 놀이이며, 의학적 검사나 인지 능력 검사가 아닙니다."
+   ],
+   [
+    "시간과 벌점은 어떻게 계산하고, 오늘의 20문제는 언제 바뀌나요?",
+    "시작을 누르면 3, 2, 1을 센 뒤 첫 문제가 나오고, 그 순간부터 20번째 문제를 끝낼 때까지를 지금 쓰는 기기에서 잽니다. 틀리면 정답을 보여 주고 0.4초 동안 입력을 받지 않은 뒤 다음 문제로 넘어가며, 이 0.4초도 시간에 들어갑니다. 최종 기록은 걸린 시간에 실수 한 번마다 2초를 더한 값이고, 짧을수록 좋습니다. 20문제는 매일 자정(기기 시간 기준)에 바뀌고, 같은 날에는 누구에게나 같은 20문제가 같은 순서로 나옵니다. 그날 처음 끝까지 한 판만 저장되고, 그 뒤에는 같은 문제로 연습할 수 있습니다."
+   ],
+   [
+    "무엇이 저장되나요?",
+    "연속 기록과 최고 연속 기록, 최근 60일의 최종 기록, 오늘 기록의 걸린 시간과 실수 수, 역대 최고 기록, 30초 모드의 최고 기록만 이 브라우저의 로컬 저장소에 남깁니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다. 이 게임은 빨강, 파랑, 초록, 보라 네 가지 색을 구별할 수 있어야 풀 수 있어서, 색을 보는 방식에 따라 맞지 않을 수 있습니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Color word game",
+  "one": "Name the ink, not the word: the Stroop effect. Today's 20 rounds against the clock, a 30-second mode, compare times with friends",
+  "title": "Color word game - name the ink, not the word (Stroop effect test)",
+  "desc": "Color names appear printed in a different color. Following the rule shown, pick the ink color or the word's meaning as fast as you can. Everyone gets the same 20 rounds each day to race the clock, and a 30-second mode counts how many you get right.",
+  "intro": "The word Blue printed in red ink is harder to read than it looks. Check the rule, then pick the ink color or the word's meaning as fast as you can. Everyone gets the same 20 rounds each day, so you can compare times with friends.",
+  "ui": {
+   "how": "If the rule says Ink color, press the color the word is printed in. If it says Word meaning, press the color the word names.",
+   "how2": "Keyboard: 1 2 3 4 (red, blue, green, purple)",
+   "modes": "Mode",
+   "tab_d": "Today's 20",
+   "tab_t": "30 seconds",
+   "practice": "This is a practice run with another day's rounds. Nothing is saved.",
+   "prog": "Round",
+   "time": "Time",
+   "miss": "Mistakes",
+   "left": "Time left",
+   "sec": "s",
+   "pts": "Correct",
+   "rule": "Rule",
+   "choices": "Colors",
+   "cn": ["Red", "Blue", "Green", "Purple"],
+   "res_title": "Today's result",
+   "total": "Final time",
+   "raw": "Time taken",
+   "miss_r": "Mistakes (penalty)",
+   "rank": "Title",
+   "streak": "Streak (days)",
+   "record": "All-time best",
+   "share": "Share result",
+   "retry": "Play again for practice",
+   "to_t": "Try 30 seconds",
+   "next_in": "Next 20 rounds in",
+   "t_over": "30-second result",
+   "t_pts": "Correct",
+   "t_best": "Best",
+   "again": "Play again",
+   "share_t": "Share result"
+  },
+  "js": {
+   "sec": "{s} s",
+   "start": "Start",
+   "start_t": "Start 30 seconds",
+   "go": "Go!",
+   "over": "Time's up",
+   "prog": "{i} / {n}",
+   "rules": {"i": "Ink color", "m": "Word meaning"},
+   "names": ["Red", "Blue", "Green", "Purple"],
+   "cl": ["red", "blue", "green", "purple"],
+   "say": "{r}. Word {w}, ink {k}",
+   "fb_i": "Not quite. The ink is {a}",
+   "fb_m": "Not quite. The word says {a}",
+   "lv_i": "At first the rule is always Ink color",
+   "lv_m": "Word meaning is in the mix now",
+   "combo": "{n} in a row",
+   "miss_n": "{n} (+{p})",
+   "miss_0": "None",
+   "streak": "{n} now · best {b}",
+   "ranks": [
+    "Color master",
+    "Very quick eyes",
+    "Pretty sharp",
+    "Nicely warmed up",
+    "Taking it easy"
+   ],
+   "new_rec": "New all-time best!",
+   "first": "Your first record!",
+   "prac_res": "This was practice, so the result was not saved.",
+   "retry_res": "Practice run. Today's saved result is still {t}.",
+   "cancel_hide": "You left the page, so this game was cancelled. Start again."
+  },
+  "faq": [
+   [
+    "How do I play?",
+    "A color name appears with a rule above it. For Ink color, pick the color the word is printed in: if Blue is printed in red, the answer is red. For Word meaning, pick the color the word names: if Green is printed in purple, the answer is green. In today's 20 the first 10 rounds are all Ink color and the last 10 mix in Word meaning. In the 30-second mode Word meaning joins after 8 correct answers."
+   ],
+   [
+    "What is the Stroop effect?",
+    "Reading happens automatically, so when you try to name the ink color, the word gets in the way and slows you down or trips you up. J. R. Stroop first described it in 1935, which is why it carries his name. This is a game for fun, not a medical or cognitive test."
+   ],
+   [
+    "How are the time and the penalty counted, and when do today's rounds change?",
+    "After you press start, a 3, 2, 1 countdown runs and then the first round appears. The time runs from that moment until you finish round 20, measured on this device. A wrong answer shows the right color, ignores input for 0.4 s and then moves on, and those 0.4 s count as time. Your final time is the time taken plus 2 seconds for each mistake, and lower is better. The 20 rounds change at midnight by your device's clock, and everyone gets the same 20 in the same order on the same day. Only your first completed run of the day is saved. After that you can practise with the same rounds."
+   ],
+   [
+    "What is stored?",
+    "Only your streak and best streak, your final times of the last 60 days, the time and mistakes of today's run, your all-time best and your best 30-second score. They stay in this browser's local storage, are never sent anywhere, and are removed when you clear the site data. The game depends on telling red, blue, green and purple apart, so it may not suit some kinds of color vision."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "色と文字のゲーム",
+  "one": "文字ではなく色を答える、ストループ効果のゲーム。今日の20問でタイム計測、30秒モード、友だちとタイムを比べる",
+  "title": "色と文字のゲーム - 文字ではなく色を答えるストループ効果の脳トレ、毎日20問",
+  "desc": "色の名前が別の色で書かれて出ます。指示に合わせて、文字の色か文字の意味をできるだけ早く選んでください。毎日0時に新しい20問が出てみんな同じ問題でタイムを競えるほか、30秒で何問正解できるかに挑戦するモードもあります。",
+  "intro": "「あお」という文字が赤で書かれていると、思ったより迷います。指示を見て、文字の色か文字の意味をすばやく選んでください。今日の20問はみんな同じなので、友だちとタイムを比べられます。",
+  "ui": {
+   "how": "上の指示が「文字の色」なら文字が塗られている色を、「文字の意味」なら文字が表す色を、下からできるだけ早く押してください。",
+   "how2": "キーボード: 1 2 3 4（あか、あお、みどり、むらさき）",
+   "modes": "モード",
+   "tab_d": "今日の20問",
+   "tab_t": "30秒モード",
+   "practice": "別の日の20問で練習中です。結果は保存されません。",
+   "prog": "問題",
+   "time": "タイム",
+   "miss": "ミス",
+   "left": "残り",
+   "sec": "秒",
+   "pts": "正解",
+   "rule": "指示",
+   "choices": "選ぶ色",
+   "cn": ["あか", "あお", "みどり", "むらさき"],
+   "res_title": "今日の結果",
+   "total": "最終タイム",
+   "raw": "かかった時間",
+   "miss_r": "ミス（ペナルティ）",
+   "rank": "称号",
+   "streak": "連続記録",
+   "record": "歴代ベスト",
+   "share": "結果をシェア",
+   "retry": "練習でもう一度",
+   "to_t": "30秒モードへ",
+   "next_in": "次の20問まで",
+   "t_over": "30秒の結果",
+   "t_pts": "正解数",
+   "t_best": "ベスト",
+   "again": "もう一度",
+   "share_t": "結果をシェア"
+  },
+  "js": {
+   "sec": "{s}秒",
+   "start": "スタート",
+   "start_t": "30秒スタート",
+   "go": "スタート！",
+   "over": "終了！",
+   "prog": "{i} / {n}",
+   "rules": {"i": "文字の色", "m": "文字の意味"},
+   "names": ["あか", "あお", "みどり", "むらさき"],
+   "cl": ["あか", "あお", "みどり", "むらさき"],
+   "say": "{r}。文字は{w}、色は{k}",
+   "fb_i": "残念。文字の色は{a}",
+   "fb_m": "残念。文字の意味は{a}",
+   "lv_i": "はじめは「文字の色」だけです",
+   "lv_m": "「文字の意味」も出るようになりました",
+   "combo": "{n}連続",
+   "miss_n": "{n}回（+{p}）",
+   "miss_0": "なし",
+   "streak": "{n}日連続 · 最高{b}日",
+   "ranks": [
+    "色読みの達人",
+    "目がとても速い",
+    "なかなか鋭い",
+    "準備運動完了",
+    "マイペース"
+   ],
+   "new_rec": "歴代ベストを更新しました！",
+   "first": "はじめての記録です！",
+   "prac_res": "練習なので、この結果は保存していません。",
+   "retry_res": "練習の結果です。保存された今日の記録は{t}のままです。",
+   "cancel_hide": "ほかの画面に移ったので、このゲームは取り消しました。もう一度スタートしてください。"
+  },
+  "faq": [
+   [
+    "どんなゲームですか？",
+    "色の名前が書かれた文字の上に指示が出ます。「文字の色」なら、文字が塗られている色を選びます。たとえば「あお」が赤で書かれていれば正解はあかです。「文字の意味」なら、文字が表す色を選びます。たとえば「みどり」がむらさきで書かれていれば正解はみどりです。今日の20問は前半10問がすべて「文字の色」で、後半10問に「文字の意味」が混ざります。30秒モードは8問正解すると「文字の意味」も出るようになります。"
+   ],
+   [
+    "ストループ効果とは何ですか？",
+    "文字を読むことは自動的に起きるので、文字の色を答えようとすると文字の意味がじゃまをして、遅くなったりまちがえたりしやすくなります。1935年にJ. R. ストループが初めて報告したため、ストループ効果と呼ばれます。これは遊びのゲームで、医学的な検査や認知機能の検査ではありません。"
+   ],
+   [
+    "タイムとペナルティはどう数えますか？今日の20問はいつ変わりますか？",
+    "スタートを押すと3、2、1と数えてから1問目が出ます。その瞬間から20問目を終えるまでを、お使いの端末で測ります。まちがえると正解を表示し、0.4秒入力を受け付けずに次の問題へ進みます。この0.4秒もタイムに入ります。最終タイムはかかった時間にミス1回につき2秒を足したもので、短いほど良い記録です。20問は毎日0時に端末の時刻で変わり、同じ日なら誰でも同じ20問が同じ順番で出ます。保存するのはその日はじめて最後までプレイした1回だけで、そのあとは同じ問題で練習できます。"
+   ],
+   [
+    "何が保存されますか？",
+    "連続記録と最高連続記録、最近60日の最終タイム、今日の記録のかかった時間とミス数、歴代ベスト、30秒モードのベストだけを、このブラウザのローカルストレージに保存します。どこにも送信せず、ブラウザのサイトデータを消去すると一緒に消えます。このゲームは赤、青、緑、紫の4色を見分けられることが前提なので、色の見え方によっては向かない場合があります。"
+   ]
+  ]
+ }
+}
