@@ -295,7 +295,15 @@ function updateStats(stats,day,marks){var s=stats&&typeof stats==='object'?stats
 function rank(lang,score){score=+score||0;return score>=10?3:score>=8?2:score>=5?1:0}
 function survivalOrder(lang,seed){return shuffle(ITEMS[lang].map(function(_,i){return i}),rng(seed))}
 
-var API={ITEMS:ITEMS,full:full,rng:rng,dayNumber:dayNumber,dailySet:dailySet,options:options,mark:mark,shareText:shareText,updateStats:updateStats,rank:rank,survivalOrder:survivalOrder};
+// 오늘의 문제를 다 푼 뒤의 추가 연습: 오늘(또는 연습 중인 날)의 문항을 빼고 n개를 고른다.
+// 바로 앞 추가 연습의 문항(prev)은 될 수 있는 한 피한다. rnd 를 주면 그 난수로 (같은 rnd → 같은 결과)
+function extraSet(lang,exclude,prev,rnd,n){n=n||N;var r=typeof rnd==='function'?rnd:Math.random,ex={},pv={},fresh=[],stale=[];
+ (exclude||[]).forEach(function(x){ex[x]=1});(prev||[]).forEach(function(x){pv[x]=1});
+ var pool=ITEMS[lang].map(function(_,i){return i}).filter(function(i){return !ex[i]});shuffle(pool,r);
+ pool.forEach(function(x){(pv[x]?stale:fresh).push(x)});
+ return fresh.concat(stale).slice(0,n)}
+
+var API={extraSet:extraSet,ITEMS:ITEMS,full:full,rng:rng,dayNumber:dayNumber,dailySet:dailySet,options:options,mark:mark,shareText:shareText,updateStats:updateStats,rank:rank,survivalOrder:survivalOrder};
 if(typeof module!=='undefined'){module.exports=API;return}
 if(!document.body)return;
 
@@ -304,6 +312,8 @@ var JT=window.JT,T=window.T.pq,L=document.documentElement.lang,$=function(i){ret
 var IT=ITEMS[L],J=JOIN[L]||'',sEl=$('pq-s'),OB=[0,1,2,3].map(function(k){return $('pq-o'+k)}),fbEl=$('pq-fb'),nx=$('pq-nx');
 var KEY='pq-'+L,store=load(),SEC=10;
 var mode='d',D=null,S=null,cur=null,auto=0,clock=0;
+// 추가 연습: base 오늘(또는 ?day)의 끝난 세트, D 는 추가 연습 세트 (아무것도 저장하지 않는다)
+var base=null,lastExtra=null,PRAC0=$('pq-prac').textContent,RES0=document.querySelector('#pq-res .ip-h').textContent,LIST0=$('pq-list').previousElementSibling.textContent;
 var practice=(function(){try{var v=new URLSearchParams(location.search).get('day');return v!=null&&/^-?\d+$/.test(v)?+v:null}catch(_){return null}})();
 var URL_=(function(){var c=document.querySelector('link[rel=canonical]');return c?c.href:location.href.split('?')[0]})();
 function fill(t,o){return String(t).replace(/\{(\w+)\}/g,function(m,k){return o[k]==null?m:o[k]})}
@@ -337,26 +347,39 @@ function focusPlay(){focusEl(sEl)}
 
 // ---- 오늘의 열 문제 ----
 function initDaily(){var day=practice!=null?practice:today();
- D={day:day,set:dailySet(L,day),i:0,marks:[],picks:[],cur:null};
- var done=practice==null&&store.days&&store.days[day];
- if(done){D.marks=String(store.days[day]).split('').slice(0,N);D.i=N;D.stored=true}}
+ D={day:day,set:dailySet(L,day),i:0,marks:[],picks:[],cur:null};base=null;
+ if(practice!=null)return;
+ var done=store.days&&store.days[day],p=store.cur;
+ if(done){D.marks=String(store.days[day]).split('').slice(0,N);D.i=N;D.stored=true}
+ // 풀다 만 오늘의 문제: 끝낸 문제 다음부터 이어서 (다른 날의 것은 버린다). p: 문제마다 고른 문항 번호 (틀린 문제의 '내가 고른 답'용)
+ else if(p&&typeof p==='object'&&p.d===day){var m=String(p.m||'').replace(/[^ax]/g,'').slice(0,N).split('').filter(Boolean);
+  D.marks=m;D.i=m.length;D.resumed=m.length>0&&m.length<N;
+  if(Array.isArray(p.p))D.picks=p.p.slice(0,m.length).map(function(x){return typeof x==='number'&&IT[x]?x:null});
+  if(D.i>=N)commit();return}
+ if('cur' in store){delete store.cur;save()}}
+// 문제를 하나 끝낼 때마다 오늘의 진행 상황을 남긴다 (다 풀면 commit 이 cur 를 버린다)
+function saveProgress(){if(D.stored||D.extra||practice!=null)return;
+ if(D.marks.length>=N){commit();return}
+ store.cur={d:D.day,m:D.marks.join(''),p:D.picks.slice(0,D.marks.length).map(function(x){return x==null?-1:x})};save()}
 function startQ(){if(D.i>=N){result();return}
- D.cur=newQ(D.set[D.i],D.day*100+D.i);cur=D.cur;render();progress()}
+ D.cur=newQ(D.set[D.i],D.extra?rseed():D.day*100+D.i);cur=D.cur;render();progress()}
 function progress(){$('pq-prog').textContent=fill(T.prog,{i:Math.min(D.i+1,N),n:N});
  var dots=$('pq-dots').children;for(var j=0;j<dots.length;j++)dots[j].className=D.marks[j]?'m-'+D.marks[j]:(j===D.i?'now':'')}
-function commit(){if(D.stored||practice!=null)return;var o=updateStats(store,D.day,D.marks);o.sbest=store.sbest;store=o;save();D.stored=true}
+function commit(){if(D.stored||D.extra||practice!=null)return;var o=updateStats(store,D.day,D.marks);o.sbest=store.sbest;store=o;save();D.stored=true}
 function answerD(k){var ok=k===right(cur);cur.chosen=k;D.marks.push(mark(ok));D.picks[D.i]=cur.opts[k];render();feedback(ok?'ok':'no');progress();
- if(ok)snd('pop');if(D.marks.length>=N)commit();
+ if(ok)snd('pop');saveProgress();
  nx.textContent=D.marks.length>=N?T.to_res:T.next;nx.hidden=false;focusEl(nx)}
 function nextD(){if(!D.cur||D.cur.chosen==null)return;D.i++;if(D.i>=N){result();return}startQ();focusPlay()}
-function result(){clearTimeout(auto);commit();
- show('pq-play',false);show('pq-res',true);show('pq-bar',false);
+function result(){clearTimeout(auto);commit();var x=!!D.extra;
+ show('pq-play',false);show('pq-res',true);show('pq-bar',false);pracNote();
  var n=D.marks.filter(function(x){return x==='a'}).length;
  $('pq-marks').textContent=D.marks.map(function(x){return EMO[x]||EMO.x}).join('');
  $('pq-marks').setAttribute('aria-label',fill(T.marks_label,{n:n}));
  $('pq-score').textContent=n+' / '+N;$('pq-rank').textContent=T.ranks[rank(L,n)];
  $('pq-streak').textContent=fill(T.streak,{n:streakNow(),b:store.best||0});
- show('pq-next-w',practice==null);
+ // 추가 연습: 공유·연속 기록·자정까지 시계는 숨긴다
+ show('pq-next-w',!x&&practice==null);$('pq-streak').parentNode.hidden=x;show('pq-share',!x);show('pq-today',x);
+ document.querySelector('#pq-res .ip-h').textContent=x?T.extra_title:RES0;$('pq-list').previousElementSibling.textContent=x?T.extra_list:LIST0;
  // 틀린 문제를 먼저
  var ol=$('pq-list'),ord=D.set.map(function(idx,i){return i});ol.textContent='';
  ord.sort(function(x,y){return ((D.marks[x]==='a')-(D.marks[y]==='a'))||x-y});
@@ -365,8 +388,8 @@ function result(){clearTimeout(auto);commit();
   proverb(s,q,true);li.appendChild(s);li.appendChild(el('p','pq-lw',q.why));
   if(!ok&&p!=null&&IT[p])li.appendChild(el('p','pq-lb',fill(T.picked,{b:IT[p].b})));ol.appendChild(li)});
  if(n===N&&!D.partied){D.partied=true;if(!D.fromLoad){JT.confetti($('pq-marks'));snd('win')}}
- countdown();clearInterval(clock);if(practice==null)clock=setInterval(countdown,1000);
- if(!D.fromLoad)try{focusEl($('pq-share'));$('pq-res').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'nearest'})}catch(_){}
+ clearInterval(clock);if(!x){countdown();if(practice==null)clock=setInterval(countdown,1000)}
+ if(!D.fromLoad)try{focusEl($(x?'pq-more':'pq-share'));$('pq-res').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'nearest'})}catch(_){}
  D.fromLoad=false}
 function streakNow(){var t=today();return (store.last===t||store.last===t-1)?(store.streak||0):0}
 function pad(n){return (n<10?'0':'')+n}
@@ -374,8 +397,16 @@ function countdown(){var now=new Date(),mid=new Date(now.getFullYear(),now.getMo
  $('pq-next').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
  // 자정이 지나면 새 문제로
  if(practice==null&&mode==='d'&&D&&D.i>=N&&today()!==D.day){clearInterval(clock);initDaily();enterDaily()}}
+// 연습 안내: ?day 연습이면 원래 글, 추가 연습이면 기록되지 않는다는 글
+function pracNote(){var x=!!(D&&D.extra);$('pq-prac').textContent=x?T.extra_note:PRAC0;show('pq-prac',x||practice!=null)}
+// ---- 추가 연습 ----
+function startExtra(){clearTimeout(auto);clearInterval(clock);if(!D.extra)base=D;
+ var prev=D.extra?D.set:lastExtra;
+ D={day:base.day,set:extraSet(L,base.set,prev),i:0,marks:[],picks:[],cur:null,extra:true};lastExtra=D.set;
+ enterDaily();focusPlay()}
+function leaveExtra(){if(D&&D.extra&&base){clearTimeout(auto);D=base;base=null}}
 function enterDaily(){show('pq-sstart',false);show('pq-sres',false);show('pq-sbar',false);show('pq-time',false);show('pq-dbar',true);
- show('pq-prac',practice!=null);
+ pracNote();
  if(D.i>=N){D.fromLoad=D.fromLoad||D.stored;result();return}
  show('pq-res',false);show('pq-bar',true);show('pq-play',true);
  if(D.cur&&D.cur.idx===D.set[D.i]){cur=D.cur;render();progress();
@@ -440,10 +471,13 @@ document.addEventListener('keydown',function(e){
 $('pq-start').addEventListener('click',startSurv);
 $('pq-again').addEventListener('click',startSurv);
 $('pq-to-s').addEventListener('click',function(){setMode('s');focusEl($('pq-start'))});
-$('pq-share').addEventListener('click',function(){share(shareText(L,D.day,D.marks,URL_))});
+$('pq-share').addEventListener('click',function(){if(!D.extra)share(shareText(L,D.day,D.marks,URL_))});
+$('pq-more').addEventListener('click',startExtra);
+$('pq-today').addEventListener('click',function(){leaveExtra();D.fromLoad=true;result();focusEl($('pq-more'))});
 $('pq-share-s').addEventListener('click',function(){share(fill(T.share_s,{n:S?S.pts:0,url:URL_}))});
 function setMode(m){if(m===mode&&cur)return;
  if(mode==='s'&&m!=='s')stopSurv();
+ if(m!==mode)leaveExtra(); // 다른 탭으로 가면 추가 연습은 버린다
  mode=m;$('pq-tab-d').setAttribute('aria-pressed',m==='d'?'true':'false');$('pq-tab-s').setAttribute('aria-pressed',m==='s'?'true':'false');
  fbEl.textContent='';fbEl.className='pq-fb';nx.hidden=true;
  if(m==='d')enterDaily();else enterSurv()}
@@ -458,8 +492,10 @@ function copy(text){var done=function(){JT.toast(window.T.copied)};
   document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(_){}t.remove()}}
 
 initDaily();D.fromLoad=D.stored;enterDaily();
+if(D.resumed&&D.i<N){fbEl.textContent=T.resumed;fbEl.className='pq-fb';D.resumed=false}
 window.__pq={state:function(){var playing=!$('pq-play').hidden&&!!cur;
   return {mode:mode,i:cur?cur.idx:null,pos:mode==='d'?(D?D.i:0):(S?S.p-1:0),opts:cur?cur.opts.slice():[],correct:cur?right(cur):null,answered:!!(cur&&cur.chosen!=null),playing:playing,
-   lives:S?S.lives:null,pts:S?S.pts:null,run:!!(S&&S.run),marks:D?D.marks.slice():[],day:D?D.day:null,practice:practice,store:JSON.parse(JSON.stringify(store))}},
+   lives:S?S.lives:null,pts:S?S.pts:null,run:!!(S&&S.run),marks:D?D.marks.slice():[],day:D?D.day:null,practice:practice,store:JSON.parse(JSON.stringify(store)),
+   extra:!!(D&&D.extra),index:D?D.i:0}},
  items:IT,choose:choose,next:next};
 })();
