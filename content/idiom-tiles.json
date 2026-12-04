@@ -1,0 +1,47 @@
+{
+ "ko": {
+  "name": "사자성어 맞추기",
+  "one": "뜻을 보고 글자 조각을 골라 사자성어 완성하기. 매일 새 5문제, 문제마다 한자와 뜻, 원하는 만큼 자유 연습",
+  "title": "사자성어 맞추기 - 뜻 보고 맞히는 사자성어 퀴즈, 매일 새 5문제",
+  "desc": "고생 끝에 즐거운 날이 온다는 뜻의 사자성어는? 뜻을 보고 글자 조각 8개 가운데 4개를 순서대로 골라 사자성어를 완성하는 퀴즈입니다. 매일 자정에 새 5문제가 나오고, 문제마다 한자와 뜻을 함께 보여 줍니다. 자유 연습은 횟수 제한이 없습니다.",
+  "intro": "뜻풀이를 보고 글자 조각을 순서대로 눌러 사자성어를 완성해 보세요. 오늘의 5문제는 모두에게 같아서 결과를 친구와 비교할 수 있습니다.",
+  "faq": [
+   ["어떻게 풀고 결과는 어떻게 매기나요?", "뜻을 보고 글자 조각 8개 가운데 맞는 4개를 순서대로 누릅니다. 채운 칸을 누르면 조각이 제자리로 돌아갑니다. 네 칸을 다 채우면 바로 채점해서 맞은 칸은 그대로 두고 틀린 칸만 비우며, 한 문제에 세 번까지 틀릴 수 있습니다. 힌트 없이 한 번에 맞히면 🟩, 힌트를 쓰거나 다시 해서 맞히면 🟨, 세 번 틀리거나 건너뛰면 ⬜입니다."],
+   ["사자성어는 어디서 골랐나요?", "널리 쓰이는 익숙한 사자성어 80개를 골랐습니다. 한글과 한자는 표준국어대사전의 표제어 형태를 그대로 따르고, 뜻풀이는 쉬운 말로 직접 썼습니다. 변형된 표기나 비슷한 뜻의 다른 사자성어는 정답으로 받지 않습니다."],
+   ["오늘의 문제는 언제 바뀌나요?", "매일 자정, 지금 쓰는 기기의 시간 기준으로 바뀝니다. 같은 날에는 누구에게나 같은 5문제가 나오므로 친구와 결과를 비교할 수 있습니다. 다 풀지 못하고 페이지를 닫아도 끝낸 문제까지는 저장되어, 다시 열면 다음 문제부터 이어서 풀 수 있습니다."],
+   ["무엇이 저장되나요?", "연속 기록과 최고 연속 기록, 최근 60일의 결과, 오늘 풀다 만 문제의 진행 상황만 이 브라우저의 로컬 저장소에 남깁니다. 자유 연습은 저장하지 않습니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다."]
+  ],
+  "ui": {"how": "뜻을 보고 아래 글자 조각을 순서대로 눌러 빈칸을 채우세요. 다 채우면 바로 채점하고, 한 문제에 세 번까지 틀릴 수 있습니다.", "how2": "예: 고생 끝에 즐거운 날이 온다 → 고진감래", "modes": "모드", "tab_d": "오늘의 5문제", "tab_f": "자유 연습", "practice": "다른 날의 문제로 연습하는 중입니다. 결과는 저장되지 않습니다.", "clue": "뜻", "slots": "정답 칸", "tiles": "글자 조각", "hint": "힌트", "clear": "모두 빼기", "skip": "모르겠어요", "next": "다음 문제", "f_n": "맞힌 문제", "f_tot": "푼 문제", "res_title": "오늘의 결과", "score": "맞힌 문제", "streak": "연속 기록", "share": "결과 공유", "more": "새 문제 더 풀기", "next_in": "다음 문제까지", "list": "오늘의 사자성어"},
+  "js": {"prog": "{i} / {n}", "slot": "{n}칸 중 {k}번째 칸: {t}", "blank": "빈칸", "locked": "고정됨", "used": "사용함", "hint": "힌트 ({n})", "praise": ["정답!", "맞았어요!", "좋아요!"], "wrong": "{n}칸 중 {r}칸이 맞았습니다. {left}번 더 틀릴 수 있어요.", "last": "이번에도 틀렸습니다.", "reveal": "정답은 {a}입니다.", "to_res": "결과 보기", "marks_label": "5문제 중 {n}문제 맞힘", "streak": "{n}일 연속 · 최고 {b}일", "tags": {"a": "한 번에 맞힘", "b": "맞힘", "x": "못 맞힘"}}
+ },
+ "en": {
+  "name": "Idiom builder",
+  "one": "Read the meaning and build the English idiom from word tiles. 5 new idioms every day, each shown with its meaning, and free practice with as many as you like",
+  "title": "Idiom builder - guess the English idiom from its meaning, 5 new every day",
+  "desc": "Which idiom means something that is very easy to do? Read the meaning and tap the right word tiles in order to build the idiom. A new set of 5 common English idioms every day at midnight, plus unlimited free practice. Your streak stays in this browser.",
+  "intro": "Read the meaning and tap the word tiles in the right order to build the idiom. Everyone gets the same 5 idioms each day, so you can compare results with friends.",
+  "faq": [
+   ["How do I play, and how are results marked?", "Read the meaning, then tap the right words from the 8 tiles in order. Tap a filled slot to send its word back. When every slot is filled the answer is checked at once: right words stay in place and wrong ones go back to the tray. You can miss 3 times per idiom. Solving it on the first try without a hint gives 🟩, solving it after a hint or a miss gives 🟨, and missing 3 times or skipping gives ⬜."],
+   ["Where do the idioms come from?", "We picked 80 common idioms that most adult native speakers know, in the standard form found in mainstream dictionaries, all in lower case and without punctuation. The meanings are written in plain words. Variations and other idioms with a similar meaning are not accepted."],
+   ["When does the daily set change?", "At midnight, in your own local time. Everyone gets the same 5 idioms on the same day, so you can compare results with friends. If you stop halfway, the idioms you finished are kept, and when you come back you continue with the next one."],
+   ["What is stored?", "Only your streak, your best streak, the results of the last 60 days and your progress on today's unfinished set, kept in this browser's local storage. Free practice is not stored. Nothing is sent anywhere, and clearing the site data in your browser removes it."]
+  ],
+  "ui": {"how": "Read the meaning and tap the word tiles in order to fill the slots. The answer is checked when every slot is filled, and you can miss 3 times per idiom.", "how2": "Example: something that is very easy to do → piece of cake", "modes": "Mode", "tab_d": "Today's 5", "tab_f": "Free practice", "practice": "This is a practice set from another day. Nothing is saved.", "clue": "Meaning", "slots": "Answer slots", "tiles": "Word tiles", "hint": "Hint", "clear": "Clear", "skip": "Skip", "next": "Next idiom", "f_n": "Solved", "f_tot": "Played", "res_title": "Today's result", "score": "Solved", "streak": "Streak (days)", "share": "Share result", "more": "Play more idioms", "next_in": "Next set in", "list": "Today's idioms"},
+  "js": {"prog": "{i} / {n}", "slot": "Slot {k} of {n}: {t}", "blank": "empty", "locked": "locked", "used": "used", "hint": "Hint ({n})", "praise": ["Correct!", "Nice!", "Got it!"], "wrong": "{r} of {n} words are right. Misses left: {left}.", "last": "Not this time either.", "reveal": "The answer was {a}.", "to_res": "See result", "marks_label": "{n} of 5 solved", "streak": "{n} now · best {b}", "tags": {"a": "First try", "b": "Solved", "x": "Missed"}}
+ },
+ "ja": {
+  "name": "四字熟語パズル",
+  "one": "意味を見て漢字のタイルを並べ、四字熟語を完成させるパズル。毎日新しい5問、読みと意味つき、好きなだけ解ける自由練習",
+  "title": "四字熟語パズル - 意味から当てる四字熟語クイズ、毎日5問",
+  "desc": "一つのことをして二つの得をすることを表す四字熟語は？意味を見て8枚の漢字タイルから4枚を順番に選び、四字熟語を完成させるパズルです。毎日0時に新しい5問が出て、答えには読みと意味がつきます。自由練習は何問でも解けます。",
+  "intro": "意味を見て、漢字のタイルを正しい順番に押して四字熟語を完成させてください。今日の5問はみんな同じなので、結果を友だちと比べられます。",
+  "faq": [
+   ["遊び方と結果のつけ方を教えてください", "意味を見て、8枚の漢字タイルから正しい4枚を順番に押します。埋めたマスを押すとタイルは元の場所に戻ります。4マスがすべて埋まるとすぐに答え合わせをし、合っているマスはそのまま残して、まちがったマスだけを空けます。1問3回までまちがえられます。ヒントなしで1回で当てると🟩、ヒントを使ったりやり直したりして当てると🟨、3回まちがえるかスキップすると⬜です。"],
+   ["四字熟語はどこから選んでいますか", "よく使われるなじみのある四字熟語を80個選びました。表記と読みは一般的な国語辞典の見出しの形に合わせ、漢字は常用漢字の字体を使っています。意味はやさしい言葉で書きました。別の表記や、意味の似たほかの四字熟語は正解になりません。"],
+   ["今日の問題はいつ変わりますか", "毎日0時、お使いの端末の時刻で変わります。同じ日ならだれでも同じ5問なので、友だちと結果を比べられます。途中でページを閉じても解き終えた問題までは保存され、次に開くと続きの問題から再開できます。"],
+   ["何が保存されますか", "連続記録と最高連続記録、最近60日の結果、途中まで解いた今日の問題の進み具合だけを、このブラウザのローカルストレージに保存します。自由練習は保存しません。どこにも送信せず、ブラウザのサイトデータを消すと一緒に消えます。"]
+  ],
+  "ui": {"how": "意味を見て、下の漢字タイルを順番に押してマスを埋めてください。すべて埋まると答え合わせをし、1問3回までまちがえられます。", "how2": "例: 一つのことをして二つの得をすること → 一石二鳥", "modes": "モード", "tab_d": "今日の5問", "tab_f": "自由練習", "practice": "ほかの日の問題で練習中です。結果は保存されません。", "clue": "意味", "slots": "答えのマス", "tiles": "漢字タイル", "hint": "ヒント", "clear": "全部戻す", "skip": "わからない", "next": "次の問題", "f_n": "正解", "f_tot": "挑戦", "res_title": "今日の結果", "score": "正解", "streak": "連続記録", "share": "結果をシェア", "more": "新しい問題をもっと解く", "next_in": "次の問題まで", "list": "今日の四字熟語"},
+  "js": {"prog": "{i} / {n}", "slot": "{n}マス中{k}番目のマス: {t}", "blank": "空き", "locked": "固定", "used": "使用済み", "hint": "ヒント ({n})", "praise": ["正解！", "お見事！", "その通り！"], "wrong": "{n}マス中{r}マスが正解です。あと{left}回まちがえられます。", "last": "今回もちがいました。", "reveal": "答えは{a}でした。", "to_res": "結果を見る", "marks_label": "5問中{n}問正解", "streak": "{n}日連続・最高{b}日", "tags": {"a": "1回で正解", "b": "正解", "x": "不正解"}}
+ }
+}
