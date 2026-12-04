@@ -288,7 +288,7 @@ def body(tool, u):
 <section class="wq-res" id="wq-res" hidden><h2 class="ip-h">{u["res_title"]}</h2><p class="wq-prac" id="wq-prac" hidden>{u["practice"]}</p>
 <div class="wq-marks" id="wq-marks" role="img"></div><div class="stats">{stat("wq-score", u["score"])}{stat("wq-streak", u["streak"])}</div>
 <p class="sub">{u["answers"]}</p><ol class="wq-ans" id="wq-ans"></ol>
-<div class="row"><button type="button" class="btn" id="wq-share">{u["share"]}</button><button type="button" class="btn ghost" id="wq-to-t">{u["to_t"]}</button></div>
+<div class="row"><button type="button" class="btn" id="wq-share">{u["share"]}</button><button type="button" class="btn" id="wq-more">{u["more"]}</button><button type="button" class="btn ghost" id="wq-to-t">{u["to_t"]}</button><button type="button" class="btn ghost" id="wq-today" hidden>{u["today"]}</button></div>
 <p class="meta" id="wq-next-w">{u["next_in"]} <b class="wq-clock" id="wq-next" role="timer">--:--:--</b></p></section>
 <section class="wq-res" id="wq-tres" hidden><h2 class="ip-h">{u["t_over"]}</h2><div class="stats">{stat("wq-tpts", u["t_pts"])}{stat("wq-tbest", u["t_best"])}</div>
 <p class="wq-rec" id="wq-trec" hidden></p><div class="row"><button type="button" class="btn" id="wq-again">{u["again"]}</button><button type="button" class="btn ghost" id="wq-share-t">{u["share_t"]}</button></div></section>
@@ -309,7 +309,7 @@ def body(tool, u):
 <div class="wr-start" id="wr-sstart" hidden><p>{u["s_intro"]}</p><button type="button" class="btn" id="wr-start">{u["start"]}</button></div>
 <section class="wr-res" id="wr-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
 <div class="wr-marks" id="wr-marks" role="img"></div><div class="stats">{stat("wr-score", u["score"])}{stat("wr-rank", u["rank"])}{stat("wr-streak", u["streak"])}</div>
-<div class="row"><button type="button" class="btn" id="wr-share">{u["share"]}</button><button type="button" class="btn ghost" id="wr-to-s">{u["to_s"]}</button></div>
+<div class="row"><button type="button" class="btn" id="wr-share">{u["share"]}</button><button type="button" class="btn" id="wr-more">{u["more"]}</button><button type="button" class="btn ghost" id="wr-to-s">{u["to_s"]}</button><button type="button" class="btn ghost" id="wr-today" hidden>{u["today"]}</button></div>
 <p class="meta" id="wr-next-w">{u["next_in"]} <b class="wr-clock" id="wr-next" role="timer">--:--:--</b></p>
 <p class="sub">{u["list"]}</p><ol class="wr-list" id="wr-list"></ol></section>
 <section class="wr-res" id="wr-sres" hidden><h2 class="ip-h">{u["s_over"]}</h2><div class="stats">{stat("wr-spts", u["s_pts"])}{stat("wr-best", u["s_best"])}</div>
@@ -405,7 +405,7 @@ def body(tool, u):
 <div class="pq-start" id="pq-sstart" hidden><p>{u["s_intro"]}</p><button type="button" class="btn" id="pq-start">{u["start"]}</button></div>
 <section class="pq-res" id="pq-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
 <div class="pq-marks" id="pq-marks" role="img"></div><div class="stats">{stat("pq-score", u["score"])}{stat("pq-rank", u["rank"])}{stat("pq-streak", u["streak"])}</div>
-<div class="row"><button type="button" class="btn" id="pq-share">{u["share"]}</button><button type="button" class="btn ghost" id="pq-to-s">{u["to_s"]}</button></div>
+<div class="row"><button type="button" class="btn" id="pq-share">{u["share"]}</button><button type="button" class="btn" id="pq-more">{u["more"]}</button><button type="button" class="btn ghost" id="pq-to-s">{u["to_s"]}</button><button type="button" class="btn ghost" id="pq-today" hidden>{u["today"]}</button></div>
 <p class="meta" id="pq-next-w">{u["next_in"]} <b class="pq-clock" id="pq-next" role="timer">--:--:--</b></p>
 <p class="sub">{u["list"]}</p><ol class="pq-list" id="pq-list"></ol></section>
 <section class="pq-res" id="pq-sres" hidden><h2 class="ip-h">{u["s_over"]}</h2><div class="stats">{stat("pq-spts", u["s_pts"])}{stat("pq-best", u["s_best"])}</div>

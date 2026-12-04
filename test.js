@@ -726,6 +726,28 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  const PC=require('./content/proverb-quiz.json');for(const l of ['ko','en','ja']){const c=PC[l];a.equal(c.js.ranks.length,4);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
   for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>3,l+' '+k)}
 }
+// 추가 연습 세트 (word-quiz / which-right / proverb-quiz 의 extraSet)
+{const G=[['wq',require('./src/assets/word-quiz.js'),5,M=>M.WORDS,(M,l,i)=>M.WORDS[l][i].c],
+  ['wr',require('./src/assets/which-right.js'),10,M=>M.ITEMS,(M,l,i)=>M.group(l,i)],
+  ['pq',require('./src/assets/proverb-quiz.js'),10,M=>M.ITEMS,null]];
+ for(const [g,M,N,IT,key] of G)for(const l of ['ko','en','ja']){const tot=IT(M)[l].length;
+  for(const d of [0,1,57,337,338,800]){const ex=M.dailySet(l,d);
+   for(let sd=1;sd<=25;sd++){const e=M.extraSet(l,ex,null,M.rng(sd*7919+d));
+    a.equal(e.length,N,g+' size');a.equal(new Set(e).size,N,g+' no repeats');
+    for(const i of e){a.ok(Number.isInteger(i)&&i>=0&&i<tot,g+' index');a.ok(!ex.includes(i),g+' not in today '+d)}
+    a.deepEqual(M.extraSet(l,ex,null,M.rng(sd*7919+d)),e,g+' deterministic');
+    if(key)a.equal(new Set(e.map(i=>key(M,l,i))).size,N,g+' '+l+' distinct key');
+    // 바로 앞 추가 연습과 겹치지 않는다
+    const e2=M.extraSet(l,ex,e,M.rng(sd));a.equal(e2.length,N);a.ok(!e2.some(i=>e.includes(i)),g+' avoids prev');a.ok(!e2.some(i=>ex.includes(i)));}
+   // 피할 것이 너무 많으면 앞 세트에서도 채운다 (오늘의 문제는 끝까지 빼고)
+   const all=[...Array(tot).keys()].filter(i=>!ex.includes(i)),prev=all.slice(0,all.length-3);
+   const e3=M.extraSet(l,ex,prev,M.rng(d+5));a.equal(e3.length,N,g+' fill from prev');a.equal(new Set(e3).size,N);a.ok(!e3.some(i=>ex.includes(i)));
+   for(const i of all.slice(all.length-3))a.ok(e3.includes(i),g+' fresh first');
+   // Math.random 으로도
+   const e4=M.extraSet(l,ex);a.equal(e4.length,N);a.equal(new Set(e4).size,N);a.ok(!e4.some(i=>ex.includes(i)))}
+  // 섞임: 시드가 다르면 대개 다른 세트
+  const seen=new Set();for(let sd=0;sd<30;sd++)seen.add(M.extraSet(l,M.dailySet(l,3),null,M.rng(sd)).join());a.ok(seen.size>=28,g+' varies')}
+}
 // eyeball: 눈대중 테스트 / 目分量テスト / eyeball test
 {const E=require('./src/assets/eyeball.js');
  a.equal(E.dayNumber(new Date(2026,0,1)),0);a.equal(E.dayNumber(new Date(2026,11,4,8)),337);
