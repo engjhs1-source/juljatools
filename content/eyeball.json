@@ -1,0 +1,297 @@
+{
+ "ko": {
+  "name": "눈대중 테스트",
+  "one": "줄자 없이 눈으로만 비율, 각도, 개수 맞히기. 매일 새 5문제, 500점 만점 점수로 친구와 비교, 자유 연습",
+  "title": "눈대중 테스트 - 줄자 없이 비율, 각도, 개수 맞히기, 매일 새 5문제",
+  "desc": "막대가 몇 퍼센트 찼는지, 각도가 몇 도인지, 점이 몇 개였는지 재지 않고 눈으로만 어림해 보세요. 매일 자정에 새 5문제가 나오고 500점 만점 점수로 친구와 비교할 수 있습니다. 종류를 골라 하는 자유 연습도 있습니다.",
+  "intro": "그림을 보고 재지 않고 값을 어림하세요. 정답에 가까울수록 점수가 높고, 오늘의 5문제는 모두에게 같습니다.",
+  "ui": {
+   "how": "그림을 보고 어림한 값을 숫자로 넣거나 슬라이더로 고른 뒤 확인을 누르세요. 점 문제는 3초 뒤에 점이 사라집니다.",
+   "how2": "키보드: 숫자를 입력하고 Enter, 다음 문제로 넘어갈 때도 Enter",
+   "modes": "모드",
+   "tab_d": "오늘의 5문제",
+   "tab_f": "자유 연습",
+   "practice": "다른 날의 문제로 연습하는 중입니다. 결과는 저장되지 않습니다.",
+   "f_type": "문제 종류",
+   "t_all": "섞어서",
+   "t_bar": "막대",
+   "t_pie": "원",
+   "t_angle": "각도",
+   "t_ratio": "길이 비율",
+   "t_dots": "점 개수",
+   "round": "문제",
+   "sum": "점수",
+   "f_n": "푼 문제",
+   "f_avg": "평균 점수",
+   "stage": "어림할 그림",
+   "show": "점 보기 (3초)",
+   "slider": "내 답 슬라이더",
+   "answer": "내 답",
+   "go": "확인",
+   "next": "다음 문제",
+   "res_title": "오늘의 결과",
+   "total": "총점",
+   "rank": "칭호",
+   "streak": "연속 기록",
+   "record": "역대 최고 점수",
+   "share": "결과 공유",
+   "to_f": "자유 연습 하기",
+   "next_in": "다음 문제까지",
+   "list": "오늘의 문제"
+  },
+  "js": {
+   "q": {
+    "bar": "막대의 몇 퍼센트가 채워져 있을까요?",
+    "pie": "원의 몇 퍼센트가 칠해져 있을까요?",
+    "angle": "두 선 사이의 각도는 몇 도일까요?",
+    "ratio": "B의 길이는 A의 몇 퍼센트일까요?",
+    "dots": "점은 몇 개였을까요? 점은 3초 뒤에 사라집니다."
+   },
+   "types": {
+    "bar": "막대",
+    "pie": "원",
+    "angle": "각도",
+    "ratio": "길이 비율",
+    "dots": "점 개수"
+   },
+   "dots_n": "{n}개",
+   "dots_u": "개",
+   "dots_gone": "점이 사라졌어요",
+   "none": "아직 입력하지 않음",
+   "empty": "숫자를 넣거나 슬라이더를 움직여 주세요.",
+   "fb": "정답 {t} · 내 답 {g} · {p}점",
+   "legend": "실선은 정답, 점선은 내 답입니다.",
+   "next": "다음 문제",
+   "to_res": "결과 보기",
+   "prog": "{i} / {n}",
+   "marks_label": "오늘의 결과 {t}점",
+   "streak": "{n}일 연속 · 최고 {b}일",
+   "ranks": [
+    "인간 줄자",
+    "눈썰미 좋음",
+    "꽤 정확해요",
+    "감 잡는 중",
+    "오늘은 몸풀기"
+   ],
+   "new_rec": "새 최고 점수입니다!",
+   "first": "첫 기록입니다!",
+   "li": "정답 {t} · 내 답 {g}",
+   "pts": "{p}점"
+  },
+  "faq": [
+   [
+    "어떤 문제가 나오나요?",
+    "다섯 종류입니다. 막대가 몇 퍼센트 채워졌는지, 원이 몇 퍼센트 칠해졌는지, 두 선 사이의 각도가 몇 도인지, 세로선 B가 가로선 A 길이의 몇 퍼센트인지, 3초 동안 보였다가 사라지는 점이 몇 개였는지를 어림합니다. 오늘의 5문제에는 종류마다 한 문제씩 나옵니다. 재미로 하는 게임이며 시력 검사나 적성 검사가 아닙니다."
+   ],
+   [
+    "점수는 어떻게 계산하나요?",
+    "한 문제는 100점에서 시작해 정답과 차이 나는 만큼 깎입니다. 막대와 원은 1퍼센트포인트 차이마다 5점, 길이 비율은 1퍼센트포인트마다 4점, 각도는 3도마다 10점을 뺍니다. 점 개수는 정답에서 10% 벗어날 때마다 25점을 빼므로 40% 넘게 틀리면 0점입니다. 0점 아래로는 내려가지 않고, 5문제 합계는 500점 만점입니다."
+   ],
+   [
+    "오늘의 문제는 언제 바뀌나요?",
+    "매일 자정, 지금 쓰는 기기의 시간 기준으로 새 5문제가 나옵니다. 같은 날에는 누구에게나 같은 그림과 같은 정답이 나오므로 친구와 점수를 비교할 수 있습니다. 오늘의 5문제는 하루에 한 번 기록되고, 자유 연습은 몇 번이든 할 수 있습니다."
+   ],
+   [
+    "무엇이 저장되나요?",
+    "연속 기록과 최고 연속 기록, 최근 60일의 문제별 점수와 내 답, 역대 최고 점수만 이 브라우저의 로컬 저장소에 남깁니다. 자유 연습 결과는 저장하지 않습니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Eyeball test",
+  "one": "Estimate percents, angles and counts without measuring. 5 new estimates every day, a score out of 500 to compare with friends, free practice",
+  "title": "Eyeball test - estimate percents, angles and counts without measuring",
+  "desc": "How full is the bar, how wide is the angle, how many dots were there? Estimate by eye, no measuring. 5 new estimates every day at midnight, a score out of 500 to compare with friends, and free practice by type.",
+  "intro": "Look at the picture and estimate the value without measuring. The closer you get, the more points you score, and everyone gets the same 5 each day.",
+  "ui": {
+   "how": "Look at the picture, type your estimate or set it with the slider, then press Check. In the dots round the dots disappear after 3 seconds.",
+   "how2": "Keyboard: type a number and press Enter, then Enter again for the next one",
+   "modes": "Mode",
+   "tab_d": "Today's 5",
+   "tab_f": "Free practice",
+   "practice": "This is a practice run with another day's set. Nothing is saved.",
+   "f_type": "Question type",
+   "t_all": "Mixed",
+   "t_bar": "Bar",
+   "t_pie": "Pie",
+   "t_angle": "Angle",
+   "t_ratio": "Length ratio",
+   "t_dots": "Dot count",
+   "round": "Question",
+   "sum": "Points",
+   "f_n": "Played",
+   "f_avg": "Average",
+   "stage": "Picture to estimate",
+   "show": "Show the dots (3 s)",
+   "slider": "Your estimate (slider)",
+   "answer": "Your estimate",
+   "go": "Check",
+   "next": "Next",
+   "res_title": "Today's result",
+   "total": "Total",
+   "rank": "Title",
+   "streak": "Streak (days)",
+   "record": "All-time best",
+   "share": "Share result",
+   "to_f": "Free practice",
+   "next_in": "Next set in",
+   "list": "Today's questions"
+  },
+  "js": {
+   "q": {
+    "bar": "What percent of the bar is filled?",
+    "pie": "What percent of the circle is shaded?",
+    "angle": "How many degrees is the angle between the two lines?",
+    "ratio": "B is what percent of the length of A?",
+    "dots": "How many dots were there? They disappear after 3 seconds."
+   },
+   "types": {
+    "bar": "Bar",
+    "pie": "Pie",
+    "angle": "Angle",
+    "ratio": "Length ratio",
+    "dots": "Dot count"
+   },
+   "dots_n": "{n} dots",
+   "dots_n1": "1 dot",
+   "dots_u": "dots",
+   "dots_gone": "The dots are gone",
+   "none": "not entered yet",
+   "empty": "Type a number or move the slider first.",
+   "fb": "Answer {t} · You {g} · {p} pts",
+   "legend": "Solid line: answer. Dashed line: your estimate.",
+   "next": "Next",
+   "to_res": "See result",
+   "prog": "{i} / {n}",
+   "marks_label": "Today's result {t} points",
+   "streak": "{n} now · best {b}",
+   "ranks": [
+    "Human tape measure",
+    "Sharp eye",
+    "Pretty accurate",
+    "Getting the feel",
+    "Warming up today"
+   ],
+   "new_rec": "New personal best!",
+   "first": "Your first score!",
+   "li": "Answer {t} · You {g}",
+   "pts": "{p} pts"
+  },
+  "faq": [
+   [
+    "What kinds of questions are there?",
+    "Five kinds. You estimate what percent of a bar is filled, what percent of a circle is shaded, how many degrees an angle is, what percent the vertical line B is of the horizontal line A, and how many dots you saw in 3 seconds before they disappeared. Today's 5 has one of each. It is a game for fun, not a vision or aptitude test."
+   ],
+   [
+    "How are points calculated?",
+    "Each question starts at 100 and loses points for how far off you are. For the bar and the pie you lose 5 points per percentage point, for the length ratio 4 points per percentage point, and for the angle 10 points per 3 degrees. For the dots you lose 25 points for every 10% you are off from the real count, so being more than 40% off scores 0. A question never goes below 0, and the best total is 500."
+   ],
+   [
+    "When does the daily set change?",
+    "At midnight, by the time on your device. Everyone gets the same 5 pictures with the same answers on the same day, so you can compare scores with friends. Today's 5 counts once a day, and free practice is unlimited."
+   ],
+   [
+    "What is stored?",
+    "Only your streak and best streak, your points and estimates for each question of the last 60 days, and your all-time best total. Free practice results are not saved. Everything stays in this browser's local storage, is never sent anywhere, and is removed when you clear the site data."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "目分量テスト",
+  "one": "測らずに目だけで割合・角度・数を当てる。毎日新しい5問、500点満点で友だちと比べる、自由練習",
+  "title": "目分量テスト - 測らずに割合・角度・数を当てる、毎日新しい5問",
+  "desc": "バーが何％埋まっているか、角度が何度か、点がいくつあったか、測らずに目だけで見積もってください。毎日0時に新しい5問が出て、500点満点のスコアで友だちと比べられます。種類を選べる自由練習もあります。",
+  "intro": "図を見て、測らずに値を見積もってください。正解に近いほど点が高く、今日の5問はみんな同じです。",
+  "ui": {
+   "how": "図を見て、見積もった値を数字で入れるかスライダーで選び、決定を押してください。点の問題は3秒で点が消えます。",
+   "how2": "キーボード: 数字を入れてEnter、次の問題へ進むときもEnter",
+   "modes": "モード",
+   "tab_d": "今日の5問",
+   "tab_f": "自由練習",
+   "practice": "別の日の問題で練習中です。結果は保存されません。",
+   "f_type": "問題の種類",
+   "t_all": "ミックス",
+   "t_bar": "バー",
+   "t_pie": "円",
+   "t_angle": "角度",
+   "t_ratio": "長さの比",
+   "t_dots": "点の数",
+   "round": "問題",
+   "sum": "得点",
+   "f_n": "解いた数",
+   "f_avg": "平均点",
+   "stage": "見積もる図",
+   "show": "点を見る(3秒)",
+   "slider": "答えのスライダー",
+   "answer": "あなたの答え",
+   "go": "決定",
+   "next": "次の問題",
+   "res_title": "今日の結果",
+   "total": "合計",
+   "rank": "称号",
+   "streak": "連続記録",
+   "record": "歴代ベスト",
+   "share": "結果をシェア",
+   "to_f": "自由練習へ",
+   "next_in": "次の問題まで",
+   "list": "今日の問題"
+  },
+  "js": {
+   "q": {
+    "bar": "バーの何％が塗られているでしょう？",
+    "pie": "円の何％が塗られているでしょう？",
+    "angle": "2本の線の間の角度は何度でしょう？",
+    "ratio": "Bの長さはAの何％でしょう？",
+    "dots": "点はいくつあったでしょう？点は3秒で消えます。"
+   },
+   "types": {
+    "bar": "バー",
+    "pie": "円",
+    "angle": "角度",
+    "ratio": "長さの比",
+    "dots": "点の数"
+   },
+   "dots_n": "{n}個",
+   "dots_u": "個",
+   "dots_gone": "点は消えました",
+   "none": "未入力",
+   "empty": "数字を入れるか、スライダーを動かしてください。",
+   "fb": "正解 {t} · あなた {g} · {p}点",
+   "legend": "実線が正解、点線があなたの答えです。",
+   "next": "次の問題",
+   "to_res": "結果を見る",
+   "prog": "{i} / {n}",
+   "marks_label": "今日の結果 {t}点",
+   "streak": "{n}日連続 · 最高{b}日",
+   "ranks": [
+    "人間メジャー",
+    "目がいい",
+    "かなり正確",
+    "感覚をつかみ中",
+    "今日は準備運動"
+   ],
+   "new_rec": "歴代ベストを更新しました！",
+   "first": "はじめての記録です！",
+   "li": "正解 {t} · あなた {g}",
+   "pts": "{p}点"
+  },
+  "faq": [
+   [
+    "どんな問題が出ますか？",
+    "5種類です。バーが何％埋まっているか、円が何％塗られているか、2本の線の角度が何度か、縦線Bが横線Aの長さの何％か、3秒だけ見えて消える点がいくつあったかを見積もります。今日の5問には各種類が1問ずつ出ます。楽しむためのゲームで、視力検査や適性検査ではありません。"
+   ],
+   [
+    "点数はどう計算しますか？",
+    "1問は100点から始まり、正解とのずれに応じて引かれます。バーと円は1ポイント(％)ずれるごとに5点、長さの比は1ポイントごとに4点、角度は3度ごとに10点を引きます。点の数は正解から10％ずれるごとに25点を引くので、40％を超えてずれると0点です。0点より下にはならず、5問の合計は500点満点です。"
+   ],
+   [
+    "今日の問題はいつ変わりますか？",
+    "毎日0時、お使いの端末の時刻で新しい5問になります。同じ日には誰にでも同じ図と同じ正解が出るので、友だちと点数を比べられます。今日の5問は1日1回記録され、自由練習は何回でもできます。"
+   ],
+   [
+    "何が保存されますか？",
+    "連続記録と最高連続記録、最近60日分の問題ごとの点数とあなたの答え、歴代ベストの合計点だけを、このブラウザのローカルストレージに保存します。自由練習の結果は保存しません。どこにも送信せず、ブラウザのサイトデータを消去すると削除されます。"
+   ]
+  ]
+ }
+}
