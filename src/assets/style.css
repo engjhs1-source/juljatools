@@ -544,3 +544,58 @@ html[lang=ko] .ty-text{word-break:keep-all}
 .recent{margin:0 0 28px}
 .all-h{font-size:17px;margin:0 0 4px}
 .tools .new{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--tape);color:#14213d;font-size:12px;font-style:normal;font-weight:700;line-height:1.6;white-space:nowrap}
+/* proverb-quiz */
+.pq-how{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.pq-how b{color:var(--ink);font-weight:600}
+.pq-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.pq-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.pq-tabs .btn{padding:8px 14px}
+.pq-prac{margin:12px 0 0;padding:8px 12px;border:1px dashed var(--line);border-radius:var(--r);background:var(--bg);font-size:14px}
+.pq-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:14px;min-height:34px}
+.pq-meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pq-meta b{font-size:19px;color:var(--ink)}
+.pq-dots{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pq-dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.pq-dots i.now{border-color:var(--ink)}
+.pq-dots i.m-a{background:var(--ok);border-color:var(--ok)}
+.pq-dots i.m-x{background:var(--mute);border-color:var(--mute)}
+.pq-meta b.pq-lives{color:var(--warn);letter-spacing:.12em;font-size:21px}
+.pq-time{height:10px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pq-time i{display:block;height:100%;width:100%;background:var(--ok);transition:width .15s linear}
+.pq-time.low i{background:var(--warn)}
+.pq-s{margin:16px 0;min-height:4.8em;font-size:clamp(19px,5.2vw,24px);line-height:1.6;font-weight:700;overflow-wrap:anywhere}
+.pq-s:lang(ko),.pq-ls:lang(ko),.pq-o:lang(ko){word-break:keep-all}
+.pq-s:focus{outline:none}
+.pq-gap{display:inline-block;min-width:3.4em;height:1.05em;margin:0 .1em;border-bottom:3px solid var(--ink);vertical-align:-.12em}
+.pq-gap.fill{min-width:0;max-width:100%;height:auto;line-height:1.3;padding:0 .3em;border-radius:3px;background:var(--tape);color:var(--tape-ink);border-bottom-color:var(--tape-ink);vertical-align:baseline;overflow-wrap:anywhere}
+.pq-opts{display:flex;flex-direction:column;gap:10px}
+.btn.pq-o{display:block;width:100%;min-height:52px;padding:10px 14px;font-size:clamp(16px,4.6vw,19px);font-weight:700;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.btn.pq-o:disabled{opacity:.55;cursor:default}
+.btn.pq-o.ok{background:var(--ok);border-color:var(--ok);color:var(--card);opacity:1}
+.btn.pq-o.no{background:var(--warn);border-color:var(--warn);color:var(--card);opacity:1;text-decoration:line-through;text-decoration-thickness:2px}
+.btn.pq-o:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.pq-after{margin-top:12px}
+.pq-fb{margin:0 0 10px;min-height:6.4em;font-size:15px;line-height:1.6}
+.pq-fb b{display:block;font-size:16px}
+.pq-fb.ok b{color:var(--ok)}
+.pq-fb.no b{color:var(--warn)}
+.pq-nxw{min-height:52px}
+@media(min-width:600px){.pq-fb{min-height:4.8em}.pq-s{min-height:3.2em}}
+.pq-start{text-align:center;padding:16px 0 6px}
+.pq-start p{margin:0 0 12px;color:var(--mute)}
+.pq-res .ip-h{margin-top:16px}
+.pq-marks{font-size:clamp(20px,6vw,30px);letter-spacing:.04em;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}
+#pq-rank,#pq-streak{font-size:19px;overflow-wrap:anywhere}
+.pq-clock{font-variant-numeric:tabular-nums}
+.pq-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pq-list li{padding:10px 2px;border-bottom:1px solid var(--line)}
+.pq-list li.m-x{border-left:4px solid var(--warn);padding-left:10px}
+.pq-tag{font-size:13px;font-weight:700;color:var(--ok)}
+.m-x .pq-tag{color:var(--warn)}
+.pq-ls{margin:2px 0;font-weight:600;overflow-wrap:anywhere}
+.pq-ls .pq-gap.fill{margin:0 .1em}
+.pq-lw{margin:0;color:var(--mute);font-size:14px}
+.pq-lb{margin:2px 0 0;color:var(--warn);font-size:13px}
+.pq-rec{margin:12px 0 0;font-weight:800}
+.pq-foot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.pq-foot .btn{padding:6px 12px;font-size:14px}
