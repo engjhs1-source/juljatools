@@ -7,6 +7,28 @@ JT.store={
  set:function(k,v){try{localStorage.setItem(k,v)}catch(_){}}
 };
 
+// 최근에 쓴 도구: 도구 페이지를 열면 이 브라우저에만 기록하고, 첫 화면 맨 위에 최근 순으로 보여 준다
+JT.recent={
+ KEY:'jt-recent',MAX:8,SHOW:4,
+ read:function(){try{var o=JSON.parse(JT.store.get(this.KEY,'{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(_){return {}}},
+ // 최근 순 slug 배열
+ list:function(o){o=o||this.read();return Object.keys(o).filter(function(k){return typeof o[k]==='number'&&isFinite(o[k])}).sort(function(a,b){return o[b]-o[a]||(a<b?-1:1)})},
+ // o 에 slug 를 시각 t 로 넣은 새 객체(가장 최근 MAX 개만 남김)
+ add:function(o,slug,t){var n={},k;for(k in o)if(Object.prototype.hasOwnProperty.call(o,k))n[k]=o[k];n[slug]=t;var keep=this.list(n).slice(0,this.MAX),r={};keep.forEach(function(x){r[x]=n[x]});return r},
+ // 주소 /ko/<slug>/ 에서 slug 를 뽑는다(첫 화면, 개인정보 페이지는 null)
+ slugOf:function(path){var m=/^\/(?:ko|en|ja)\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(path||'');return m&&m[1]!=='privacy'?m[1]:null},
+ mark:function(slug){JT.store.set(this.KEY,JSON.stringify(this.add(this.read(),slug,Date.now())))}
+};
+if(typeof document!=='undefined'&&document.body){(function(){
+ var slug=JT.recent.slugOf(location.pathname);if(slug){JT.recent.mark(slug);return}
+ var box=document.getElementById('jt-recent');if(!box)return;
+ var ul=box.querySelector('ul'),n=0;
+ JT.recent.list().forEach(function(s){if(n>=JT.recent.SHOW)return;
+  var li=document.querySelector('main ul.tools li[data-slug="'+s+'"]');if(!li||li.parentNode===ul)return;
+  ul.appendChild(li.cloneNode(true));n++});
+ if(n){box.hidden=false;var h=document.getElementById('jt-all-h');if(h)h.hidden=false}
+})()}
+
 // 숫자 바뀜 애니메이션
 JT.countTo=function(el,value){
  var to=+value||0,from=+(el.getAttribute('data-v')||0);el.setAttribute('data-v',to);

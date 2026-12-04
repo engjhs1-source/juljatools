@@ -539,3 +539,8 @@ html[lang=ko] .ty-text{word-break:keep-all}
 .cw-nx{font-variant-numeric:tabular-nums}
 .cw-foot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .cw-foot .btn{padding:6px 12px;font-size:14px}
+
+/* 첫 화면: 최근에 쓴 도구(맨 위 상자)와 '새 도구' 표시 */
+.recent{margin:0 0 28px}
+.all-h{font-size:17px;margin:0 0 4px}
+.tools .new{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--tape);color:#14213d;font-size:12px;font-style:normal;font-weight:700;line-height:1.6;white-space:nowrap}
