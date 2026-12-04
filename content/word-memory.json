@@ -1,0 +1,236 @@
+{
+ "ko": {
+  "name": "단어 기억 게임",
+  "one": "단어가 하나씩 나오면 본 단어인지 새 단어인지 고르기. 오늘의 순서는 모두에게 같아서 점수 비교, 목숨 3개, 매번 새 순서로 하는 자유 모드",
+  "title": "단어 기억 게임 - 본 단어일까, 새 단어일까? 매일 같은 순서로 겨루는 기억 게임",
+  "desc": "단어가 하나씩 나옵니다. 이번 게임에서 이미 나온 단어면 '본 단어', 처음 나온 단어면 '새 단어'를 누르세요. 목숨은 3개이고 맞힌 개수가 점수입니다. 오늘의 순서는 모두에게 같아서 친구와 점수를 비교할 수 있고, 자유 모드는 할 때마다 새 순서로 나옵니다.",
+  "intro": "단어가 하나씩 나오면, 이번 게임에서 이미 나왔던 단어인지 처음 나온 단어인지 고르는 게임입니다. 처음에는 쉽지만 본 단어가 쌓일수록 점점 헷갈립니다.",
+  "ui": {
+   "how": "단어가 하나씩 나옵니다. 이번 게임에서 이미 나왔으면 '본 단어', 처음이면 '새 단어'를 누르세요.",
+   "how2": "목숨 3개 · 키보드: ← S 1 = 본 단어, → N 2 = 새 단어",
+   "modes": "모드",
+   "tab_d": "오늘의 게임",
+   "tab_f": "자유 모드",
+   "practice": "다른 날의 순서로 연습하는 중입니다. 결과는 저장되지 않습니다.",
+   "lives": "목숨",
+   "pts": "맞힘",
+   "answer": "답",
+   "seen": "본 단어",
+   "new": "새 단어",
+   "score": "맞힌 개수",
+   "rank": "칭호",
+   "streak": "연속 기록",
+   "record": "역대 최고 점수",
+   "fbest": "자유 모드 최고 점수",
+   "missed": "틀린 단어",
+   "win": "400개 단어를 끝까지 지나왔어요. 이 순서는 여기까지입니다!",
+   "share": "결과 공유",
+   "retry": "한 번 더 (연습)",
+   "to_f": "자유 모드 하기",
+   "next_in": "다음 순서까지",
+   "again": "다시 하기",
+   "share_f": "결과 공유"
+  },
+  "js": {
+   "start": "시작",
+   "start_p": "연습 시작",
+   "start_f": "새 게임 시작",
+   "say": "{n}번째 단어: {w}",
+   "lives": "목숨 {n}개 남음",
+   "fb_seen": "아쉬워요. 이미 나온 단어였어요.",
+   "fb_new": "아쉬워요. 처음 나온 단어였어요.",
+   "was_seen": "이미 나온 단어였어요",
+   "was_new": "처음 나온 단어였어요",
+   "res_d": "오늘의 결과",
+   "res_p": "연습 결과",
+   "res_f": "자유 모드 결과",
+   "streak": "{n}일 연속 · 최고 {b}일",
+   "ranks": [
+    "기억의 달인",
+    "단어 박사",
+    "기억력이 탄탄해요",
+    "좋은 출발",
+    "천천히 몸풀기"
+   ],
+   "new_rec": "역대 최고 점수예요!",
+   "first": "첫 기록이에요!",
+   "new_fbest": "자유 모드 최고 점수를 새로 세웠어요!",
+   "prac_res": "연습이라서 이 결과는 저장하지 않았어요.",
+   "retry_res": "연습 결과입니다. 저장된 오늘의 점수는 {n}개입니다."
+  },
+  "faq": [
+   [
+    "어떻게 하는 게임인가요?",
+    "단어가 하나씩 나옵니다. 이번 게임에서 앞에 이미 나왔던 단어면 '본 단어', 처음 나온 단어면 '새 단어'를 누르세요. 예를 들어 사과, 기차, 연필, 사과 순서로 나왔다면 답은 새 단어, 새 단어, 새 단어, 본 단어입니다. 틀리면 목숨이 하나 줄고, 목숨 3개를 모두 잃으면 끝납니다. 맞힌 개수가 점수입니다."
+   ],
+   [
+    "단어 순서는 어떻게 정해지나요?",
+    "새 단어와 이미 나온 단어가 섞여서 나옵니다. 처음에는 새 단어가 많고, 갈수록 다시 나오는 단어가 늘어 절반쯤이 됩니다. 다시 나오는 단어는 적어도 다른 단어 두 개를 사이에 두고 나오므로 같은 단어가 연달아 나오지는 않습니다. 오늘의 게임은 같은 날이면 누구에게나 같은 순서로 나오고, 지금 쓰는 기기의 시간 기준으로 자정에 바뀝니다. 자유 모드는 할 때마다 새 순서입니다."
+   ],
+   [
+    "어떤 게임이 오늘의 점수가 되나요?",
+    "그날 처음 끝까지 한 게임의 점수만 오늘의 점수로 저장되고 공유됩니다. 그 뒤에 '한 번 더'로 하는 게임은 같은 순서로 하는 연습이라 저장하지 않습니다. 하던 중에 자유 모드로 옮긴 게임은 세지 않습니다."
+   ],
+   [
+    "무엇이 저장되나요?",
+    "연속 기록과 최고 연속 기록, 최근 60일의 점수, 역대 최고 점수, 자유 모드 최고 점수만 이 브라우저의 로컬 저장소에 남깁니다. 어디에도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다. 재미로 하는 게임이며 기억력 검사나 의학적 검사가 아닙니다."
+   ]
+  ]
+ },
+ "en": {
+  "name": "Word memory game",
+  "one": "Words appear one by one: seen it or new? Today's sequence is the same for everyone so scores can be compared, 3 lives, free play with a new sequence every time",
+  "title": "Word memory game - seen it or new? The same word sequence for everyone each day",
+  "desc": "Words appear one at a time. Press Seen if the word has already come up in this game and New if it is the first time. You have 3 lives and your score is the number of correct answers. Everyone gets the same sequence each day, so you can compare scores, and free play gives you a new sequence every time.",
+  "intro": "Words appear one at a time, and you decide whether each one has already come up in this game or is new. It starts easy and gets trickier as the list of words you have seen grows.",
+  "ui": {
+   "how": "Words appear one at a time. Press Seen if the word already came up in this game, or New if it is the first time.",
+   "how2": "3 lives · Keyboard: ← S 1 = Seen, → N 2 = New",
+   "modes": "Mode",
+   "tab_d": "Today's game",
+   "tab_f": "Free play",
+   "practice": "This is a practice run with another day's sequence. Nothing is saved.",
+   "lives": "Lives",
+   "pts": "Correct",
+   "answer": "Your answer",
+   "seen": "Seen",
+   "new": "New",
+   "score": "Correct answers",
+   "rank": "Title",
+   "streak": "Streak (days)",
+   "record": "Best daily score",
+   "fbest": "Best free play score",
+   "missed": "Missed words",
+   "win": "You made it through all 400 words. That is the end of this sequence!",
+   "share": "Share result",
+   "retry": "Play again (practice)",
+   "to_f": "Try free play",
+   "next_in": "Next sequence in",
+   "again": "Play again",
+   "share_f": "Share result"
+  },
+  "js": {
+   "start": "Start",
+   "start_p": "Start practice",
+   "start_f": "Start a new game",
+   "say": "Word {n}: {w}",
+   "lives": "Lives left: {n}",
+   "fb_seen": "Not quite. That word had already come up.",
+   "fb_new": "Not quite. That word was new.",
+   "was_seen": "had already come up",
+   "was_new": "was new",
+   "res_d": "Today's result",
+   "res_p": "Practice result",
+   "res_f": "Free play result",
+   "streak": "{n} now · best {b}",
+   "ranks": [
+    "Memory master",
+    "Word wizard",
+    "Solid memory",
+    "Good start",
+    "Warming up"
+   ],
+   "new_rec": "New best daily score!",
+   "first": "Your first record!",
+   "new_fbest": "New best free play score!",
+   "prac_res": "This was practice, so the result was not saved.",
+   "retry_res": "Practice run. Today's saved score is still {n}."
+  },
+  "faq": [
+   [
+    "How do I play?",
+    "Words appear one at a time. If the word has already come up earlier in this game, press Seen. If it is appearing for the first time, press New. For example, if the words are apple, train, pencil, apple, the answers are New, New, New, Seen. A wrong answer costs a life, and the game ends when all 3 lives are gone. Your score is the number of correct answers."
+   ],
+   [
+    "How is the sequence built?",
+    "New words and repeats are mixed. At first most words are new, and later about half are repeats. A repeat always comes back after at least two other words, so the same word never shows up twice in a row. Today's game uses the same sequence for everyone on the same day and changes at midnight by the time on your device. Free play uses a new sequence every time."
+   ],
+   [
+    "Which game counts as today's score?",
+    "Only your first finished game of the day is saved and shared. Games you play after that with Play again (practice) use the same sequence but are not saved. A game you leave halfway by switching to free play does not count."
+   ],
+   [
+    "What is stored?",
+    "Only your streak and best streak, your scores of the last 60 days, your best daily score and your best free play score. They stay in this browser's local storage, are never sent anywhere, and are removed when you clear the site data. This is a game for fun, not a memory test or a medical test."
+   ]
+  ]
+ },
+ "ja": {
+  "name": "単語記憶ゲーム",
+  "one": "単語が1つずつ出るので、見た単語か新しい単語かを選ぶ。今日の順番はみんな同じでスコアを比べられる、ライフ3つ、毎回新しい順番のフリーモード",
+  "title": "単語記憶ゲーム - 見た単語か、新しい単語か？毎日みんな同じ順番で遊べる記憶ゲーム",
+  "desc": "単語が1つずつ出ます。このゲームですでに出た単語なら「見た」、初めて出た単語なら「新しい」を押してください。ライフは3つで、正解した数がスコアです。今日の順番はみんな同じなので友だちとスコアを比べられ、フリーモードは毎回新しい順番で遊べます。",
+  "intro": "単語が1つずつ出て、このゲームですでに出た単語か、初めての単語かを答えるゲームです。はじめは簡単ですが、見た単語が増えるほど迷うようになります。",
+  "ui": {
+   "how": "単語が1つずつ出ます。このゲームですでに出ていたら「見た」、初めてなら「新しい」を押してください。",
+   "how2": "ライフ3つ · キーボード: ← S 1 = 見た、→ N 2 = 新しい",
+   "modes": "モード",
+   "tab_d": "今日のゲーム",
+   "tab_f": "フリーモード",
+   "practice": "別の日の順番で練習中です。結果は保存されません。",
+   "lives": "ライフ",
+   "pts": "正解",
+   "answer": "答え",
+   "seen": "見た",
+   "new": "新しい",
+   "score": "正解数",
+   "rank": "称号",
+   "streak": "連続記録",
+   "record": "歴代ベスト",
+   "fbest": "フリーモードのベスト",
+   "missed": "まちがえた単語",
+   "win": "400語を最後まで進みました。この順番はここまでです！",
+   "share": "結果をシェア",
+   "retry": "もう一回（練習）",
+   "to_f": "フリーモードで遊ぶ",
+   "next_in": "次の順番まで",
+   "again": "もう一回",
+   "share_f": "結果をシェア"
+  },
+  "js": {
+   "start": "スタート",
+   "start_p": "練習スタート",
+   "start_f": "新しいゲームを始める",
+   "say": "{n}語目: {w}",
+   "lives": "ライフ残り{n}",
+   "fb_seen": "残念。すでに出た単語でした。",
+   "fb_new": "残念。初めて出た単語でした。",
+   "was_seen": "すでに出た単語",
+   "was_new": "初めて出た単語",
+   "res_d": "今日の結果",
+   "res_p": "練習の結果",
+   "res_f": "フリーモードの結果",
+   "streak": "{n}日連続 · 最高{b}日",
+   "ranks": [
+    "記憶の達人",
+    "単語博士",
+    "しっかり記憶",
+    "いいスタート",
+    "ウォーミングアップ中"
+   ],
+   "new_rec": "歴代ベストを更新しました！",
+   "first": "はじめての記録です！",
+   "new_fbest": "フリーモードのベストを更新しました！",
+   "prac_res": "練習なので、この結果は保存していません。",
+   "retry_res": "練習の結果です。保存された今日のスコアは{n}問正解のままです。"
+  },
+  "faq": [
+   [
+    "どんなゲームですか？",
+    "単語が1つずつ出ます。このゲームで前にすでに出た単語なら「見た」、初めて出た単語なら「新しい」を押してください。たとえば、りんご、電車、鉛筆、りんごの順に出たら、答えは新しい、新しい、新しい、見たです。まちがえるとライフが1つ減り、3つともなくなると終わりです。正解した数がスコアです。"
+   ],
+   [
+    "単語の順番はどう決まりますか？",
+    "新しい単語と、すでに出た単語がまざって出ます。はじめは新しい単語が多く、進むにつれて再び出る単語が増えて半分ほどになります。再び出る単語は、少なくとも別の単語を2つはさんでから出るので、同じ単語が続けて出ることはありません。今日のゲームは同じ日なら誰でも同じ順番で、お使いの端末の時刻で0時に変わります。フリーモードは毎回新しい順番です。"
+   ],
+   [
+    "どのゲームが今日のスコアになりますか？",
+    "その日はじめて最後までプレイした1回のスコアだけを今日のスコアとして保存し、シェアします。そのあと「もう一回」で遊ぶゲームは同じ順番での練習なので保存しません。途中でフリーモードに切り替えたゲームは数えません。"
+   ],
+   [
+    "何が保存されますか？",
+    "連続記録と最高連続記録、最近60日のスコア、歴代ベスト、フリーモードのベストだけを、このブラウザのローカルストレージに保存します。どこにも送信せず、ブラウザのサイトデータを消去すると一緒に消えます。これは遊びのゲームで、記憶力の検査や医学的な検査ではありません。"
+   ]
+  ]
+ }
+}
