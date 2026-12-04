@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -363,6 +363,32 @@ def body(tool, u):
 <div class="rp-foot">{{SOUND}}</div></div>'''
 
 
+    if tool == "color-word":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        drop = '<svg class="cw-ic cw-ic-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 6 10.4 6 14a6 6 0 0 0 12 0c0-3.6-3-7-6-11.5z"/></svg>'
+        text = '<svg class="cw-ic cw-ic-m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M8.5 20h7"/></svg>'
+        btns = "".join(f'<button type="button" class="btn ghost cw-c" id="cw-c{i}" data-c="{i}" aria-keyshortcuts="{i + 1}" disabled><span class="cw-dot" aria-hidden="true"></span><span class="cw-cn">{u["cn"][i]}</span><span class="cw-ck" aria-hidden="true">{i + 1}</span></button>' for i in range(4))
+        return f'''<div class="panel cwg" id="cw"><p class="cw-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="cw-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="cw-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="cw-tab-t" aria-pressed="false">{u["tab_t"]}</button></div>
+<p class="cw-prac" id="cw-prac" hidden>{u["practice"]}</p>
+<div id="cw-play" class="cw-play" tabindex="-1"><div class="cw-bar"><span class="cw-meta" id="cw-dbar"><span>{u["prog"]} <b id="cw-prog">1 / 20</b></span><span>{u["time"]} <b id="cw-clock" aria-hidden="true">0.0</b></span><span>{u["miss"]} <b id="cw-missn">0</b></span></span>
+<span class="cw-meta" id="cw-tbar" hidden><span>{u["left"]} <b id="cw-time">30</b>{u["sec"]}</span><span>{u["pts"]} <b id="cw-pts">0</b></span><span class="cw-combo off" id="cw-combo"></span></span></div>
+<div class="cw-stage" id="cw-stage"><p class="cw-rule" id="cw-rule" data-r=""><span class="sr">{u["rule"]}: </span><span class="cw-ri">{drop}{text}</span><span class="cw-rt"></span></p>
+<p class="cw-ww"><span class="cw-word" id="cw-word" data-w="" data-k=""></span></p>
+<div class="cw-over" id="cw-over"><button type="button" class="btn cw-go" id="cw-start"></button><span class="cw-cd" id="cw-cd" aria-live="assertive"></span></div></div>
+<p class="cw-lv" id="cw-lv" aria-live="polite" hidden></p>
+<div class="cw-cs" role="group" aria-label="{u["choices"]}">{btns}</div>
+<p class="cw-fb" id="cw-fb" aria-live="polite"></p><p class="sr" id="cw-say" aria-live="assertive"></p></div>
+<section class="cw-res" id="cw-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="cw-big"><span class="sub">{u["total"]}</span><b id="cw-total"></b></div>
+<div class="stats">{stat("cw-raw", u["raw"])}{stat("cw-miss", u["miss_r"])}{stat("cw-rank", u["rank"])}{stat("cw-streak", u["streak"])}{stat("cw-record", u["record"])}</div>
+<p class="cw-rec" id="cw-recnote" hidden></p><p class="cw-note" id="cw-resnote" hidden></p>
+<div class="row"><button type="button" class="btn" id="cw-share">{u["share"]}</button><button type="button" class="btn ghost" id="cw-retry">{u["retry"]}</button><button type="button" class="btn ghost" id="cw-to-t">{u["to_t"]}</button></div>
+<p class="meta" id="cw-next-w">{u["next_in"]} <b class="cw-nx" id="cw-next" role="timer">--:--:--</b></p></section>
+<section class="cw-res" id="cw-tres" hidden><h2 class="ip-h">{u["t_over"]}</h2><div class="stats">{stat("cw-tpts", u["t_pts"])}{stat("cw-best", u["t_best"])}</div>
+<p class="cw-rec" id="cw-trec" hidden></p><div class="row"><button type="button" class="btn" id="cw-again">{u["again"]}</button><button type="button" class="btn ghost" id="cw-share-t">{u["share_t"]}</button></div></section>
+<div class="cw-foot">{{SOUND}}</div></div>'''
+
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
 
@@ -439,7 +465,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

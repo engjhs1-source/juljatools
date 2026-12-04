@@ -598,4 +598,77 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.deepEqual(RC.ko.js.hands,['가위','바위','보']);a.deepEqual(RC.ja.js.hands,['チョキ','グー','パー']);a.deepEqual(RC.en.js.hands,['Scissors','Rock','Paper']);
  a.deepEqual(RC.ko.js.cmds,{w:'이기세요',l:'지세요',d:'비기세요'});a.deepEqual(RC.ja.js.cmds,{w:'勝ってください',l:'負けてください',d:'あいこにしてください'});a.deepEqual(RC.en.js.cmds,{w:'Win',l:'Lose',d:'Draw'});
 }
+// color-word: 색깔 글자 게임 / 色と文字のゲーム / color word game (Stroop)
+{const W=require('./src/assets/color-word.js');
+ a.equal(W.dayNumber(new Date(2026,0,1)),0);a.equal(W.dayNumber(new Date(2026,11,4,8)),337);
+ const r1=W.rng(5),r2=W.rng(5);for(let i=0;i<20;i++)a.equal(r1(),r2());
+ a.deepEqual(W.INK,['#e03131','#1971c2','#2f9e44','#9c36b5']);
+ // contrast: WCAG relative luminance, against the fixed stage card
+ {const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]};
+  const cr=(x,y)=>{const p=lum(x),q=lum(y);return (Math.max(p,q)+0.05)/(Math.min(p,q)+0.05)};
+  a.ok(Math.abs(cr('#000000','#ffffff')-21)<1e-9);
+  W.INK.forEach(h=>a.ok(cr(h,'#f6f7f9')>=3,'contrast '+h+' '+cr(h,'#f6f7f9').toFixed(2)))}
+ // answer
+ for(let w=0;w<4;w++)for(let k=0;k<4;k++){a.equal(W.answer({word:w,ink:k,rule:'i'}),k);a.equal(W.answer({word:w,ink:k,rule:'m'}),w)}
+ // dailySeq
+ {let prev=W.dailySeq(-1);
+  for(let d=0;d<=800;d++){const s=W.dailySeq(d);a.equal(s.length,20,'len '+d);a.deepEqual(s,W.dailySeq(d),'deterministic '+d);
+   const cnt=[0,0,0,0];let inc=0;
+   s.forEach((r,i)=>{a.deepEqual(Object.keys(r).sort(),['ink','rule','word']);a.ok([0,1,2,3].includes(r.word)&&[0,1,2,3].includes(r.ink),'colour '+d);
+    a.ok(r.rule==='i'||r.rule==='m');if(i<10)a.equal(r.rule,'i','first 10 ink '+d+' '+i);
+    if(r.rule==='m')a.notEqual(r.word,r.ink,'m incongruent '+d+' '+i);if(r.word!==r.ink)inc++;cnt[W.answer(r)]++});
+   const tail=s.slice(10).map(r=>r.rule);a.equal(tail.filter(x=>x==='i').length,5,'5 i '+d);a.equal(tail.filter(x=>x==='m').length,5,'5 m '+d);
+   for(let i=2;i<10;i++)a.ok(!(tail[i]===tail[i-1]&&tail[i]===tail[i-2]),'3 same rule '+d+' '+i);
+   a.ok(inc>=16,'incongruent '+d);a.ok(20-inc>=2,'congruent '+d);
+   for(let i=1;i<20;i++)a.ok(!(s[i].word===s[i-1].word&&s[i].ink===s[i-1].ink&&s[i].rule===s[i-1].rule),'identical neighbours '+d+' '+i);
+   for(let i=2;i<20;i++){const x=W.answer(s[i]);a.ok(!(x===W.answer(s[i-1])&&x===W.answer(s[i-2])),'3 same answer '+d+' '+i)}
+   cnt.forEach((n,c)=>a.ok(n>=3,'answer count '+d+' '+c));
+   a.notDeepEqual(s,prev,'same as previous day '+d);prev=s}}
+ // rulePool
+ a.deepEqual(W.rulePool(0),['i']);a.deepEqual(W.rulePool(7),['i']);a.deepEqual(W.rulePool(8),['i','m']);a.deepEqual(W.rulePool(50),['i','m']);
+ // nextRound
+ {const r=W.rng(99);let prev=null;const words=new Set(),inks=new Set();let ni=0,ninc=0,nm=0,nlate=0;
+  for(let i=0;i<20000;i++){const k=i%16,x=W.nextRound(r,k,prev);a.ok(W.rulePool(k).includes(x.rule),'pool '+k+' '+x.rule);
+   a.ok([0,1,2,3].includes(x.word)&&[0,1,2,3].includes(x.ink));
+   if(x.rule==='m'){a.notEqual(x.word,x.ink,'m incongruent '+i);nm++}else{ni++;if(x.word!==x.ink)ninc++}
+   if(k>=8)nlate++;
+   if(prev)a.ok(!(x.word===prev.word&&x.ink===prev.ink&&x.rule===prev.rule),'same as prev '+i);words.add(x.word);inks.add(x.ink);prev=x}
+  a.equal(words.size,4);a.equal(inks.size,4);const sh=ninc/ni;a.ok(sh>=0.75&&sh<=0.85,'incongruent share '+sh);
+  const pm=nm/nlate;a.ok(pm>0.35&&pm<0.45,'m share '+pm);
+  a.equal(W.nextRound(()=>0,0,null).rule,'i');
+  const p0=W.nextRound(()=>0,0,null),q=W.nextRound(()=>0,0,p0);a.ok(!(q.word===p0.word&&q.ink===p0.ink&&q.rule===p0.rule),'stuck rand');
+  const pm0=W.nextRound(()=>0,8,null);a.equal(pm0.rule,'m');a.notEqual(pm0.word,pm0.ink);const qm=W.nextRound(()=>0,8,pm0);a.ok(!(qm.word===pm0.word&&qm.ink===pm0.ink),'stuck rand m');a.notEqual(qm.word,qm.ink);
+  const q9=W.nextRound(()=>0.9999999,20,null);a.ok([0,1,2,3].includes(q9.word)&&[0,1,2,3].includes(q9.ink))}
+ // total / fmt
+ a.equal(W.PENALTY,2000);a.equal(W.total(14325,0),14325);a.equal(W.total(12325.4,1),14325);a.equal(W.total(9000,3),15000);a.equal(W.total(10000.5,0),10001);
+ [[14325,'14.33'],[9000,'9.00'],[14324,'14.32'],[0,'0.00'],[5,'0.01'],[4,'0.00'],[99995,'100.00'],[60004.9,'60.00'],[1234,'1.23']].forEach(([x,y])=>a.equal(W.fmt(x),y,'fmt '+x));
+ // rank
+ [[0,0],[11000,0],[11001,1],[15000,1],[15001,2],[20000,2],[20001,3],[28000,3],[28001,4],[90000,4]].forEach(([x,k])=>a.equal(W.rank(x),k,'rank '+x));
+ // shareText / shareTimed
+ a.equal(W.shareText('ko',337,12325,1,'https://juljatools.com/ko/color-word/'),'색깔 글자 게임 12/4\n20문제 14.33초 (실수 1번)\nhttps://juljatools.com/ko/color-word/');
+ a.equal(W.shareText('ko',337,14325,0,'u'),'색깔 글자 게임 12/4\n20문제 14.33초 (실수 없음)\nu');
+ a.equal(W.shareText('ko',0,10000,2,'u'),'색깔 글자 게임 1/1\n20문제 14.00초 (실수 2번)\nu');
+ a.equal(W.shareText('en',0,9000,0,'u'),'Color word game 1/1\n20 rounds 9.00 s (no mistakes)\nu');
+ a.equal(W.shareText('en',58,9000,2,'u'),'Color word game 2/28\n20 rounds 13.00 s (2 mistakes)\nu');
+ a.equal(W.shareText('en',58,9000,1,'u').split('\n')[1],'20 rounds 11.00 s (1 mistake)');
+ a.equal(W.shareText('ja',58,15555,0,'u'),'色と文字のゲーム 2/28\n20問 15.56秒 (ミスなし)\nu');
+ a.equal(W.shareText('ja',337,15555,2,'u'),'色と文字のゲーム 12/4\n20問 19.56秒 (ミス2回)\nu');
+ a.equal(W.shareText('en',1,5000,0,'').split('\n').length,2);
+ a.equal(W.shareTimed('ko',27,'https://juljatools.com/ko/color-word/'),'색깔 글자 게임 30초: 27개 https://juljatools.com/ko/color-word/');
+ a.equal(W.shareTimed('en',3,'u'),'Color word game 30 seconds: 3 correct u');a.equal(W.shareTimed('ja',12,'u'),'色と文字のゲーム 30秒: 12問正解 u');
+ // updateStats
+ let st=W.updateStats(null,10,14325);a.deepEqual(st,{last:10,streak:1,best:1,bestMs:14325,days:{10:14325}});
+ st=W.updateStats(st,11,18000);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.bestMs,14325);a.equal(st.days[11],18000);
+ a.deepEqual(W.updateStats(st,11,5000),st,'same day replay changes nothing');
+ st=W.updateStats(st,14,12000);a.equal(st.streak,1,'gap resets');a.equal(st.best,2);a.equal(st.bestMs,12000);a.equal(st.days[10],14325);
+ st=W.updateStats(st,15,30000);a.equal(st.streak,2);a.equal(st.bestMs,12000);
+ const bf=JSON.stringify(st);W.updateStats(st,16,1000);a.equal(JSON.stringify(st),bf,'input not mutated');
+ let s3=null;for(let d=0;d<100;d++)s3=W.updateStats(s3,d,20000-d);a.equal(s3.streak,100);a.equal(s3.best,100);a.equal(s3.bestMs,19901);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ // content
+ const CC=require('./content/color-word.json');for(const l of ['ko','en','ja']){const c=CC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
+  a.equal(c.js.names.length,4);a.equal(c.js.cl.length,4);a.deepEqual(Object.keys(c.js.rules).sort(),['i','m']);a.deepEqual(c.ui.cn,c.js.names)}
+ a.deepEqual(CC.ko.js.names,['빨강','파랑','초록','보라']);a.deepEqual(CC.ja.js.names,['あか','あお','みどり','むらさき']);a.deepEqual(CC.en.js.names,['Red','Blue','Green','Purple']);
+ a.deepEqual(CC.ko.js.rules,{i:'글자 색',m:'글자 뜻'});a.deepEqual(CC.ja.js.rules,{i:'文字の色',m:'文字の意味'});a.deepEqual(CC.en.js.rules,{i:'Ink color',m:'Word meaning'});
+}
 console.log('all tests passed');
