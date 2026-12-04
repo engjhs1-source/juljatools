@@ -726,4 +726,72 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  const PC=require('./content/proverb-quiz.json');for(const l of ['ko','en','ja']){const c=PC[l];a.equal(c.js.ranks.length,4);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
   for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>3,l+' '+k)}
 }
+// eyeball: 눈대중 테스트 / 目分量テスト / eyeball test
+{const E=require('./src/assets/eyeball.js');
+ a.equal(E.dayNumber(new Date(2026,0,1)),0);a.equal(E.dayNumber(new Date(2026,11,4,8)),337);
+ const r1=E.rng(7),r2=E.rng(7);for(let i=0;i<20;i++)a.equal(r1(),r2());
+ a.deepEqual(E.TYPES,['bar','pie','angle','ratio','dots']);
+ a.deepEqual(E.RANGE,{bar:[0,100],pie:[0,100],angle:[0,180],ratio:[0,200],dots:[0,99]});
+ a.deepEqual(E.TRUTH,{bar:[3,97],pie:[3,97],angle:[5,175],ratio:[20,180],dots:[8,60]});
+ const inside=(x,y,m)=>x>=m-1e-9&&x<=300-m+1e-9&&y>=m-1e-9&&y<=200-m+1e-9;
+ // makeRound: 종류마다 2,000번
+ for(const type of E.TYPES){const seen=new Set();
+  for(let k=0;k<2000;k++){const seed=k*7919+type.length,r=E.makeRound(type,E.rng(seed)),g=r.g;
+   a.equal(r.type,type);a.ok(Number.isInteger(r.v)&&r.v>=E.TRUTH[type][0]&&r.v<=E.TRUTH[type][1],type+' truth '+r.v);seen.add(r.v);
+   a.deepEqual(E.makeRound(type,E.rng(seed)),r,type+' deterministic');
+   if(type==='bar'){a.ok(g.w>=180&&g.w<=260);a.ok(g.h>0);a.ok(inside(g.x,g.y,0)&&inside(g.x+g.w,g.y+g.h,0),'bar inside')}
+   else if(type==='pie'){a.ok(g.r>=60&&g.r<=85);a.ok(inside(g.cx-g.r,g.cy-g.r,0)&&inside(g.cx+g.r,g.cy+g.r,0),'pie inside')}
+   else if(type==='angle'){a.ok(g.len>=70&&g.len<=90&&Number.isInteger(g.rot)&&g.rot>=0&&g.rot<=359);a.ok(inside(g.cx,g.cy,6),'vertex inside');
+    for(const d of [g.rot,g.rot+r.v]){const x=g.cx+g.len*Math.cos(d*Math.PI/180),y=g.cy+g.len*Math.sin(d*Math.PI/180);a.ok(inside(x,y,6),'ray end inside '+x+','+y)}}
+   else if(type==='ratio'){a.ok(g.bl===g.al*r.v/100,'bl exact');a.ok(g.al*1.8<=188);
+    a.ok(inside(g.ax,g.ay,6)&&inside(g.ax+g.al,g.ay,6),'A inside');a.ok(inside(g.bx,g.by,6)&&inside(g.bx,g.by+g.bl,6),'B inside');
+    // 선분 사이 거리: A 는 가로, B 는 세로
+    const dx=g.bx<g.ax?g.ax-g.bx:g.bx>g.ax+g.al?g.bx-(g.ax+g.al):0,dy=g.ay<g.by?g.by-g.ay:g.ay>g.by+g.bl?g.ay-(g.by+g.bl):0;
+    a.ok(Math.hypot(dx,dy)>=20,'gap '+dx+','+dy)}
+   else{a.equal(g.r,5);a.equal(g.pts.length,r.v,'dot count');
+    for(let i=0;i<g.pts.length;i++){a.ok(inside(g.pts[i][0],g.pts[i][1],10),'dot inside');
+     for(let j=0;j<i;j++)a.ok(Math.hypot(g.pts[i][0]-g.pts[j][0],g.pts[i][1]-g.pts[j][1])>=13,'dots apart')}}}
+  a.ok(seen.has(E.TRUTH[type][0])&&seen.has(E.TRUTH[type][1]),type+' covers both ends')}
+ // 점 60개를 아주 나쁜 난수로도 놓을 수 있다 (격자로 대체)
+ {const g=E.makeRound('dots',(()=>{let n=0;return ()=>n++<1?0.99999:0.5})()).g;a.equal(g.pts.length,60);
+  for(let i=0;i<60;i++)for(let j=0;j<i;j++)a.ok(Math.hypot(g.pts[i][0]-g.pts[j][0],g.pts[i][1]-g.pts[j][1])>=13,'fallback apart')}
+ // dailyRounds
+ {const key=rs=>rs.map(r=>r.type+r.v).sort().join();let prev=key(E.dailyRounds(-1));
+  for(let d=0;d<=800;d++){const rs=E.dailyRounds(d);a.equal(rs.length,5);a.deepEqual([...rs.map(r=>r.type)].sort(),[...E.TYPES].sort(),'one of each '+d);
+   if(d%40===0)a.deepEqual(E.dailyRounds(d),rs,'deterministic '+d);const k=key(rs);a.notEqual(k,prev,'differs from previous day '+d);prev=k}
+  const firsts=new Set();for(let d=0;d<60;d++)firsts.add(E.dailyRounds(d)[0].type);a.equal(firsts.size,5,'order is shuffled')}
+ // clampGuess
+ [['bar','',null],['bar','  ',null],['bar',NaN,null],['bar',null,null],['bar',undefined,null],['bar','abc',null],['bar',Infinity,null],
+  ['bar','42',42],['bar',42,42],['bar',' 42 ',42],['bar','４２',42],['bar',150,100],['bar',-5,0],['bar',41.6,42],['bar','41.4',41],
+  ['pie',101,100],['angle',200,180],['angle','90',90],['ratio',250,200],['ratio',0,0],['dots',120,99],['dots','-1',0],['dots','12',12]].forEach(([t,x,y])=>a.equal(E.clampGuess(t,x),y,'clamp '+t+' '+x));
+ // points
+ a.equal(E.points('bar',37,42),75);a.equal(E.points('bar',42,37),75);a.equal(E.points('pie',50,50),100);a.equal(E.points('pie',3,100),0);
+ a.equal(E.points('angle',90,60),0);a.equal(E.points('angle',90,87),90);a.equal(E.points('angle',90,91),97);a.equal(E.points('angle',90,89),97);a.equal(E.points('angle',90,61),3);
+ a.equal(E.points('ratio',120,110),60);a.equal(E.points('ratio',120,95),0);a.equal(E.points('ratio',100,100),100);
+ a.equal(E.points('dots',40,44),75);a.equal(E.points('dots',10,30),0);a.equal(E.points('dots',8,9),69);a.equal(E.points('dots',60,60),100);
+ for(const t of E.TYPES)for(let v=E.TRUTH[t][0];v<=E.TRUTH[t][1];v+=7)for(let g=E.RANGE[t][0];g<=E.RANGE[t][1];g+=3){const p=E.points(t,v,g);a.ok(Number.isInteger(p)&&p>=0&&p<=100)}
+ // grade / rank
+ [[100,0],[90,0],[89,1],[70,1],[69,2],[40,2],[39,3],[0,3]].forEach(([p,g])=>a.equal(E.grade(p),g,'grade '+p));
+ a.deepEqual(E.EMO,['🎯','🟩','🟨','⬜']);
+ [[500,0],[450,0],[449,1],[380,1],[379,2],[300,2],[299,3],[200,3],[199,4],[0,4]].forEach(([t,k])=>a.equal(E.rank(t),k,'rank '+t));
+ // shareText
+ a.equal(E.shareText('ko',338,[95,75,50,80,10],'https://juljatools.com/ko/eyeball/'),'눈대중 테스트 12/5  310/500\n🎯🟩🟨🟩⬜\nhttps://juljatools.com/ko/eyeball/');
+ a.equal(E.shareText('en',0,[100,100,100,100,100],'u'),'Eyeball test 1/1  500/500\n🎯🎯🎯🎯🎯\nu');
+ a.equal(E.shareText('ja',58,[0,39,40,69,70],'https://juljatools.com/ja/eyeball/'),'目分量テスト 2/28  218/500\n⬜⬜🟨🟨🟩\nhttps://juljatools.com/ja/eyeball/');
+ a.equal(E.shareText('en',1,[50],'').split('\n').length,2);
+ // updateStats
+ let st=E.updateStats(null,10,[90,80,70,60,50]);a.deepEqual(st,{last:10,streak:1,best:1,bestTotal:350,days:{10:[90,80,70,60,50]}});
+ st=E.updateStats(st,11,[10,10,10,10,10]);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.bestTotal,350,'bestTotal keeps the highest');
+ a.deepEqual(E.updateStats(st,11,[100,100,100,100,100]),st,'same day replay changes nothing');
+ st=E.updateStats(st,14,[100,100,100,100,90]);a.equal(st.streak,1,'gap resets');a.equal(st.best,2);a.equal(st.bestTotal,490,'new best total');a.deepEqual(st.days[11],[10,10,10,10,10]);
+ st=E.updateStats(st,15,[0,0,0,0,0]);a.equal(st.streak,2);a.equal(st.bestTotal,490);
+ const bf=JSON.stringify(st);E.updateStats(st,16,[1,1,1,1,1]);a.equal(JSON.stringify(st),bf,'input not mutated');
+ const pin=[10,20];const s5=E.updateStats({},3,pin);pin.push(99);a.deepEqual(s5.days[3],[10,20],'list copied');
+ a.deepEqual(E.updateStats({last:'x',streak:'y',bestTotal:'z'},5,[0]),{last:5,streak:1,best:1,bestTotal:0,days:{5:[0]}},'bad stored values');
+ let s3=null;for(let d=0;d<100;d++)s3=E.updateStats(s3,d,[1,1,1,1,1]);a.equal(s3.streak,100);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ // content
+ const EC=require('./content/eyeball.json');for(const l of ['ko','en','ja']){const c=EC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
+  for(const t of E.TYPES){a.ok(c.js.q[t]&&c.js.types[t]&&c.ui['t_'+t],l+' '+t)}}
+}
 console.log('all tests passed');

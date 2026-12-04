@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz", "eyeball"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -412,6 +412,30 @@ def body(tool, u):
 <p class="pq-rec" id="pq-rec" hidden></p><div class="row"><button type="button" class="btn" id="pq-again">{u["again"]}</button><button type="button" class="btn ghost" id="pq-share-s">{u["share_s"]}</button></div></section>
 <div class="pq-foot">{{SOUND}}</div></div>'''
 
+    if tool == "eyeball":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        chips = "".join(f'<button type="button" class="chip" id="eb-t-{k}" aria-pressed="{"true" if k == "all" else "false"}">{u["t_" + k]}</button>' for k in ("all", "bar", "pie", "angle", "ratio", "dots"))
+        return f'''<div class="panel eb" id="eb"><p class="eb-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="eb-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="eb-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="eb-tab-f" aria-pressed="false">{u["tab_f"]}</button></div>
+<p class="eb-prac" id="eb-prac" hidden>{u["practice"]}</p>
+<div class="eb-fopts" id="eb-fopts" hidden><div class="chips" role="group" aria-label="{u["f_type"]}">{chips}</div></div>
+<div id="eb-play"><div class="eb-bar"><span class="eb-meta" id="eb-dbar"><span>{u["round"]} <b id="eb-prog">1 / 5</b></span><span>{u["sum"]} <b id="eb-sum">0</b></span></span>
+<span class="eb-meta" id="eb-fbar" hidden><span>{u["f_n"]} <b id="eb-fn">0</b></span><span>{u["f_avg"]} <b id="eb-favg">-</b></span></span></div>
+<p class="eb-q" id="eb-q" tabindex="-1"></p>
+<div class="eb-stw"><svg id="eb-stage" class="eb-svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{u["stage"]}" data-type=""></svg>
+<div class="eb-dt" id="eb-dt" aria-hidden="true" hidden><i></i></div><button type="button" class="btn eb-show" id="eb-show" hidden>{u["show"]}</button></div>
+<div class="eb-ans"><input type="range" id="eb-range" class="eb-range" min="0" max="100" step="1" value="50" aria-label="{u["slider"]}">
+<div class="eb-row"><label class="sr" for="eb-in">{u["answer"]}</label><input type="number" id="eb-in" class="eb-in" inputmode="numeric" step="1" min="0" max="100" autocomplete="off" aria-describedby="eb-q"><span class="eb-unit" id="eb-unit" aria-hidden="true">%</span>
+<span class="eb-btns"><button type="button" class="btn" id="eb-go">{u["go"]}</button><button type="button" class="btn" id="eb-nx" hidden>{u["next"]}</button></span></div></div>
+<p class="eb-fb" id="eb-fb" aria-live="polite"></p></div>
+<section class="eb-res" id="eb-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="eb-marks" id="eb-marks" role="img" aria-label=""></div><div class="stats">{stat("eb-total", u["total"])}{stat("eb-rank", u["rank"])}{stat("eb-streak", u["streak"])}{stat("eb-record", u["record"])}</div>
+<p class="eb-rec" id="eb-recnote" hidden></p>
+<div class="row"><button type="button" class="btn" id="eb-share">{u["share"]}</button><button type="button" class="btn ghost" id="eb-to-f">{u["to_f"]}</button></div>
+<p class="meta" id="eb-next-w">{u["next_in"]} <b class="eb-cd" id="eb-next" role="timer">--:--:--</b></p>
+<p class="sub">{u["list"]}</p><ol class="eb-list" id="eb-list"></ol></section>
+<div class="eb-foot">{{SOUND}}</div></div>'''
+
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
 
@@ -498,7 +522,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq", "eyeball": "eb"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))
