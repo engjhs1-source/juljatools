@@ -445,9 +445,16 @@ def write(rel, text):
         f.write(text)
 
 
+NEW_COUNT = 3  # 가장 최근에 추가한 도구 몇 개에 '새 도구' 표시를 붙일지
+
+
 def tool_list(lang, skip=None):
+    """새로 만든 도구가 맨 위에 오도록 TOOLS 의 역순으로 늘어놓는다"""
+    new = set(TOOLS[-NEW_COUNT:])
+    badge = f' <em class="new">{e(SITE[lang]["new"])}</em>'
     return '<ul class="tools">' + "".join(
-        f'<li><a href="/{lang}/{t}/"><b>{e(C[t][lang]["name"])}</b><span>{e(C[t][lang]["one"])}</span></a></li>' for t in TOOLS if t != skip) + "</ul>"
+        f'<li data-slug="{t}"><a href="/{lang}/{t}/"><b>{e(C[t][lang]["name"])}{badge if t in new else ""}</b><span>{e(C[t][lang]["one"])}</span></a></li>'
+        for t in reversed(TOOLS) if t != skip) + "</ul>"
 
 
 def main():
@@ -457,7 +464,10 @@ def main():
     for lang in LANGS:
         s = SITE[lang]
         write(f"{lang}/index.html", page(lang, "", s["home_title"], s["home_desc"],
-              f'<h1>{e(s["home_h1"])}</h1><p class="intro">{e(s["home_intro"])}</p>{tool_list(lang)}'))
+              f'<h1>{e(s["home_h1"])}</h1><p class="intro">{e(s["home_intro"])}</p>'
+              f'<section class="more recent" id="jt-recent" hidden><h2>{e(s["recent"])}</h2><ul class="tools"></ul></section>'
+              f'<h2 class="all-h" id="jt-all-h" hidden>{e(s["all"])}</h2>{tool_list(lang)}',
+              '<script src="/assets/common.js"></script>'))
         urls.append(f"{lang}/")
         write(f"{lang}/privacy/index.html", page(lang, "privacy/", f'{s["privacy"]} | {BRAND}', s["privacy_body"][0],
               f'<h1>{e(s["privacy"])}</h1>' + "".join(f"<p>{e(p)}</p>" for p in s["privacy_body"])))
