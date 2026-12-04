@@ -794,4 +794,70 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
   for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
   for(const t of E.TYPES){a.ok(c.js.q[t]&&c.js.types[t]&&c.ui['t_'+t],l+' '+t)}}
 }
+// idiom-tiles: 사자성어 맞추기 / 四字熟語パズル / idiom builder
+{const Q=require('./src/assets/idiom-tiles.js');const LS=['ko','en','ja'];
+ const STOP=new Set('a an the of to in on at by for with from up down over under out off into as is are was be it its your my his her their our you i we they he she them us that this and or but not no so than then when what who how all every one someone something there'.split(' '));
+ // 문항 규칙
+ for(const l of LS){const I=Q.ITEMS[l],seen=new Set();a.equal(I.length,80,l+' count');
+  for(const o of I){a.ok(!seen.has(o.w),l+' dup '+o.w);seen.add(o.w);a.ok(typeof o.m==='string'&&o.m.trim().length>0,l+' m '+o.w);a.ok(!o.m.includes(o.w),l+' m has answer '+o.w);
+   if(l==='ko'){a.ok(/^[가-힣]{4}$/.test(o.w),'ko w '+o.w);a.ok(/^[㐀-䶿一-鿿豈-﫿]{4}$/.test(o.h),'ko h '+o.h);a.ok(o.m.length<=45,'ko m len '+o.w);
+    for(let k=0;k<3;k++)a.ok(!o.m.includes(o.w.slice(k,k+2)),'ko m leaks '+o.w)}
+   if(l==='ja'){a.ok(/^[㐀-䶿一-鿿]{4}$/.test(o.w),'ja w '+o.w);a.ok(/^[ぁ-ゖ]{4,}$/.test(o.y),'ja y '+o.y);a.ok(o.m.length<=45,'ja m len '+o.w);
+    a.ok(!o.m.includes(o.w.slice(0,2))&&!o.m.includes(o.w.slice(2)),'ja m leaks '+o.w)}
+   if(l==='en'){a.ok(/^[a-z]+( [a-z]+){2,4}$/.test(o.w),'en w '+o.w);a.ok(o.m.length<=90,'en m len '+o.w);
+    const mw=new Set(o.m.toLowerCase().match(/[a-z]+/g));for(const x of o.w.split(' '))if(!STOP.has(x))a.ok(!mw.has(x),'en m uses '+x+' ('+o.w+')');
+    a.ok(o.w.split(' ').filter(x=>!STOP.has(x)).length>=2||o.w.split(' ').length===3,'en content words '+o.w)}}}
+ // parts
+ const idx=(l,w)=>Q.ITEMS[l].findIndex(o=>o.w===w);
+ a.deepEqual(Q.parts('ko',idx('ko','고진감래')),['고','진','감','래']);a.deepEqual(Q.parts('ko',idx('ko','다다익선')),['다','다','익','선']);
+ a.deepEqual(Q.parts('ja',idx('ja','一石二鳥')),['一','石','二','鳥']);a.deepEqual(Q.parts('en',idx('en','break the ice')),['break','the','ice']);
+ a.deepEqual(Q.parts('en',idx('en','no pain no gain')),['no','pain','no','gain']);
+ for(const l of LS)Q.ITEMS[l].forEach((o,i)=>{const p=Q.parts(l,i);a.equal(p.join(l==='en'?' ':''),o.w);if(l!=='en')a.equal(p.length,4)});
+ // tiles
+ const cnt=arr=>{const m=new Map();for(const x of arr)m.set(x,(m.get(x)||0)+1);return m};
+ for(const l of LS)Q.ITEMS[l].forEach((o,i)=>{const p=Q.parts(l,i),pc=cnt(p),orders=new Set();
+  for(let s=0;s<50;s++){const t=Q.tiles(l,i,s);a.equal(t.length,8);a.deepEqual(t,Q.tiles(l,i,s),'deterministic');orders.add(t.join('|'));
+   const tc=cnt(t);for(const [u,n] of pc)a.equal(tc.get(u),n,l+' '+o.w+' unit '+u);
+   const dec=[];const left=new Map(pc);for(const x of t){if(left.get(x)>0)left.set(x,left.get(x)-1);else dec.push(x)}
+   a.equal(dec.length,8-p.length);for(const d of dec)a.ok(!pc.has(d),'decoy equals answer unit');a.equal(new Set(dec).size,dec.length,'decoys distinct');
+   for(const d of dec)a.ok(Q.ITEMS[l].some((q,j)=>j!==i&&Q.parts(l,j).includes(d)),'decoy from another item');
+   a.ok(!p.every((u,k)=>t[k]===u),'answer not in order at front '+o.w+' seed '+s)}
+  a.ok(orders.size>1,'order varies '+o.w)});
+ // check
+ const g=idx('ko','고진감래');a.deepEqual(Q.check('ko',g,['고','진','감','래']),[true,true,true,true]);a.deepEqual(Q.check('ko',g,['고','감','진','래']),[true,false,false,true]);
+ a.deepEqual(Q.check('ko',g,['고',null,'감','래']),[true,false,true,true]);
+ const e=idx('en','piece of cake');a.deepEqual(Q.check('en',e,['piece','of','cake']),[true,true,true]);a.deepEqual(Q.check('en',e,['piece','of','pie']),[true,true,false]);
+ const dd=idx('ko','다다익선'),t=Q.tiles('ko',dd,3),d1=t.indexOf('다'),d2=t.lastIndexOf('다');a.ok(d1!==d2);
+ a.deepEqual(Q.check('ko',dd,[t[d2],t[d1],'익','선']),[true,true,true,true],'duplicate units interchangeable');
+ a.deepEqual(Q.check('en',idx('en','no pain no gain'),['no','pain','no','gain']),[true,true,true,true]);a.deepEqual(Q.check('en',idx('en','no pain no gain'),['pain','no','no','gain']),[false,false,true,true]);
+ // dailySet
+ for(const l of LS){let prev=Q.dailySet(l,-1);
+  for(let d=0;d<=800;d++){const s=Q.dailySet(l,d);a.deepEqual(s,Q.dailySet(l,d));a.equal(s.length,5);a.equal(new Set(s).size,5);
+   for(const i of s)a.ok(Number.isInteger(i)&&i>=0&&i<80);a.ok(!s.some(i=>prev.includes(i)),l+' overlap day '+d);prev=s}
+  a.notDeepEqual(Q.dailySet(l,10),Q.dailySet(l,12))}
+ // mark
+ a.equal(Q.mark(1,false,true),'a');a.equal(Q.mark(1,true,true),'b');a.equal(Q.mark(2,false,true),'b');a.equal(Q.mark(3,false,false),'x');a.equal(Q.mark(1,false,false),'x');
+ // shareText
+ a.equal(Q.shareText('ko',338,['a','a','b','a','x'],'https://juljatools.com/ko/idiom-tiles/'),'사자성어 맞추기 12/5  4/5\n🟩🟩🟨🟩⬜\nhttps://juljatools.com/ko/idiom-tiles/');
+ a.equal(Q.shareText('en',0,'xxxxx','u'),'Idiom builder 1/1  0/5\n⬜⬜⬜⬜⬜\nu');
+ a.equal(Q.shareText('ja',58,'aaaab','https://juljatools.com/ja/idiom-tiles/'),'四字熟語パズル 2/28  5/5\n🟩🟩🟩🟩🟨\nhttps://juljatools.com/ja/idiom-tiles/');
+ // updateStats
+ let st=Q.updateStats(null,10,['a','b','x','a','a']);a.deepEqual(st,{last:10,streak:1,best:1,days:{10:'abxaa'}});
+ st=Q.updateStats(st,11,'aaaaa');a.equal(st.streak,2);a.equal(st.best,2);
+ a.deepEqual(Q.updateStats(st,11,'xxxxx'),st,'same day replay changes nothing');
+ st=Q.updateStats(st,14,'axaxa');a.equal(st.streak,1);a.equal(st.best,2);a.equal(st.days[14],'axaxa');
+ const keep=Q.updateStats({last:9,streak:3,best:5,days:{},cur:{d:10,m:'ab'}},10,'abxaa');a.ok(!('cur' in keep),'progress dropped once the day is stored');a.equal(keep.streak,4);a.equal(keep.best,5);
+ let s2=null;for(let d=0;d<100;d++)s2=Q.updateStats(s2,d,'aaaaa');a.equal(s2.streak,100);a.equal(Object.keys(s2.days).length,60);
+ const before=JSON.stringify(st);Q.updateStats(st,15,'aaaaa');a.equal(JSON.stringify(st),before,'input not mutated');
+ // practiceOrder
+ for(const l of LS)for(const s of [0,1,42,123456789]){const o=Q.practiceOrder(l,s);a.equal(o.length,80);a.deepEqual([...o].sort((x,y)=>x-y),[...Array(80).keys()]);a.deepEqual(o,Q.practiceOrder(l,s))}
+ a.notDeepEqual(Q.practiceOrder('ko',1),Q.practiceOrder('ko',2));
+ // rng / dayNumber
+ const r1=Q.rng(7),r2=Q.rng(7);for(let i=0;i<50;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(Q.dayNumber(new Date(2026,0,1)),0);a.equal(Q.dayNumber(new Date(2026,11,5,12)),338);
+ // content
+ const IC=require('./content/idiom-tiles.json');for(const l of LS){const c=IC[l];a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
+  for(const k of ['a','b','x'])a.ok(c.js.tags[k],l+' tag '+k)}
+}
 console.log('all tests passed');

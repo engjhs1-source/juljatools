@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz", "eyeball"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz", "eyeball", "idiom-tiles"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -436,6 +436,26 @@ def body(tool, u):
 <p class="sub">{u["list"]}</p><ol class="eb-list" id="eb-list"></ol></section>
 <div class="eb-foot">{{SOUND}}</div></div>'''
 
+    if tool == "idiom-tiles":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        dots = "<i></i>" * 5
+        return f'''<div class="panel ij" id="ij"><p class="ij-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="ij-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="ij-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="ij-tab-f" aria-pressed="false">{u["tab_f"]}</button></div>
+<p class="ij-prac" id="ij-prac" hidden>{u["practice"]}</p>
+<div id="ij-play"><div class="ij-bar"><span class="ij-meta" id="ij-dbar"><b id="ij-prog">1 / 5</b><span class="ij-dots" id="ij-dots" aria-hidden="true">{dots}</span></span>
+<span class="ij-meta" id="ij-fbar" hidden><span>{u["f_n"]} <b id="ij-fn">0</b></span><span>{u["f_tot"]} <b id="ij-ftot">0</b></span></span></div>
+<p class="ij-clue" id="ij-clue" data-i=""><span class="ij-lab">{u["clue"]}</span> <span id="ij-mt"></span></p>
+<div class="ij-slots" id="ij-slots" role="group" aria-label="{u["slots"]}"></div>
+<div class="ij-tiles" id="ij-tiles" role="group" aria-label="{u["tiles"]}"></div>
+<div class="ij-acts"><button type="button" class="btn ghost" id="ij-hint">{u["hint"]}</button><button type="button" class="btn ghost" id="ij-clear">{u["clear"]}</button><button type="button" class="btn ghost" id="ij-skip">{u["skip"]}</button><button type="button" class="btn" id="ij-nx" hidden>{u["next"]}</button></div>
+<p class="ij-fb" id="ij-fb" aria-live="polite"></p></div>
+<section class="ij-res" id="ij-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="ij-marks" id="ij-marks" role="img"></div><div class="stats">{stat("ij-score", u["score"])}{stat("ij-streak", u["streak"])}</div>
+<div class="row"><button type="button" class="btn" id="ij-share">{u["share"]}</button><button type="button" class="btn ghost" id="ij-more">{u["more"]}</button></div>
+<p class="meta" id="ij-next-w">{u["next_in"]} <b class="ij-clock" id="ij-next" role="timer">--:--:--</b></p>
+<p class="sub">{u["list"]}</p><ol class="ij-list" id="ij-list"></ol></section>
+<div class="ij-foot">{{SOUND}}</div></div>'''
+
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
 
@@ -522,7 +542,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq", "eyeball": "eb"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq", "eyeball": "eb", "idiom-tiles": "ij"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))
