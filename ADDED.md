@@ -4,7 +4,7 @@
 기간: 2026-12-03 17:00 ~ 2026-12-06 23:00 (KST), 홀수 시 정각.
 
 ## 이미 있는 도구 (중복 금지)
-char-counter, ladder, team-split, image-resize, text-convert(ko 한영타/en 대소문자/ja 전각반각), hangul-romanize, number-words, age-calc(음력 포함), word-quiz, which-right, time-sense, rps-brain, color-word,
+char-counter, ladder, team-split, image-resize, text-convert(ko 한영타/en 대소문자/ja 전각반각), hangul-romanize, number-words, age-calc(음력 포함), word-quiz, which-right, time-sense, rps-brain, color-word, proverb-quiz,
 id-photo, mosaic, gif-maker, typing-test, screen-recorder
 
 ## 고르는 원칙
@@ -37,3 +37,4 @@ id-photo, mosaic, gif-maker, typing-test, screen-recorder
 - 12/4 07시: color-word 구현 도중 사용자가 "이제 멈추고 저녁 7시부터 다시 시작"이라고 해서 중단, 올리지 않음.
 - 12/4 19시(재개): color-word (색깔 글자 게임 / 色と文字のゲーム / color word game, 스트룹). 글자 색 또는 글자 뜻을 규칙에 따라 고르기. 오늘의 20문제(앞 10문제는 색, 뒤 10문제는 색·뜻 혼합, 실수당 2초)와 30초 모드. 검수: 단위 테스트 통과, 시계를 고정한 브라우저에서 3개 화면 크기 × 3개 언어로 플레이(표시된 낱말·실제 글자 색·정답을 내 별도 계산과 대조, 20문제 순서와 구성, 실수 잠금, 합계 시간, 저장·새로고침·공유, 연습이 기록을 덮지 않음, 탭 이탈 취소, 30초 모드 규칙 단계), 기존 도구 회귀 FAILS 0.
 - 12/4 20시(사용자 요청, 회차 외): 첫 화면 개선. (1) 최근에 쓴 도구를 맨 위 상자에 최근 순 4개까지 표시(도구 페이지를 열면 이 브라우저에만 기록, jt-recent, 최대 8개, 언어 공통). (2) 도구 목록을 새로 만든 순서로(TOOLS 역순) 바꾸고 최근 3개에 "새 도구" 표시. 새 도구는 지금처럼 TOOLS 맨 끝에 추가하면 자동으로 맨 위에 온다. 개인정보 안내문에 문구 추가. 검수: 브라우저 2개 화면 크기에서 순서·표시·기록·언어 전환·잘못된 저장값·저장소 차단 확인, 기존 도구 회귀 FAILS 0.
+- 12/4 21시: proverb-quiz (속담 퀴즈 / ことわざクイズ / proverb quiz). 속담 앞부분을 보고 뒷부분을 4개 중에서 고르기, 답마다 뜻 한 줄. 오늘의 10문제(공유·연속 기록, 틀린 속담 먼저 복습)와 서바이벌(목숨 3개, 문제당 10초). 속담 언어별 80개를 내가 전부 읽어 표현 확인(고친 것 없음, 특정 집단을 깎아내리는 속담은 처음부터 제외). 검수: 단위 테스트 통과, 브라우저 3개 화면 크기 × 3개 언어에서 실제로 풂(보기 4개 구성·순서, 정답·오답 표시, 뜻, 결과·저장·새로고침·공유, 서바이벌 시간 초과·목숨·일시정지·최고 기록), 기존 도구 회귀 FAILS 0, 첫 화면 맨 위에 새 도구로 표시되는 것 확인.

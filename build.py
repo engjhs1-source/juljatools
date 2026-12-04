@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -389,6 +389,29 @@ def body(tool, u):
 <p class="cw-rec" id="cw-trec" hidden></p><div class="row"><button type="button" class="btn" id="cw-again">{u["again"]}</button><button type="button" class="btn ghost" id="cw-share-t">{u["share_t"]}</button></div></section>
 <div class="cw-foot">{{SOUND}}</div></div>'''
 
+    if tool == "proverb-quiz":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        dots = "<i></i>" * 10
+        opts = "".join(f'<button type="button" class="btn ghost pq-o" id="pq-o{k}" aria-keyshortcuts="{k + 1}"></button>' for k in range(4))
+        return f'''<div class="panel pq" id="pq"><p class="pq-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="pq-top"><div class="pq-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="pq-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="pq-tab-s" aria-pressed="false">{u["tab_s"]}</button></div></div>
+<p class="pq-prac" id="pq-prac" hidden>{u["practice"]}</p>
+<div class="pq-bar" id="pq-bar"><span class="pq-meta" id="pq-dbar"><b id="pq-prog"></b><span class="pq-dots" id="pq-dots" aria-hidden="true">{dots}</span></span>
+<span class="pq-meta" id="pq-sbar" hidden><span><span class="sr">{u["lives"]} </span><b class="pq-lives" id="pq-lives" role="img" aria-label=""></b></span><span>{u["pts"]} <b id="pq-pts">0</b></span><span>{u["best"]} <b id="pq-sbest">-</b></span></span></div>
+<div class="pq-time" id="pq-time" role="progressbar" aria-label="{u["time"]}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10" hidden><i></i></div>
+<div id="pq-play"><p class="pq-s" id="pq-s" tabindex="-1"></p>
+<div class="pq-opts" role="group" aria-label="{u["choices"]}">{opts}</div>
+<div class="pq-after"><p class="pq-fb" id="pq-fb" aria-live="polite"></p><div class="pq-nxw"><button type="button" class="btn" id="pq-nx" hidden>{u["next"]}</button></div></div></div>
+<div class="pq-start" id="pq-sstart" hidden><p>{u["s_intro"]}</p><button type="button" class="btn" id="pq-start">{u["start"]}</button></div>
+<section class="pq-res" id="pq-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="pq-marks" id="pq-marks" role="img"></div><div class="stats">{stat("pq-score", u["score"])}{stat("pq-rank", u["rank"])}{stat("pq-streak", u["streak"])}</div>
+<div class="row"><button type="button" class="btn" id="pq-share">{u["share"]}</button><button type="button" class="btn ghost" id="pq-to-s">{u["to_s"]}</button></div>
+<p class="meta" id="pq-next-w">{u["next_in"]} <b class="pq-clock" id="pq-next" role="timer">--:--:--</b></p>
+<p class="sub">{u["list"]}</p><ol class="pq-list" id="pq-list"></ol></section>
+<section class="pq-res" id="pq-sres" hidden><h2 class="ip-h">{u["s_over"]}</h2><div class="stats">{stat("pq-spts", u["s_pts"])}{stat("pq-best", u["s_best"])}</div>
+<p class="pq-rec" id="pq-rec" hidden></p><div class="row"><button type="button" class="btn" id="pq-again">{u["again"]}</button><button type="button" class="btn ghost" id="pq-share-s">{u["share_s"]}</button></div></section>
+<div class="pq-foot">{{SOUND}}</div></div>'''
+
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
 
@@ -475,7 +498,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

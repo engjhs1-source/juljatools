@@ -671,4 +671,59 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.deepEqual(CC.ko.js.names,['빨강','파랑','초록','보라']);a.deepEqual(CC.ja.js.names,['あか','あお','みどり','むらさき']);a.deepEqual(CC.en.js.names,['Red','Blue','Green','Purple']);
  a.deepEqual(CC.ko.js.rules,{i:'글자 색',m:'글자 뜻'});a.deepEqual(CC.ja.js.rules,{i:'文字の色',m:'文字の意味'});a.deepEqual(CC.en.js.rules,{i:'Ink color',m:'Word meaning'});
 }
+// proverb-quiz: 속담 퀴즈 / ことわざクイズ / proverb quiz
+{const P=require('./src/assets/proverb-quiz.js');const JN={ko:' ',en:' ',ja:''};
+ for(const l of ['ko','en','ja']){const I=P.ITEMS[l],sa=new Set(),sb=new Set();
+  a.equal(I.length,80,l+' count');
+  I.forEach((o,i)=>{a.deepEqual(Object.keys(o).sort(),['a','b','why'],l+' keys '+i);
+   for(const k of ['a','b','why'])a.ok(typeof o[k]==='string'&&o[k].trim()!==''&&o[k]===o[k].trim(),l+' '+k+' '+i);
+   a.ok(!sa.has(o.a),l+' dup a '+o.a);sa.add(o.a);a.ok(!sb.has(o.b),l+' dup b '+o.b);sb.add(o.b);
+   if(l==='ja'){a.ok(Array.from(o.b).length>=3,'ja b len '+o.b);a.ok(!/\s/.test(o.a+o.b),'ja space '+o.a)}
+   else a.ok(o.b.split(/\s+/).length>=2,l+' b words '+o.b);
+   if(l==='en')a.ok(o.why.length<=110,'en why '+o.why);else a.ok(Array.from(o.why).length<=60,l+' why '+o.why);
+   a.ok(!/—/.test(o.a+o.b+o.why),l+' em dash '+i);
+   a.equal(P.full(l,i),o.a+JN[l]+o.b)})}
+ a.equal(P.full('ko',0),'가는 말이 고와야 오는 말이 곱다');a.equal(P.full('ja',0),'猿も木から落ちる');a.equal(P.full('en',0),'Actions speak louder than words');
+ // rng / dayNumber
+ const r1=P.rng(7),r2=P.rng(7);for(let i=0;i<50;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(P.dayNumber(new Date(2026,0,1)),0);a.equal(P.dayNumber(new Date(2026,0,1,23,59)),0);a.equal(P.dayNumber(new Date(2026,11,4,8)),337);a.equal(P.dayNumber(new Date(2025,11,31)),-1);
+ // dailySet
+ for(const l of ['ko','en','ja']){let prev=P.dailySet(l,-1);
+  for(let d=0;d<=800;d++){const s=P.dailySet(l,d);a.deepEqual(s,P.dailySet(l,d),l+' deterministic '+d);a.equal(s.length,10);a.equal(new Set(s).size,10,l+' distinct '+d);
+   for(const i of s)a.ok(Number.isInteger(i)&&i>=0&&i<80);
+   a.ok(!s.some(i=>prev.includes(i)),l+' overlap day '+d);prev=s}
+  a.notDeepEqual(P.dailySet(l,10),P.dailySet(l,18));
+  const used=new Set();for(let d=0;d<8;d++)P.dailySet(l,d).forEach(i=>used.add(i));a.equal(used.size,80,l+' coverage')}
+ // options
+ for(const l of ['ko','en','ja']){const I=P.ITEMS[l];
+  for(let i=0;i<I.length;i++){const seen=new Set();
+   for(let s=0;s<200;s++){const o=P.options(l,i,s);a.equal(o.length,4);a.equal(new Set(o).size,4,l+' distinct opts');
+    a.equal(o.filter(x=>x===i).length,1,l+' contains i');for(const x of o)a.ok(Number.isInteger(x)&&x>=0&&x<I.length);
+    a.deepEqual(o,P.options(l,i,s),l+' opts deterministic');a.equal(new Set(o.map(x=>I[x].b)).size,4,l+' b distinct');
+    seen.add(o.filter(x=>x!==i).sort((x,y)=>x-y).join(','))}
+   a.ok(seen.size>=150,l+' distractors vary '+i+' '+seen.size)}
+  for(const i of [0,13,27,51,79]){const c=[0,0,0,0];for(let s=0;s<1000;s++)c[P.options(l,i,s).indexOf(i)]++;
+   for(const n of c)a.ok(n>=200&&n<=300,l+' position balance '+i+' '+c)}}
+ // mark / shareText
+ a.equal(P.mark(true),'a');a.equal(P.mark(false),'x');
+ a.equal(P.shareText('ko',337,['a','a','x','a','a','a','a','x','a','a'],'https://juljatools.com/ko/proverb-quiz/'),'속담 퀴즈 12/4  8/10\n🟩🟩⬜🟩🟩🟩🟩⬜🟩🟩\nhttps://juljatools.com/ko/proverb-quiz/');
+ a.equal(P.shareText('en',0,'xxxxxxxxxx','u'),'Proverb quiz 1/1  0/10\n⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜\nu');
+ a.equal(P.shareText('ja',58,'aaaaaaaaaa','https://juljatools.com/ja/proverb-quiz/'),'ことわざクイズ 2/28  10/10\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nhttps://juljatools.com/ja/proverb-quiz/');
+ // updateStats
+ let st=P.updateStats(null,10,'aaxaaaaaaa'.split(''));a.deepEqual(st,{last:10,streak:1,best:1,days:{10:'aaxaaaaaaa'}});
+ st=P.updateStats(st,11,'aaaaaaaaaa');a.equal(st.streak,2);a.equal(st.best,2);
+ a.deepEqual(P.updateStats(st,11,'xxxxxxxxxx'),st,'same day replay changes nothing');
+ st=P.updateStats(st,14,'axaxaxaxax');a.equal(st.streak,1);a.equal(st.best,2);a.equal(st.days[14],'axaxaxaxax');a.equal(st.days[11],'aaaaaaaaaa');
+ let s3=null;for(let d=0;d<100;d++)s3=P.updateStats(s3,d,'aaaaaaaaaa');a.equal(s3.streak,100);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ const bf=JSON.stringify(st);P.updateStats(st,15,'aaaaaaaaaa');a.equal(JSON.stringify(st),bf,'input not mutated');
+ a.deepEqual(P.updateStats({last:'x',streak:'y'},5,'a'),{last:5,streak:1,best:1,days:{5:'a'}},'bad stored values');
+ // rank
+ [[0,0],[4,0],[5,1],[7,1],[8,2],[9,2],[10,3]].forEach(([n,k])=>a.equal(P.rank('ko',n),k,'rank '+n));
+ // survivalOrder
+ for(const l of ['ko','en','ja']){const o=P.survivalOrder(l,12345);a.equal(o.length,80);a.deepEqual([...o].sort((x,y)=>x-y),[...Array(80).keys()]);
+  a.deepEqual(o,P.survivalOrder(l,12345));a.notDeepEqual(o,P.survivalOrder(l,54321))}
+ // content
+ const PC=require('./content/proverb-quiz.json');for(const l of ['ko','en','ja']){const c=PC[l];a.equal(c.js.ranks.length,4);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>3,l+' '+k)}
+}
 console.log('all tests passed');
