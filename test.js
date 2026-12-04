@@ -860,4 +860,66 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
   for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k);
   for(const k of ['a','b','x'])a.ok(c.js.tags[k],l+' tag '+k)}
 }
+// word-memory: 단어 기억 게임 / 単語記憶ゲーム / word memory game
+{const M=require('./src/assets/word-memory.js');const LS=['ko','en','ja'];
+ // WORDS: word-quiz 와 같은 낱말 (복사본)
+ const WQ=require('./src/assets/word-quiz.js').WORDS;
+ for(const l of LS){a.equal(M.WORDS[l].length,240,l+' 240');a.equal(new Set(M.WORDS[l].map(o=>o.w)).size,240,l+' unique');
+  M.WORDS[l].forEach((o,i)=>{a.equal(o.w,WQ[l][i].w);if(l==='ja'){a.ok(typeof o.d==='string'&&o.d.length>0,'ja d '+i);a.equal(o.d,WQ[l][i].d)}else a.ok(!('d' in o))});
+  a.equal(new Set(M.WORDS[l].map((o,i)=>M.label(l,i))).size,240,l+' labels unique')}
+ // label
+ const ix=(l,w)=>M.WORDS[l].findIndex(o=>o.w===w);
+ a.equal(M.label('ko',ix('ko','고양이')),'고양이');a.equal(M.label('en',ix('en','tiger')),'Tiger');a.equal(M.label('en',ix('en','butterfly')),'Butterfly');
+ a.equal(M.label('ja',ix('ja','ねこ')),'猫(ねこ)');a.equal(M.label('ja',ix('ja','けしごむ')),'消しゴム(けしごむ)');
+ a.equal(M.label('ja',ix('ja','りんご')),'りんご');a.equal(M.label('ja',ix('ja','ひざ')),'ひざ');a.equal(M.label('ja',ix('ja','ぱんだ')),'パンダ','katakana only: no reading');
+ a.equal(M.label('ko',999),'');
+ // makeSeq
+ const seqs={};
+ for(const l of LS){seqs[l]=new Set();
+  for(let seed=0;seed<=300;seed++){const s=M.makeSeq(l,seed);a.equal(s.length,400);a.deepEqual(s,M.makeSeq(l,seed),'deterministic '+l+seed);
+   const tr=M.truths(s);a.equal(tr[0],'new');const last={};let seen=0,tot=0;
+   s.forEach((i,k)=>{a.ok(Number.isInteger(i)&&i>=0&&i<240,'index '+l+seed+' '+k);
+    if(i in last)a.ok(k-last[i]>=3,'gap '+l+' '+seed+' '+k);last[i]=k;
+    a.equal(tr[k],M.truth(s,k));if(k>=20){tot++;if(tr[k]==='seen')seen++}});
+   a.equal(new Set(s).size,tr.filter(t=>t==='new').length,'distinct = new '+l+seed);
+   a.ok(seen/tot>=0.4&&seen/tot<=0.6,'seen share '+l+' '+seed+' '+seen/tot);
+   seqs[l].add(s.join(','))}
+  a.equal(seqs[l].size,301,l+' seeds differ')}
+ a.equal(M.makeSeq('en',5,30).length,30);a.deepEqual(M.makeSeq('en',5,30),M.makeSeq('en',5).slice(0,30));
+ // truth
+ a.equal(M.truth([4,7,9,4,7],0),'new');a.equal(M.truth([4,7,9,4,7],2),'new');a.equal(M.truth([4,7,9,4,7],3),'seen');a.equal(M.truth([4,7,9,4,7],4),'seen');
+ a.deepEqual(M.truths([4,7,9,4,7]),['new','new','new','seen','seen']);
+ // dailySeq
+ for(const l of LS){let prev=M.dailySeq(l,-1);
+  for(let d=0;d<=400;d++){const s=M.dailySeq(l,d);a.equal(s.length,400);a.deepEqual(s,M.dailySeq(l,d),'daily deterministic '+l+d);
+   a.ok(s.every(i=>Number.isInteger(i)&&i>=0&&i<240));a.notDeepEqual(s,prev,'same as previous day '+l+d);prev=s}}
+ for(let d=0;d<=400;d+=7)a.ok(M.dailySeq('ko',d).join()!==M.dailySeq('en',d).join()||M.dailySeq('en',d).join()!==M.dailySeq('ja',d).join(),'langs differ '+d);
+ // rank
+ [[0,4],[11,4],[12,3],[24,3],[25,2],[39,2],[40,1],[59,1],[60,0],[400,0]].forEach(([x,k])=>a.equal(M.rank(x),k,'rank '+x));
+ // share
+ a.equal(M.shareText('ko',338,47,'https://juljatools.com/ko/word-memory/'),'단어 기억 게임 12/5\n47개 맞힘\nhttps://juljatools.com/ko/word-memory/');
+ a.equal(M.shareText('en',0,3,'u'),'Word memory game 1/1\n3 correct\nu');
+ a.equal(M.shareText('ja',58,0,'https://juljatools.com/ja/word-memory/'),'単語記憶ゲーム 2/28\n0問正解\nhttps://juljatools.com/ja/word-memory/');
+ a.equal(M.shareText('ko',1,5,'').split('\n').length,2);
+ a.equal(M.shareFree('ko',47,'https://juljatools.com/ko/word-memory/'),'단어 기억 게임 자유 모드: 47개 맞힘 https://juljatools.com/ko/word-memory/');
+ a.equal(M.shareFree('en',12,'u'),'Word memory game free play: 12 correct u');a.equal(M.shareFree('ja',9,'u'),'単語記憶ゲーム フリーモード: 9問正解 u');
+ // updateStats
+ let st=M.updateStats(null,10,30);a.deepEqual(st,{last:10,streak:1,best:1,bestScore:30,days:{10:30}});
+ st=M.updateStats(st,11,20);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.bestScore,30,'bestScore keeps the highest');a.equal(st.days[11],20);
+ a.deepEqual(M.updateStats(st,11,99),st,'same day replay changes nothing');a.equal(M.updateStats(st,11,99).days[11],20);
+ st=M.updateStats(st,14,45);a.equal(st.streak,1,'gap resets');a.equal(st.best,2);a.equal(st.bestScore,45);a.equal(st.days[10],30);
+ st=M.updateStats(st,15,5);a.equal(st.streak,2);a.equal(st.bestScore,45);
+ a.equal(M.updateStats({last:3,streak:1,best:1,bestScore:0,days:{3:0}},4,0).bestScore,0);
+ const bf=JSON.stringify(st);M.updateStats(st,16,1);a.equal(JSON.stringify(st),bf,'input not mutated');
+ let s3=null;for(let d=0;d<100;d++)s3=M.updateStats(s3,d,d%50);a.equal(s3.streak,100);a.equal(s3.best,100);a.equal(s3.bestScore,49);a.equal(Object.keys(s3.days).length,60);a.ok(!(39 in s3.days)&&40 in s3.days);
+ // rng / dayNumber
+ const r1=M.rng(7),r2=M.rng(7);for(let i=0;i<50;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(M.dayNumber(new Date(2026,0,1)),0);a.equal(M.dayNumber(new Date(2026,11,5,12)),338);
+ // content
+ const WC=require('./content/word-memory.json');for(const l of LS){const c=WC[l];a.equal(c.js.ranks.length,5);a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>5,l+' '+k)}
+ a.equal(WC.ko.name,'단어 기억 게임');a.equal(WC.en.name,'Word memory game');a.equal(WC.ja.name,'単語記憶ゲーム');
+ a.equal(WC.ko.ui.seen,'본 단어');a.equal(WC.ko.ui.new,'새 단어');a.equal(WC.ja.ui.seen,'見た');a.equal(WC.ja.ui.new,'新しい');a.equal(WC.en.ui.seen,'Seen');a.equal(WC.en.ui.new,'New');
+ a.equal(WC.ko.ui.retry,'한 번 더 (연습)');
+}
 console.log('all tests passed');
