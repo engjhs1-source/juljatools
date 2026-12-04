@@ -9,7 +9,7 @@ DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else "https://example.com").rstrip("/
 BRAND = "Julja Tools"
 LANGS = ["ko", "en", "ja"]
 LANG_LABEL = {"ko": "한국어", "en": "English", "ja": "日本語"}
-TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz", "eyeball", "idiom-tiles", "word-memory"]
+TOOLS = ["char-counter", "ladder", "team-split", "image-resize", "text-convert", "id-photo", "mosaic", "gif-maker", "typing-test", "screen-recorder", "hangul-romanize", "number-words", "age-calc", "word-quiz", "which-right", "time-sense", "rps-brain", "color-word", "proverb-quiz", "eyeball", "idiom-tiles", "word-memory", "number-baseball"]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
@@ -482,6 +482,34 @@ def body(tool, u):
 <div class="row" id="wm-facts" hidden><button type="button" class="btn" id="wm-again">{u["again"]}</button><button type="button" class="btn ghost" id="wm-share-f">{u["share_f"]}</button></div></section>
 <div class="wm-foot">{{SOUND}}</div></div>'''
 
+    if tool == "number-baseball":
+        stat = lambda i, lab: f'<div class="stat"><b id="{i}"></b><span>{lab}</span></div>'
+        def key(d):
+            return f'<button type="button" class="nb-key" id="nb-k{d}" data-d="{d}" aria-keyshortcuts="{d}"><span>{d}</span></button>'
+        dl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>'
+        keys = ("".join(key(d) for d in "12345") + f'<button type="button" class="nb-key nb-del" id="nb-del" aria-label="{u["del"]}" aria-keyshortcuts="Backspace">{dl}</button>'
+                + "".join(key(d) for d in "67890") + f'<button type="button" class="nb-key nb-go" id="nb-go" aria-keyshortcuts="Enter">{u["go"]}</button>')
+        memo = "".join(f'<button type="button" class="nb-mb" id="nb-m{d}" data-d="{d}" data-m="0"><span>{d}</span></button>' for d in "1234567890")
+        return f'''<div class="panel nb" id="nb"><p class="nb-how">{u["how"]}<br><b>{u["how2"]}</b></p>
+<div class="nb-tabs" role="group" aria-label="{u["modes"]}"><button type="button" class="btn ghost" id="nb-tab-d" aria-pressed="true">{u["tab_d"]}</button><button type="button" class="btn ghost" id="nb-tab-f" aria-pressed="false">{u["tab_f"]}</button></div>
+<p class="nb-prac" id="nb-prac" hidden>{u["practice"]}</p>
+<div class="nb-fbar" id="nb-fbar" hidden><div class="nb-lens" role="group" aria-label="{u["len"]}"><button type="button" class="btn ghost" id="nb-len3" aria-pressed="false">{u["len3"]}</button><button type="button" class="btn ghost" id="nb-len4" aria-pressed="true">{u["len4"]}</button></div>
+<button type="button" class="btn ghost" id="nb-new">{u["new"]}</button><span class="nb-meta"><span>{u["fwin"]} <b id="nb-fwin">0</b></span><span>{u["fgames"]} <b id="nb-fgames">0</b></span></span></div>
+<div class="nb-bar"><span>{u["left"]} <b id="nb-left">10</b></span><span id="nb-rem" hidden></span></div>
+<ol class="nb-rows" id="nb-rows" aria-label="{u["rows"]}"></ol>
+<div class="nb-cur" id="nb-cur" data-v="" role="group" aria-label="{u["cur"]}"><span class="nb-cbs" aria-hidden="true"></span><span class="sr" id="nb-cur-sr" aria-live="polite"></span></div>
+<p class="nb-fb" id="nb-fb" aria-live="polite"></p>
+<div id="nb-pad"><div class="nb-keys" id="nb-keys" role="group" aria-label="{u["keypad"]}">{keys}</div>
+<p class="nb-mh" id="nb-mh"><b>{u["memo"]}</b> {u["memo_hint"]}</p>
+<div class="nb-memo" id="nb-memo" role="group" aria-labelledby="nb-mh">{memo}</div></div>
+<section class="nb-res" id="nb-res" hidden><h2 class="ip-h">{u["res_title"]}</h2>
+<div class="stats">{stat("nb-ans", u["ans"])}{stat("nb-tries", u["tries"])}</div>
+<div class="nb-marks" id="nb-marks" role="img"></div>
+<div class="stats">{stat("nb-streak", u["streak"])}{stat("nb-record", u["record"])}</div>
+<div class="row"><button type="button" class="btn" id="nb-share">{u["share"]}</button><button type="button" class="btn ghost" id="nb-more">{u["more"]}</button></div>
+<p class="meta" id="nb-next-w">{u["next_in"]} <b class="nb-clock" id="nb-next" role="timer">--:--:--</b></p></section>
+<div class="nb-foot"><label class="check"><input type="checkbox" id="nb-rem-on"> {u["rem_on"]}</label>{{SOUND}}</div></div>'''
+
 SOUND_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/>'
              '<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>')
 
@@ -568,7 +596,7 @@ def main():
         for tool in TOOLS:
             c = C[tool][lang]
             key = {"char-counter": "cc", "ladder": "ld", "team-split": "ts", "image-resize": "ir", "text-convert": "tc",
-                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq", "eyeball": "eb", "idiom-tiles": "ij", "word-memory": "wm"}[tool]
+                   "id-photo": "ip", "mosaic": "mz", "gif-maker": "gf", "typing-test": "ty", "screen-recorder": "sr", "hangul-romanize": "hr", "number-words": "nw", "age-calc": "ag", "word-quiz": "wq", "which-right": "wr", "time-sense": "ts", "rps-brain": "rp", "color-word": "cw", "proverb-quiz": "pq", "eyeball": "eb", "idiom-tiles": "ij", "word-memory": "wm", "number-baseball": "nb"}[tool]
             t = {"copied": s["copied"], "saved": s["saved"], key: c["js"]}
             faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in c["faq"])
             m = (f'<h1>{e(c["name"])}</h1><p class="intro">{e(c["intro"])}</p>' + body(tool, c["ui"]).replace("{COPY}", e(s["copy"])).replace("{SOUND}", sound_btn(lang))

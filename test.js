@@ -922,4 +922,74 @@ function decodeGif(b){let p=0;const u8=()=>b[p++],u16=()=>{const v=b[p]|b[p+1]<<
  a.equal(WC.ko.ui.seen,'본 단어');a.equal(WC.ko.ui.new,'새 단어');a.equal(WC.ja.ui.seen,'見た');a.equal(WC.ja.ui.new,'新しい');a.equal(WC.en.ui.seen,'Seen');a.equal(WC.en.ui.new,'New');
  a.equal(WC.ko.ui.retry,'한 번 더 (연습)');
 }
+// number-baseball: 숫자 야구 / ヒットアンドブロー / Bulls and Cows
+{const B=require('./src/assets/number-baseball.js');const LS=['ko','en','ja'];
+ a.equal(B.MAX,10);
+ // score
+ a.deepEqual(B.score('1234','1325'),{s:1,b:2});a.deepEqual(B.score('1234','1234'),{s:4,b:0});a.deepEqual(B.score('1234','5678'),{s:0,b:0});
+ a.deepEqual(B.score('1234','4321'),{s:0,b:4});a.deepEqual(B.score('1234','0123'),{s:0,b:3});
+ a.deepEqual(B.score('123','123'),{s:3,b:0});a.deepEqual(B.score('123','321'),{s:1,b:2});a.deepEqual(B.score('012','120'),{s:0,b:3});
+ a.deepEqual(B.score('012','345'),{s:0,b:0});a.deepEqual(B.score('905','950'),{s:1,b:2});a.deepEqual(B.score('905','105'),{s:2,b:0});
+ // validGuess: digit, len, dup 순서
+ a.equal(B.validGuess('1234',4),null);a.equal(B.validGuess('0123',4),null);a.equal(B.validGuess('098',3),null);
+ a.equal(B.validGuess('12a4',4),'digit');a.equal(B.validGuess('12a',4),'digit','digit before len');a.equal(B.validGuess('1 23',4),'digit');a.equal(B.validGuess('１２３４',4),'digit');
+ a.equal(B.validGuess('123',4),'len');a.equal(B.validGuess('12345',4),'len');a.equal(B.validGuess('',4),'len');a.equal(B.validGuess('1123',3),'len','len before dup');
+ a.equal(B.validGuess('1123',4),'dup');a.equal(B.validGuess('121',3),'dup');a.equal(B.validGuess('0000',4),'dup');
+ // all
+ const A3=B.all(3),A4=B.all(4);a.equal(A3.length,720);a.equal(A4.length,5040);
+ for(const [A,n] of [[A3,3],[A4,4]]){a.equal(new Set(A).size,A.length);for(let i=0;i<A.length;i++){a.equal(A[i].length,n);a.equal(new Set(A[i]).size,n);a.equal(B.validGuess(A[i],n),null);if(i)a.ok(A[i-1]<A[i],'sorted')}}
+ a.equal(A4[0],'0123');a.equal(A4[A4.length-1],'9876');a.equal(A3[0],'012');
+ A4.pop();a.equal(B.all(4).length,5040,'all returns a copy');
+ // randomSecret
+ for(const n of [3,4]){const r=B.rng(1000+n),first=new Array(10).fill(0),N=20000;
+  for(let i=0;i<N;i++){const x=B.randomSecret(r,n);a.equal(typeof x,'string');a.equal(B.validGuess(x,n),null,'valid '+x);first[+x[0]]++}
+  a.ok(first[0]>0,'leading 0 occurs');for(let d=0;d<10;d++)a.ok(first[d]/N>=0.08&&first[d]/N<=0.12,'first digit '+d+' '+first[d]/N)}
+ // dailySecret
+ {let prev=B.dailySecret(-1);a.equal(B.validGuess(prev,4),null);
+  for(let d=0;d<=800;d++){const x=B.dailySecret(d);a.equal(B.validGuess(x,4),null,'daily '+d);a.equal(B.dailySecret(d),x);a.notEqual(x,prev,'differs from previous day '+d);prev=x}
+  for(const d of [5039,5040,5041,10079,10080,-5040,-5041])a.notEqual(B.dailySecret(d),B.dailySecret(d-1),'cycle edge '+d);
+  a.equal(new Set(Array.from({length:800},(_,d)=>B.dailySecret(d))).size,800,'no repeat within a cycle')}
+ // remaining
+ a.equal(B.remaining(4,[]),5040);a.equal(B.remaining(3,[]),720);a.equal(B.remaining(4),5040);
+ a.equal(B.remaining(4,[{g:'1234',s:4,b:0}]),1);a.equal(B.remaining(3,[{g:'012',s:3,b:0}]),1);
+ a.equal(B.remaining(4,[{g:'1234',s:0,b:0}]),360);a.equal(B.remaining(4,[{g:'1234',s:0,b:4}]),9);
+ {const r=B.rng(99);for(let k=0;k<500;k++){const n=r()<0.5?3:4,sec=B.randomSecret(r,n),h=[],m=1+Math.floor(r()*6);let last=B.remaining(n,[]);
+  for(let i=0;i<m;i++){const g=B.randomSecret(r,n),sc=B.score(sec,g);h.push({g:g,s:sc.s,b:sc.b});const left=B.remaining(n,h);a.ok(left>=1&&left<=last,'shrinks');last=left;
+   const cands=B.all(n).filter(c=>h.every(x=>{const q=B.score(c,x.g);return q.s===x.s&&q.b===x.b}));a.ok(cands.includes(sec),'secret still counted');a.equal(cands.length,left)}
+  const sc=B.score(sec,sec);a.equal(B.remaining(n,h.concat([{g:sec,s:sc.s,b:sc.b}])),1,'solved leaves 1')}}
+ // rowEmoji
+ a.equal(B.rowEmoji(0,0,4),'⚪⚪⚪⚪');a.equal(B.rowEmoji(1,2,4),'🟢🟡🟡⚪');a.equal(B.rowEmoji(4,0,4),'🟢🟢🟢🟢');a.equal(B.rowEmoji(0,4,4),'🟡🟡🟡🟡');
+ a.equal(B.rowEmoji(1,1,3),'🟢🟡⚪');a.equal(B.rowEmoji(0,3,3),'🟡🟡🟡');a.equal(B.rowEmoji(2,0,3),'🟢🟢⚪');
+ // shareText
+ const H=[{g:'5678',s:1,b:0},{g:'1590',s:0,b:2},{g:'1234',s:2,b:1},{g:'1243',s:3,b:0},{g:'1247',s:4,b:0}];
+ a.equal(B.shareText('ko',338,H,true,'https://juljatools.com/ko/number-baseball/'),'숫자 야구 12/5  5/10\n🟢⚪⚪⚪\n🟡🟡⚪⚪\n🟢🟢🟡⚪\n🟢🟢🟢⚪\n🟢🟢🟢🟢\nhttps://juljatools.com/ko/number-baseball/');
+ a.equal(B.shareText('en',0,H.slice(0,2),false,'u'),'Bulls and Cows 1/1  X/10\n🟢⚪⚪⚪\n🟡🟡⚪⚪\nu');
+ a.equal(B.shareText('ja',58,H.slice(4),true,'https://juljatools.com/ja/number-baseball/'),'ヒットアンドブロー 2/28  1/10\n🟢🟢🟢🟢\nhttps://juljatools.com/ja/number-baseball/');
+ {const r=B.rng(5);for(const l of LS)for(const solved of [true,false]){const sec=B.dailySecret(300),h=[];
+   for(let i=0;i<10;i++){const g=solved&&i===6?sec:B.randomSecret(r,4),q=B.score(sec,g);h.push({g:g,s:q.s,b:q.b});if(solved&&i===6)break}
+   const url='https://juljatools.com/'+l+'/number-baseball/',txt=B.shareText(l,300,h,solved,url),lines=txt.split('\n');
+   a.equal(lines.length,h.length+2);a.equal(lines[lines.length-1],url);
+   a.equal(lines[0].replace(/^[^0-9]+/,''),'10/28  '+(solved?'7':'X')+'/10');
+   const digits=txt.replace(url,'').replace(/^[^0-9]+10\/28  (7|X)\/10/,'');a.ok(!/[0-9]/.test(digits),'no digits leak '+l);
+   a.ok(!txt.includes(sec));for(const x of h)a.ok(!txt.includes(x.g))}}
+ a.equal(B.shareText('en',1,[],false,''),'Bulls and Cows 1/2  X/10');
+ // updateStats
+ let st=B.updateStats(null,10,5);a.deepEqual(st,{last:10,streak:1,best:1,wins:1,bestTries:5,days:{10:5}});
+ st=B.updateStats(st,11,7);a.equal(st.streak,2);a.equal(st.best,2);a.equal(st.wins,2);a.equal(st.bestTries,5,'bestTries keeps the smallest');a.equal(st.days[11],7);
+ a.deepEqual(B.updateStats(st,11,1),st,'same day replay changes nothing');a.deepEqual(B.updateStats(st,11,null),st);
+ st=B.updateStats(st,12,null);a.equal(st.streak,3,'a loss still counts for the streak');a.equal(st.wins,2);a.equal(st.days[12],0);a.equal(st.bestTries,5);
+ st=B.updateStats(st,15,3);a.equal(st.streak,1,'gap resets');a.equal(st.best,3);a.equal(st.bestTries,3);a.equal(st.wins,3);
+ a.deepEqual(B.updateStats(null,4,null),{last:4,streak:1,best:1,wins:0,bestTries:null,days:{4:0}});
+ {const keep=B.updateStats({last:9,streak:3,best:5,wins:2,bestTries:4,days:{9:4},cur:{d:10,g:['1234']},rem:1},10,6);a.equal(keep.streak,4);a.equal(keep.best,5);a.equal(keep.bestTries,4);a.equal(keep.wins,3)}
+ const bf=JSON.stringify(st);B.updateStats(st,16,2);a.equal(JSON.stringify(st),bf,'input not mutated');
+ {let s=null;for(let d=0;d<100;d++)s=B.updateStats(s,d,d%3?d%10+1:null);a.equal(s.streak,100);a.equal(Object.keys(s.days).length,60);a.ok(!(39 in s.days)&&40 in s.days);a.equal(s.bestTries,1)}
+ // rng / dayNumber
+ const r1=B.rng(7),r2=B.rng(7);for(let i=0;i<50;i++){const x=r1();a.equal(x,r2());a.ok(x>=0&&x<1)}
+ a.equal(B.dayNumber(new Date(2026,0,1)),0);a.equal(B.dayNumber(new Date(2026,11,5,12)),338);
+ // content
+ const NC=require('./content/number-baseball.json');for(const l of LS){const c=NC[l];a.equal(c.faq.length,4);a.ok(!/—/.test(JSON.stringify(c)),l+' em dash');
+  for(const k of ['name','one','title','desc','intro'])a.ok(typeof c[k]==='string'&&c[k].length>=4,l+' '+k);
+  a.ok(c.faq[0][1].includes('1234')&&c.faq[0][1].includes('1325'),l+' worked example');a.equal(c.js.memo.length,3);a.equal(c.js.key_m.length,3)}
+ a.equal(NC.ko.name,'숫자 야구');a.equal(NC.ja.name,'ヒットアンドブロー（数当てゲーム）');a.equal(NC.en.name,'Bulls and Cows (number guessing game)');
+}
 console.log('all tests passed');
